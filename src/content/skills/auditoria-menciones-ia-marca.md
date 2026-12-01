@@ -1,68 +1,69 @@
 ---
-title: "Skill para saber si ChatGPT menciona tu marca: auditoría GEO"
+title: "Skill para saber si ChatGPT y Gemini mencionan tu marca"
 description: "Cómo saber si ChatGPT, Perplexity y Gemini mencionan tu marca: una skill que mide en qué porcentaje apareces, con qué competidores y qué fuentes se citan."
 nombre: "Auditoría de menciones de marca en IA"
 tema: geo
 pubDate: 2026-12-01
 necesita:
-  - "Tu marca, su dominio y las variantes con las que se escribe"
-  - "Qué vendes y a quién, en una frase"
+  - "Marca, dominio y qué vendes"
+  - "Lista de competidores con los que te comparan"
+  - "Preguntas de categoría de tu comprador, o pídeselas a la skill"
   - "Las respuestas pegadas de ChatGPT, Perplexity y Gemini, con su pregunta y su fecha"
-  - "País e idioma del público"
-  - "La lista de competidores, si la tienes"
-entrega: "La tasa de aparición, de recomendación y de cita de tu marca en las respuestas de IA, la tabla de competidores con los que compartes espacio, la tabla de fuentes que los asistentes citan y el diagnóstico de dónde está el hueco, con la línea base para repetir la medición."
+entrega: "La tasa de aparición de tu marca por motor y por pregunta, la cuota de voz frente a los competidores que salen, el mapa de fuentes que cita la IA y las brechas ordenadas con la acción que toca en cada una."
 herramientas: ["ChatGPT", "Perplexity", "Gemini", "Hoja de cálculo"]
 preguntas:
   - p: "¿Cómo sé si ChatGPT menciona mi marca?"
-    r: "Preguntándole por tu categoría sin nombrarte y contando en cuántas respuestas apareces. La skill convierte eso en una medición: define el set de preguntas, te dice cómo capturar las respuestas en sesión limpia y calcula el porcentaje de veces que sales, con quién y citando qué fuentes."
-  - p: "¿Cuántas preguntas hacen falta para que la medición valga?"
-    r: "Entre 15 y 25 preguntas repartidas en cuatro grupos, con tres repeticiones de cada una en cada asistente. Con menos de diez preguntas la skill lo hace igual, pero lo marca como indicativo: las respuestas cambian entre ejecuciones y una sola captura no distingue no aparecer de no haber aparecido esta vez."
-  - p: "¿Por qué hay que usar un chat nuevo y sin memoria?"
-    r: "Porque si el asistente recuerda conversaciones tuyas o arrastra el contexto de la pregunta anterior, te va a nombrar por eso y no porque recomiende tu marca. La medición solo sirve si cada pregunta se lanza limpia, una por chat."
-  - p: "¿Esto sustituye a una herramienta de seguimiento de menciones en IA?"
-    r: "No. Es una línea base manual y reproducible que puedes repetir cada trimestre con el mismo set de preguntas. Si necesitas seguimiento diario y automático, lo que quieres es una herramienta; esta skill sirve para saber qué medir y entender por qué sales o no sales."
+    r: "Preguntándole lo que preguntaría un comprador que no te conoce, varias veces y en chat nuevo, y contando en cuántas respuestas apareces. Una sola consulta no vale: las respuestas varían entre ejecuciones, así que la skill pide tres repeticiones por pregunta y motor antes de calcular ningún porcentaje."
+  - p: "¿La skill consulta los asistentes por su cuenta?"
+    r: "No. Trabaja con las respuestas que le pegues, indicando motor, pregunta, repetición y fecha. Eso la hace más lenta de alimentar, pero es lo que permite auditar los tres motores y saber exactamente de dónde salió cada dato."
+  - p: "¿Para qué sirve mirar las fuentes que cita la IA?"
+    r: "Son la única parte accionable a corto plazo. Si las respuestas en las que no apareces citan un comparador del sector o un artículo de terceros, el trabajo es estar ahí, no publicar otro post. Y si no citan nada, la respuesta viene del modelo y va mucho más despacio."
+  - p: "¿Cada cuánto conviene repetirla?"
+    r: "Entre uno y tres meses, con el mismo conjunto de preguntas y el mismo protocolo. Una auditoría suelta es una foto; la comparación entre dos pasadas es lo que te dice si vas mejor o peor."
 ---
 
-Esta skill mide si ChatGPT, Perplexity y Gemini mencionan tu marca cuando alguien pregunta por tu categoría, y lo convierte en tres números: en qué porcentaje de respuestas apareces, en cuántas te recomiendan de verdad y en cuántas citan tu dominio como fuente. Trabaja con las respuestas que tú pegas, así que no depende de ninguna herramienta de pago.
+Esta skill mide si ChatGPT, Perplexity y Gemini mencionan tu marca cuando alguien les pregunta por tu categoría, y te dice con qué competidores compartes espacio y de qué fuentes sale lo que la IA responde. Tú le pegas las respuestas, con su pregunta y su fecha, y ella las codifica una por una y calcula la tasa de aparición por motor, por pregunta y por etapa del embudo.
 
-Compensa cuando sospechas que los asistentes recomiendan a tus competidores y no a ti, o cuando alguien de dirección pregunta cómo vamos en IA y la única respuesta que tienes es una captura de pantalla suelta.
+Compensa cuando sospechas que parte de tus compradores ya está preguntando a un asistente antes de llegar a tu web, y quieres saber qué le responde en lugar de imaginarlo.
 
 ## Para qué sirve
 
-El problema no es que no sepas si apareces: es que lo compruebas mal. Lo habitual es abrir ChatGPT, escribir el nombre de tu empresa y leer lo que dice. Eso no mide nada, porque le has dado la respuesta en la pregunta. El comprador no te busca por tu nombre, pregunta por su problema.
+La duda de fondo es sencilla: ¿me nombra la IA o no? Lo difícil es contestarla sin engañarse. La prueba que hace casi todo el mundo es abrir ChatGPT, escribir "mejores herramientas de mi categoría", ver que no sale su marca y asumir lo peor. O verla salir y asumir lo contrario. Las dos conclusiones valen lo mismo, que es nada: las respuestas cambian entre ejecuciones, entre cuentas, entre idiomas y según si el asistente ha buscado en la web o no.
 
-Hecho a mano, la auditoría se cae por tres sitios. El primero es la muestra: tres preguntas y una captura cada una no distinguen una ausencia real de una variación del modelo, que cambia la respuesta entre ejecuciones. El segundo es la sesión: si preguntas desde tu cuenta, con memoria activada y después de haber hablado de tu empresa en el mismo chat, el asistente te va a nombrar siempre. El tercero es que se mide la mención y se ignora la cita, que son cosas distintas y se arreglan por sitios distintos.
+Hecho a mano se cae por tres sitios. El primero es la muestra: una pregunta y una ejecución no dan para un porcentaje. El segundo es meter el nombre de la marca en la pregunta, con lo que acabas midiendo si la IA sabe quién eres, no si te recomienda. Y el tercero es quedarse en el sí o no, sin apuntar qué citó la IA cuando no te citó a ti, que es justo la parte sobre la que puedes actuar.
 
-Con un prompt suelto sale un resumen amable que dice que apareces en algunas respuestas y que conviene mejorar tu autoridad. Sin tasas, sin repeticiones y sin la tabla de fuentes, eso no se puede ejecutar ni comparar con la medición del trimestre siguiente. Si quieres el contexto completo de qué se puede medir y qué no, está en [cómo medir si la IA te está citando](/blog/medir-si-la-ia-te-cita).
+Con un prompt suelto suele ser peor: el asistente te devuelve un informe con porcentajes redondos sin que nadie le haya pegado una sola respuesta real. Si quieres el contexto completo de qué se puede medir aquí y qué no, está en [cómo medir si la IA te está citando](/blog/medir-si-la-ia-te-cita).
 
 ## Cómo trabaja
 
-El orden importa porque cada paso limpia el siguiente.
+El orden existe para que el número signifique algo.
 
-Primero monta el set de preguntas, sin tu marca dentro, repartido en cuatro grupos: categoría, problema, comparativa y perfil de cliente concreto. Después define la captura: chat nuevo, una pregunta por chat, tres repeticiones y mismo idioma y país en las tres herramientas.
+Primero el conjunto de preguntas: entre 15 y 25, con la mitad de categoría pura y sin tu nombre dentro, más un bloque de problema, uno de comparativas y uno de marca propia para ver si te describe bien.
 
-Con las respuestas pegadas, clasifica cada una por nivel de mención, de no aparecer a aparecer destacada, y añade dos columnas que casi nadie rellena: si se cita tu dominio y si lo que dicen de ti es correcto. Solo entonces calcula las tasas, con el crudo al lado del porcentaje.
+Después el protocolo de captura, antes de tocar un dato: tres ejecuciones por pregunta y motor, chat nuevo, el idioma y el país del comprador, el mismo modelo y modo en todas las repeticiones, y todo en el mismo día. Es la parte que la gente se salta y la que sostiene el resto.
 
-Luego vienen las dos tablas que explican el resultado. La de competidores, para ver quién es el estándar de la categoría y en qué lista te están metiendo. Y la de fuentes, para encontrar las páginas que se citan una y otra vez, que son las que de verdad deciden quién sale.
+Luego la codificación, respuesta a respuesta: si apareces, de qué forma (recomendada, en lista, de pasada o con una pega), qué otras marcas salen, qué dominios se citan y qué dice de ti que sea falso.
 
-De ahí sale el diagnóstico: si el hueco está en que no apareces en esas fuentes, en que apareces pero sin contexto útil, en que te citan y aun así no te recomiendan, o en que te mencionan con información equivocada.
+Y al final las métricas y la causa: tasa de aparición con el denominador siempre a la vista, cuota de voz incluyendo a los competidores que no estaban en tu lista, y el mapa de fuentes, que es lo que convierte la auditoría en un plan. Cada tipo de fuente tiene su acción: estar en el comparador, aparecer en el artículo de terceros, o reconocer que esa pregunta es de largo plazo.
 
 ## Un ejemplo
 
 ```text
 Usa la skill de auditoría de menciones de marca en IA.
 
-Somos Ejemplo (ejemplo.com), vendemos software de gestión de
-almacén a empresas industriales de 50 a 500 empleados en España.
-Dame primero el set de preguntas y cómo capturarlas.
+Somos ejemplo.com, vendemos software de gestión de almacén a
+empresas industriales en España. Competidores: A, B, C y D.
+No tengo lista de preguntas, propónmela tú y la reviso.
 
-[Después] Aquí van las 63 respuestas pegadas: cada bloque lleva
-la pregunta, el asistente, la repetición y la fecha. Las de
-Perplexity incluyen las fuentes.
+Cuando la validemos, te voy pegando las respuestas de ChatGPT,
+Perplexity y Gemini con su pregunta, su número de repetición y
+la fecha.
 ```
 
-Lo que devuelve es el resumen con las tres tasas, la tabla por asistente, la tabla de respuestas clasificadas una por una, la de competidores ordenada por apariciones, la de dominios citados con cuántas veces sale cada uno, el diagnóstico del tipo de hueco por grupo de preguntas y entre cinco y ocho acciones, cada una enganchada a la fila que la justifica. Y la línea base con el set de preguntas íntegro, que es lo que permite repetir en tres meses y comparar.
+Lo que devuelve es un resumen de cinco líneas, la tabla por motor, la tabla por pregunta con las apariciones de 0 a 3 en cada uno, la tabla de cuota de voz, el mapa de dominios citados con el tipo de fuente que es cada uno, la lista de errores de hecho sobre tu marca con la respuesta donde apareció, las brechas ordenadas con su acción y el apartado de metodología. Ese último apartado es el que permite repetir la medición igual dentro de dos meses.
 
 ## Cuándo no usarla
 
-Si lo que necesitas es seguimiento continuo y automático, esta skill no es eso: es una foto reproducible, no un panel. Si todavía no tienes contenido que responda a las preguntas de tu categoría, el diagnóstico te va a salir siempre igual y lo que toca antes es [escribir contenido que la IA pueda citar](/blog/escribir-para-que-la-ia-te-cite). Y si ya sabes que no apareces y lo que quieres es el plan para cambiarlo, empieza por [cómo conseguir que ChatGPT recomiende tu empresa B2B](/blog/aparecer-en-chatgpt-b2b) y usa esta skill después, para tener con qué comparar.
+No sirve para arreglar lo que encuentre. Si el diagnóstico es que tu web no responde la pregunta, lo siguiente es escribir contenido que la IA pueda citar, y eso va por otro lado: [cómo escribir contenido que la IA pueda citar](/blog/escribir-para-que-la-ia-te-cite). Si la conclusión es que faltas en los sitios donde la IA se informa, el trabajo está en [conseguir que ChatGPT recomiende tu empresa B2B](/blog/aparecer-en-chatgpt-b2b).
+
+Tampoco es la herramienta si no puedes dedicar el rato de capturar y pegar las respuestas: con dos o tres pegadas a medias, la skill te lo va a decir y la salida será cualitativa, sin porcentajes. Y no la uses para presentar una cifra como si fuera cuota de mercado: lo que mide es la cuota de un conjunto de preguntas que has elegido tú, en una fecha concreta.
