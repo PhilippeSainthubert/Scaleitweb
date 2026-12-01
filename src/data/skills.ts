@@ -107,9 +107,9 @@ export const CLAVES_TEMA = Object.keys(TEMAS) as [Tema, ...Tema[]];
 
 /** Dónde se instala una skill en cada asistente, con su guía del blog. */
 export const ASISTENTES = [
-  { nombre: 'Claude (app web)', donde: 'Ajustes, Capacidades, Skills: subir el .zip', guia: '/blog/skills-en-claude' },
+  { nombre: 'Claude (app)', donde: 'Customize, Skills, +, Create skill, Upload a skill: subir el .zip', guia: '/blog/skills-en-claude' },
   { nombre: 'Claude Code', donde: '~/.claude/skills/<skill>/SKILL.md', guia: '/blog/skills-en-claude' },
-  { nombre: 'ChatGPT', donde: 'Skills en la app, o pegar el SKILL.md en las instrucciones de un GPT o proyecto', guia: '/blog/skills-en-chatgpt' },
+  { nombre: 'ChatGPT', donde: 'Plugins, pestaña Skills, Create, Upload from your computer', guia: '/blog/skills-en-chatgpt' },
   { nombre: 'Gemini CLI', donde: '~/.gemini/skills/<skill>/SKILL.md', guia: '/blog/skills-en-gemini' },
   { nombre: 'Codex', donde: '~/.agents/skills/<skill>/SKILL.md', guia: '/blog/skills-en-codex' },
   { nombre: 'Cursor', donde: '~/.cursor/skills/<skill>/SKILL.md', guia: '/blog/skills-en-cursor' },
