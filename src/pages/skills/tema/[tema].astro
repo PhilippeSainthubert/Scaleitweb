@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import Formulario from '../../../components/Formulario.astro';
+import PageHero from '../../../components/PageHero.astro';
+import TarjetaSkill from '../../../components/TarjetaSkill.astro';
+import { TEMAS, CLAVES_TEMA, SKILLS_DEL_BLOG, type Tema } from '../../../data/skills';
+
+export async function getStaticPaths() {
+  const propias = await getCollection('skills', ({ data }) => !data.draft);
+  // Con menos de tres skills la página no aporta nada sobre la portada de la biblioteca.
+  const conSkills = CLAVES_TEMA.filter((t) => propias.filter((s) => s.data.tema === t).length + SKILLS_DEL_BLOG.filter((s) => s.tema === t).length >= 3);
+  return conSkills.map((t) => ({ params: { tema: t }, props: { conSkills } }));
+}
+
+const clave = Astro.params.tema as Tema;
+const tema = TEMAS[clave];
+const skills = [
+  ...SKILLS_DEL_BLOG.filter((s) => s.tema === clave).map((s) => ({ href: s.href, nombre: s.nombre, tarea: s.tarea })),
+  ...(await getCollection('skills', ({ data }) => !data.draft && data.tema === clave))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .map((s) => ({ href: `/skills/${s.id}`, nombre: s.data.nombre, tarea: s.data.description })),
+];
+const otros = (Astro.props.conSkills as Tema[]).filter((t) => t !== clave);
+
+const base = 'https://www.growth-scaleit.com';
+const url = `${base}/skills/tema/${clave}`;
+const titulo = `Skills de IA para ${tema.nombre}`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: titulo,
+    url,
+    isPartOf: { '@id': `${base}/#website` },
+    publisher: { '@id': `${base}/#organization` },
+    inLanguage: 'es-ES',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: skills.length,
+      itemListElement: skills.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${base}${s.href}`, name: s.nombre })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Skills', item: `${base}/skills` },
+      { '@type': 'ListItem', position: 3, name: tema.nombre, item: url },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`${titulo}: ${skills.length} gratis | Scale It`}
+  description={`${skills.length} skills gratuitas de ${tema.nombre} para Claude, ChatGPT, Gemini y Codex. ${tema.descripcion}`.slice(0, 160)}
+  schema={schema}
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      titulo={titulo}
+      entradilla={`${tema.descripcion} ${skills.length} skills gratuitas: descargas el SKILL.md y la instalas en tu asistente.`}
+      figuras={[tema.agente]}
+      ruta={[{ texto: 'Inicio', href: '/' }, { texto: 'Skills', href: '/skills' }, { texto: tema.nombre }]}
+    />
+
+    <section class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {skills.map((s) => <TarjetaSkill {...s} tema={clave} mostrarTema={false} />)}
+        </div>
+
+        <div class="mt-16 border-t border-line pt-10">
+          <h2 class="text-[15px] font-semibold text-ink">Otros temas</h2>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {otros.map((t) => <a href={`/skills/tema/${t}`} class="chip-tema">{TEMAS[t].nombre}</a>)}
+          </div>
+          <p class="mt-8 text-[15px] text-ink-2">
+            ¿Prefieres que lo hagamos nosotros? <a href={tema.servicio} class="font-medium text-ink underline decoration-line-2 underline-offset-4 hover:decoration-accent">Así trabajamos este tema</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <Formulario origen="skills" titulo="¿Quieres que esto lo haga un agente cada semana?" texto="Media hora, miramos tu caso y te decimos qué se puede automatizar y qué no." />
+  </main>
+
+  <Footer />
+</Layout>

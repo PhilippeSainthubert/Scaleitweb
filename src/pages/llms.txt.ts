@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { clusters } from '../data/autores';
 import { servicios } from '../data/servicios';
+import { TEMAS, SKILLS_DEL_BLOG } from '../data/skills';
 
 // llms.txt generado en build, no escrito a mano.
 //
@@ -49,6 +50,10 @@ export async function GET() {
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
 
+  const skills = (await getCollection('skills', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
   const secciones: string[] = [CABECERA];
 
   secciones.push(
@@ -64,7 +69,8 @@ export async function GET() {
 - [Precios](${BASE}/precios): los cuatro productos y qué mueve el precio
 - [Casos de éxito](${BASE}/casos-de-exito): trabajo real con clientes
 - [FAQ](${BASE}/faq): preguntas frecuentes
-- [Blog](${BASE}/blog): ${posts.length} artículos sobre adquisición B2B`
+- [Blog](${BASE}/blog): ${posts.length} artículos sobre adquisición B2B
+- [Skills](${BASE}/skills): ${skills.length + SKILLS_DEL_BLOG.length} skills gratuitas para asistentes de IA`
   );
 
   // El blog agrupado por cluster: le da al modelo la estructura temática, que
@@ -77,6 +83,16 @@ export async function GET() {
         delCluster
           .map((p) => `- [${p.data.title}](${BASE}/blog/${p.id}): ${p.data.description}`)
           .join('\n')
+    );
+  }
+
+  // La biblioteca de skills, por tema: cada una se descarga como SKILL.md.
+  for (const [tema, { nombre }] of Object.entries(TEMAS)) {
+    const delTema = skills.filter((s) => s.data.tema === tema);
+    if (!delTema.length) continue;
+    secciones.push(
+      `## Skills · ${nombre}\n` +
+        delTema.map((s) => `- [${s.data.nombre}](${BASE}/skills/${s.id}): ${s.data.description}`).join('\n')
     );
   }
 

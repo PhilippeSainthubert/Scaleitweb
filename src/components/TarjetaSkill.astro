@@ -1,0 +1,27 @@
+---
+/**
+ * Tarjeta de una skill de la biblioteca: tema, nombre y qué hace. Sirve tanto
+ * para las skills con página propia como para las seis que viven en un
+ * artículo del blog.
+ */
+import { TEMAS, type Tema } from '../data/skills';
+
+interface Props {
+  href: string;
+  nombre: string;
+  tema: Tema;
+  tarea: string;
+  mostrarTema?: boolean;
+}
+const { href, nombre, tema, tarea, mostrarTema = true } = Astro.props;
+---
+
+<article class="tarjeta-skill group relative rounded-2xl border border-line bg-bg p-5 transition-colors hover:border-line-2" data-tema={tema}>
+  {mostrarTema && (
+    <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">{TEMAS[tema].nombre}</p>
+  )}
+  <h3 class:list={['text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink', mostrarTema && 'mt-2']}>
+    <a href={href} class="after:absolute after:inset-0 group-hover:text-accent">{nombre}</a>
+  </h3>
+  <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{tarea}</p>
+</article>

@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 
 // Fecha real de cada artículo (updatedDate o pubDate). Antes todas las URLs llevaban
 // la hora del despliegue: Google deja de fiarse de un lastmod que cambia siempre
@@ -18,6 +18,15 @@ const fechasBlog = Object.fromEntries(
   }).filter(([, fecha]) => fecha),
 );
 const ultimaDelBlog = Object.values(fechasBlog).sort().at(-1);
+const dirSkills = new URL('./src/content/skills/', import.meta.url);
+const fechasSkills = Object.fromEntries(
+  (existsSync(dirSkills) ? readdirSync(dirSkills) : []).filter((f) => f.endsWith('.md')).map((f) => {
+    const t = readFileSync(new URL(f, dirSkills), 'utf8');
+    const campo = (k) => (t.match(new RegExp(`^${k}:\\s*"?(\\d{4}-\\d{2}-\\d{2})`, 'm')) || [])[1];
+    return [f.replace(/\.md$/, ''), campo('updatedDate') || campo('pubDate')];
+  }).filter(([, fecha]) => fecha),
+);
+const ultimaSkill = Object.values(fechasSkills).sort().at(-1);
 
 // https://astro.build/config
 export default defineConfig({
@@ -51,8 +60,11 @@ export default defineConfig({
         }
         // lastmod solo donde sabemos la fecha de verdad.
         const slug = (item.url.match(/\/blog\/([^/]+)$/) || [])[1];
+        const skill = (item.url.match(/\/skills\/([^/]+)$/) || [])[1];
         if (slug && fechasBlog[slug]) item.lastmod = fechasBlog[slug];
+        else if (skill && fechasSkills[skill]) item.lastmod = fechasSkills[skill];
         else if (item.url.endsWith('/blog') && ultimaDelBlog) item.lastmod = ultimaDelBlog;
+        else if (/\/skills(\/tema\/[^/]+)?$/.test(item.url) && ultimaSkill) item.lastmod = ultimaSkill;
         else delete item.lastmod;
         if (item.url.endsWith('.com/')) item.priority = 1.0;
         else if (/\/(precios|agentes-de-ia|servicios)/.test(item.url)) item.priority = 0.9;

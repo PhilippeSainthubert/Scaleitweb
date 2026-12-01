@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import TarjetaSkill from '../../components/TarjetaSkill.astro';
+import { TEMAS, CLAVES_TEMA, SKILLS_DEL_BLOG, ASISTENTES, type Tema } from '../../data/skills';
+
+// Todas las skills, las de página propia y las seis que viven en un artículo.
+const propias = (await getCollection('skills', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .map((s) => ({ href: `/skills/${s.id}`, nombre: s.data.nombre, tema: s.data.tema as Tema, tarea: s.data.description }));
+const todas = [...SKILLS_DEL_BLOG.map((s) => ({ href: s.href, nombre: s.nombre, tema: s.tema as Tema, tarea: s.tarea })), ...propias];
+
+const MAX = 6;
+const temas = CLAVES_TEMA.map((t) => ({ clave: t, ...TEMAS[t], skills: todas.filter((s) => s.tema === t) }))
+  .filter((t) => t.skills.length > 0);
+
+const base = 'https://www.growth-scaleit.com';
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Biblioteca de skills de IA para marketing y ventas B2B',
+    url: `${base}/skills`,
+    isPartOf: { '@id': `${base}/#website` },
+    publisher: { '@id': `${base}/#organization` },
+    inLanguage: 'es-ES',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: todas.length,
+      itemListElement: todas.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${base}${s.href}`, name: s.nombre })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Skills', item: `${base}/skills` },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Skills de IA para marketing y ventas B2B, gratis | Scale It"
+  description={`${todas.length} skills gratuitas para Claude, ChatGPT, Gemini y Codex: SEO, Google Ads, outbound, CRM, contenido y más. Descarga el SKILL.md y úsala hoy.`}
+  schema={schema}
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      eyebrow="Biblioteca de skills"
+      titulo="Skills de IA para marketing y ventas B2B"
+      entradilla={`${todas.length} skills gratuitas, cada una para un trabajo concreto. Descargas el SKILL.md, lo instalas en tu asistente y la tarea sale con el mismo método cada vez.`}
+      figuras={['pulpo', ...temas.slice(0, 4).map((t) => t.agente)]}
+    />
+
+    <section class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <nav aria-label="Temas" class="flex flex-wrap gap-2">
+          {temas.map((t) => (
+            <a href={`#${t.clave}`} class="chip-tema">{t.nombre} <span class="chip-total">{t.skills.length}</span></a>
+          ))}
+        </nav>
+
+        {temas.map((t) => (
+          <div id={t.clave} class="mt-16 scroll-mt-28">
+            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
+              <div>
+                <h2 class="display-md">{t.skills.length >= 3 ? <a href={`/skills/tema/${t.clave}`} class="hover:text-accent">Skills de {t.nombre}</a> : <>Skills de {t.nombre}</>}</h2>
+                <p class="mt-2 text-[15px] text-ink-2">{t.descripcion}</p>
+              </div>
+              {t.skills.length > MAX && (
+                <a href={`/skills/tema/${t.clave}`} class="text-[14.5px] font-medium text-ink hover:text-accent">Ver las {t.skills.length}</a>
+              )}
+            </div>
+            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {t.skills.slice(0, MAX).map((s) => <TarjetaSkill {...s} mostrarTema={false} />)}
+            </div>
+          </div>
+        ))}
+
+        <div class="post-body mt-20 max-w-3xl">
+          <h2 id="que-es-una-skill">Qué es una skill y cómo se usa</h2>
+          <p>
+            Una skill es un fichero <code>SKILL.md</code> con instrucciones para que un asistente de IA haga una tarea de
+            principio a fin: qué datos pedirte, qué pasos seguir, qué entregarte y qué reglas respetar. El asistente lee la
+            descripción y la activa cuando la tarea encaja, o cuando la llamas por su nombre.
+          </p>
+          <p>Cada asistente la guarda en un sitio distinto:</p>
+          <ul>
+            {ASISTENTES.map((a) => <li><a href={a.guia}>{a.nombre}</a>: {a.donde.replace('<skill>', 'nombre-de-la-skill')}</li>)}
+          </ul>
+          <p>
+            Si no sabes cuál elegir, la <a href="/blog/comparativa-asistentes-ia-con-skills">comparativa de asistentes con skills</a> lo
+            explica con detalle.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

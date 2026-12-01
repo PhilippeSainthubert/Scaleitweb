@@ -1,0 +1,186 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import Formulario from '../../components/Formulario.astro';
+import PageHero from '../../components/PageHero.astro';
+import TarjetaSkill from '../../components/TarjetaSkill.astro';
+import BloquesCodigo from '../../components/BloquesCodigo.astro';
+import { TEMAS, ASISTENTES, SKILLS_DEL_BLOG } from '../../data/skills';
+
+export async function getStaticPaths() {
+  const skills = await getCollection('skills', ({ data }) => !data.draft);
+  return skills.map((skill) => ({ params: { slug: skill.id }, props: { skill } }));
+}
+
+const { skill } = Astro.props;
+const d = skill.data;
+const tema = TEMAS[d.tema];
+const { Content } = await render(skill);
+
+// El mismo texto que se descarga: si falta el fichero, el build falla.
+const archivo = readFileSync(join(process.cwd(), 'public/skills', skill.id, 'SKILL.md'), 'utf8');
+
+const delTema = await getCollection('skills', ({ data }) => !data.draft && data.tema === d.tema);
+const hayPaginaTema = delTema.length + SKILLS_DEL_BLOG.filter((s) => s.tema === d.tema).length >= 3;
+const hermanas = delTema
+  .filter((s) => s.id !== skill.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 6);
+
+const base = 'https://www.growth-scaleit.com';
+const url = `${base}/skills/${skill.id}`;
+const fecha = (x: Date) => x.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: d.nombre,
+    headline: d.title,
+    description: d.description,
+    url,
+    mainEntityOfPage: url,
+    codeSampleType: 'full solution',
+    programmingLanguage: 'Markdown',
+    encodingFormat: 'text/markdown',
+    downloadUrl: `${base}/skills/${skill.id}/SKILL.md`,
+    datePublished: d.pubDate.toISOString(),
+    dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+    author: { '@id': `${base}/#organization` },
+    publisher: { '@id': `${base}/#organization` },
+    isPartOf: { '@id': `${base}/#website` },
+    about: tema.nombre,
+    inLanguage: 'es-ES',
+    isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Skills', item: `${base}/skills` },
+      ...(hayPaginaTema ? [{ '@type': 'ListItem', position: 3, name: tema.nombre, item: `${base}/skills/tema/${d.tema}` }] : []),
+      { '@type': 'ListItem', position: hayPaginaTema ? 4 : 3, name: d.nombre, item: url },
+    ],
+  },
+  ...(d.preguntas.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: d.preguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })),
+      }]
+    : []),
+];
+---
+
+<Layout title={`${d.title} | Scale It`} description={d.description} schema={schema}>
+  <Navbar />
+
+  <main>
+    <article>
+      <PageHero
+        titularLargo
+        titulo={d.title}
+        entradilla={d.description}
+        figuras={[tema.agente]}
+        ruta={[{ texto: 'Inicio', href: '/' }, { texto: 'Skills', href: '/skills' }, { texto: tema.nombre, href: hayPaginaTema ? `/skills/tema/${d.tema}` : `/skills#${d.tema}` }, { texto: d.nombre }]}
+      >
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href={`/skills/${skill.id}.zip`} class="btn btn-primary" download>Descargar la skill (.zip)</a>
+          <a href={`/skills/${skill.id}/SKILL.md`} class="btn btn-ghost" download>SKILL.md</a>
+        </div>
+        <p class="mt-4 text-[13.5px] text-ink-3">
+          Gratis y sin registro. Funciona en Claude, ChatGPT, Gemini, Codex, Cursor y Copilot.
+          <span class="whitespace-nowrap">Publicada el <time datetime={d.pubDate.toISOString()}>{fecha(d.pubDate)}</time>{d.updatedDate && <> · actualizada el {fecha(d.updatedDate)}</>}.</span>
+        </p>
+      </PageHero>
+
+      <div class="mx-auto max-w-6xl px-6 py-10 sm:py-14 lg:grid lg:grid-cols-12 lg:gap-12">
+        <aside class="mb-10 lg:order-2 lg:col-span-4 lg:mb-0">
+          <div class="rounded-2xl border border-line bg-surface p-6 lg:sticky lg:top-28">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-3">Qué le das</p>
+            <ul class="mt-3 space-y-2 text-[14.5px] leading-relaxed text-ink-2">
+              {d.necesita.map((x) => <li class="flex gap-2"><span class="text-accent" aria-hidden="true">·</span><span>{x}</span></li>)}
+            </ul>
+            <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-3">Qué te devuelve</p>
+            <p class="mt-3 text-[14.5px] leading-relaxed text-ink-2">{d.entrega}</p>
+            {d.herramientas.length > 0 && (
+              <>
+                <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-3">Trabaja con</p>
+                <p class="mt-3 text-[14.5px] leading-relaxed text-ink-2">{d.herramientas.join(', ')}</p>
+              </>
+            )}
+          </div>
+        </aside>
+
+        <div class="post-body lg:order-1 lg:col-span-8 lg:col-start-1">
+          <Content />
+
+          <h2 id="la-skill-completa">La skill completa</h2>
+          <p>
+            Este es el fichero entero. Puedes copiarlo, descargar el <a href={`/skills/${skill.id}/SKILL.md`}>SKILL.md</a> o
+            el <a href={`/skills/${skill.id}.zip`}>.zip</a> para subirlo a la app de Claude.
+          </p>
+          <pre><code>{archivo}</code></pre>
+
+          <h2 id="como-instalarla">Cómo instalarla</h2>
+          <p>
+            Una skill es una carpeta con un <code>SKILL.md</code> dentro. El asistente lee su descripción y la usa cuando
+            la tarea encaja, o cuando la llamas por su nombre. Dónde va en cada uno:
+          </p>
+          <table>
+            <thead><tr><th>Asistente</th><th>Dónde se instala</th><th>Guía</th></tr></thead>
+            <tbody>
+              {ASISTENTES.map((a) => (
+                <tr>
+                  <td>{a.nombre}</td>
+                  <td><code>{a.donde.replace('<skill>', skill.id)}</code></td>
+                  <td><a href={a.guia}>paso a paso</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>Desde la terminal, en macOS o Linux:</p>
+          <pre><code>{`mkdir -p ~/.claude/skills/${skill.id}
+curl -fsSL ${base}/skills/${skill.id}/SKILL.md -o ~/.claude/skills/${skill.id}/SKILL.md`}</code></pre>
+
+          {d.preguntas.length > 0 && (
+            <>
+              <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+              {d.preguntas.map((q) => (
+                <>
+                  <h3>{q.p}</h3>
+                  <p>{q.r}</p>
+                </>
+              ))}
+            </>
+          )}
+        </div>
+      </div>
+    </article>
+
+    {hermanas.length > 0 && (
+      <section class="border-t border-line bg-surface py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 class="display-md">Más skills de {tema.nombre}</h2>
+            <a href={hayPaginaTema ? `/skills/tema/${d.tema}` : `/skills#${d.tema}`} class="text-[14.5px] font-medium text-ink hover:text-accent">Ver todas</a>
+          </div>
+          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {hermanas.map((s) => <TarjetaSkill href={`/skills/${s.id}`} nombre={s.data.nombre} tema={s.data.tema} tarea={s.data.description} mostrarTema={false} />)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <Formulario origen="skills" titulo="¿Quieres que esto lo haga un agente cada semana?" texto="Media hora, miramos tu caso y te decimos qué se puede automatizar y qué no." />
+  </main>
+
+  <Footer />
+</Layout>
+
+<BloquesCodigo />
