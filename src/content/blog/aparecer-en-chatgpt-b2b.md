@@ -1,81 +1,94 @@
 ---
-title: "¿Cómo conseguir que ChatGPT recomiende tu empresa B2B?"
-description: "Lo que de verdad determina si un modelo te nombra cuando alguien pregunta por proveedores de tu categoría, y por qué tu web es la parte fácil."
+title: "Cómo puede una empresa B2B aparecer en ChatGPT: los tres caminos"
+description: "Una empresa B2B aparece en ChatGPT de tres formas: citada tras una búsqueda, mencionada por lo que dicen otros sitios y como anuncio. Qué controlas de cada una."
 pubDate: 2026-09-09
+updatedDate: 2026-12-02
 author: "Philippe Saint-Hubert"
 cluster: "seo"
 tags: ["GEO", "AEO", "ChatGPT", "B2B"]
 ---
 
-Cuando un comprador B2B pregunta "¿cuáles son las mejores agencias de outbound en España?", el modelo no consulta un ranking. Compone una respuesta a partir de lo que ha leído sobre ti **en sitios que no controlas**, y a veces la completa con una búsqueda en vivo.
+Una empresa B2B puede aparecer en ChatGPT de tres formas distintas, y solo dos se trabajan con SEO. La primera es que el modelo busque en la web y cite tu página; la segunda es que te nombre sin enlazarte, a partir de lo que dicen de ti otros sitios; la tercera son los anuncios, que OpenAI muestra etiquetados y aparte de la respuesta.
 
-Esa frase contiene la mala noticia y la buena. La mala: optimizar tu web no basta. La buena: la mayoría de tus competidores sigue creyendo que sí.
+Cada una se gana de una manera y tiene un plazo distinto. Esta es la tabla, y luego el detalle de qué toca en cada caso.
 
-## Las dos formas de aparecer, que no son la misma
+| Camino | Qué lo decide | Plazo realista |
+|---|---|---|
+| Que te cite con enlace | Que OAI-SearchBot pueda leer tu web y que tu página responda la pregunta | Semanas |
+| Que te mencione sin enlace | Que te nombren comparativas, foros, directorios y medios de tu categoría | Meses |
+| Que salgas como anuncio | Comprar en ChatGPT Ads, que solo se muestra a los planes Free y Go | Inmediato, pero no es la respuesta |
 
-Conviene separarlas porque se optimizan distinto.
+## ¿Qué tiene que pasar para que ChatGPT cite tu web?
 
-**Te citan.** El modelo hace una búsqueda, encuentra tu página y la enlaza como fuente. Esto depende de que tu contenido sea recuperable y responda a la pregunta de forma limpia.
+Que dejes entrar al rastreador correcto y que tu página responda la pregunta en un bloque que se sostenga solo. El rastreador se llama OAI-SearchBot y la [documentación de rastreadores de OpenAI](https://developers.openai.com/api/docs/bots) es tajante: "Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though can still appear as navigational links".
 
-**Te mencionan.** El modelo te nombra sin enlazarte, porque tu marca aparece asociada a esa categoría en lo que aprendió. Esto no depende de tu web, sino de cuánto se habla de ti en el resto de internet.
+Aquí está el lío que casi todo el mundo tiene mal. OpenAI documenta varios rastreadores y no hacen lo mismo:
 
-La segunda es la difícil y la que más pesa en preguntas del tipo "recomiéndame proveedores". La primera es la que puedes trabajar esta semana.
+- **OAI-SearchBot** es el que te puede citar en una respuesta.
+- **GPTBot** es el de entrenamiento: bloquearlo "indicates a site's content should not be used in training", según la misma página.
+- **ChatGPT-User** cubre acciones del usuario dentro de ChatGPT, y OpenAI avisa de que no rastrea de forma automática y de que "robots.txt rules may not apply".
+- **OAI-AdsBot** comprueba las páginas que se envían como anuncios y sus datos no se usan para entrenar.
 
-## Lo que sí controlas
+Si bloqueas todo por miedo al entrenamiento, te has borrado de las respuestas sin ganar nada. Son controles separados y la decisión también lo es.
 
-**Deja entrar a los bots correctos.** Y aquí hay un lío que casi todo el mundo tiene mal. No todos los rastreadores de una misma empresa hacen lo mismo:
+Hay un segundo bloqueo que no está en el robots.txt y se come muchas webs B2B: el firewall o el CDN. La [ayuda oficial de ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search) pide dos cosas, permitir que OAI-SearchBot rastree el sitio y "confirm that the website host or content delivery network allows traffic from OpenAI's published searchbot IP addresses". Esas IPs están publicadas en `https://openai.com/searchbot.json`, así que la comprobación es objetiva: se pasan al equipo que lleva el WAF y se verifica que no están filtradas. Ojo al plazo, porque la documentación avisa de que un cambio en el robots.txt tarda unas 24 horas en reflejarse en sus sistemas.
 
-- Los de **búsqueda** son los que pueden citarte en una respuesta: `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`.
-- Los de **entrenamiento** alimentan modelos futuros: `GPTBot`, `ClaudeBot`, `CCBot`.
+Un matiz que se repite mal en todas partes y que no es de OpenAI: `Google-Extended` no te saca de la búsqueda de Google. La [documentación de rastreadores de Google](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) lo dice literalmente: "Google-Extended does not impact a site's inclusion in Google Search nor is it used as a ranking signal in Google Search". Lo que controla es el uso de tu contenido para entrenar Gemini.
 
-Si bloqueas los primeros por miedo al entrenamiento, te has borrado de las respuestas sin ganar nada. Son controles separados y conviene tratarlos como tales.
+Con los bots resueltos, quedan dos cosas de tu web:
 
-Un matiz que se repite mal en todas partes: **`Google-Extended` no controla si apareces en Google Search ni en los AI Overviews**. Afecta al uso de tu contenido en Gemini. Bloquearlo no te saca de la búsqueda de Google, y permitirlo no te mete en AI Overviews.
+- **Sírvela en HTML.** Vercel y MERJ analizaron las peticiones de los principales bots de IA y concluyeron, el 17 de diciembre de 2024, que ["none of the major AI crawlers currently render JavaScript"](https://vercel.com/blog/the-rise-of-the-ai-crawler), OAI-SearchBot incluido. Si tu contenido se pinta en el cliente, para ellos tu página está en blanco. En una web renderizada en servidor ya lo tienes; en un SPA es probablemente tu mayor problema y ni lo sabes.
+- **Escribe respuestas extraíbles.** La pregunta como encabezado y la respuesta completa justo debajo, en un párrafo que se entienda sin haber leído los tres anteriores. Con cifras, fechas y nombres propios: entre dos fuentes que dicen lo mismo, gana la concreta. Lo desarrollamos en [cómo escribir contenido que la IA pueda citar](/blog/escribir-para-que-la-ia-te-cite).
 
-**Sírvelo en HTML.** Los rastreadores de IA no ejecutan JavaScript de forma fiable. Si tu contenido se pinta en el cliente, para ellos tu página está en blanco. En una web hecha con renderizado en servidor esto ya lo tienes resuelto; en un SPA, es probablemente tu mayor problema y ni lo sabes.
+Una advertencia sobre expectativas de tráfico. Semrush analizó más de mil millones de líneas de datos de clickstream de Estados Unidos entre octubre de 2024 y febrero de 2026 y publicó en abril de 2026 que el tráfico de salida de ChatGPT hacia el resto de la web [creció un 206 % en 2025](https://www.semrush.com/blog/chatgpt-search-insights/), pero también que más del 30 % de ese tráfico va a diez dominios y que más del 20 % del total va a Google. Crece rápido y está muy concentrado: ser citado está bien, pero no esperes que sustituya a tu canal principal.
 
-**Escribe respuestas que se puedan extraer.** El formato que funciona es aburrido: la pregunta como encabezado y la respuesta completa justo debajo, en un párrafo que se sostiene solo. Si para entender ese párrafo hay que haber leído los tres anteriores, no sirve como cita.
+## ¿Y para que ChatGPT te recomiende cuando preguntan por proveedores?
 
-**Pon cifras, fechas y nombres.** Un modelo que tiene que elegir entre dos fuentes que dicen lo mismo se queda con la concreta.
+Ahí tu web pinta poco. Cuando un comprador escribe "qué agencia de outbound B2B contrato en España", el modelo no consulta un ranking: compone la respuesta con lo que ha leído sobre tu categoría en sitios que no controlas, y a veces la completa con una búsqueda en vivo.
 
-## Lo que no controlas y pesa más
+Lo que mueve la aguja en ese caso es aparecer donde se debate tu categoría: comparativas de terceros, hilos de comunidades, listados sectoriales, notas de prensa reales, perfiles en directorios que la gente cita de verdad. No es una novedad conceptual, es relaciones públicas y presencia medidas de otra manera. La diferencia es que ahora el efecto se lee directamente en la respuesta que ve tu comprador.
 
-Aquí está la parte incómoda. En categorías B2B, lo que más mueve la aguja es aparecer en los sitios donde se debate tu categoría: comparativas de terceros, hilos de comunidades, listados sectoriales, notas de prensa reales, perfiles en directorios que la gente cita.
+## ¿Se puede pagar para que ChatGPT te recomiende?
 
-No es una novedad conceptual. Es relaciones públicas y presencia, medido de otra manera. La diferencia es que ahora el efecto es directamente visible en la respuesta que lee tu comprador.
+No para la respuesta, sí para un anuncio al lado. OpenAI [explicó su enfoque de publicidad](https://openai.com/index/our-approach-to-advertising-and-expanding-access/) el 16 de enero de 2026 con dos frases que conviene leer enteras: "Ads do not influence the answers ChatGPT gives you" y "Ads will be clearly labeled and separated from the organic answer".
 
-## La prueba de los diez prompts
+Para una empresa B2B española hay un detalle que cambia el cálculo. En el anuncio de la [expansión de ChatGPT Ads a Europa](https://openai.com/index/chatgpt-ads-expands-across-europe/), del 18 de agosto de 2026, España está entre los 31 países europeos y la nota dice que los anuncios se muestran solo a los usuarios de los planes Free y Go, mientras que Plus, Pro y Enterprise siguen sin publicidad. Si tu comprador tiene Plus, Pro o un Enterprise de empresa, no verá tus anuncios. Decide con eso delante, no con el titular de que "ya se puede anunciar en ChatGPT".
 
-Antes de contratar nada, haz esto tú mismo. Escribe las diez preguntas que haría un comprador tuyo en el momento de buscar proveedor. No "qué es el outbound", sino "qué agencia de outbound B2B contrato en España para un SaaS con ticket de 20.000 euros".
+## ¿Cómo sé si ChatGPT ya nombra a mi empresa?
 
-Pásalas por ChatGPT, Perplexity y Gemini. Anota tres cosas: si sales, quién sale en tu lugar, y qué fuentes cita el modelo.
+Con la prueba de los diez prompts, y la haces tú en una tarde antes de contratar nada. Escribe las diez preguntas que haría tu comprador en el momento de buscar proveedor. No "qué es el outbound", sino "qué agencia de outbound B2B contrato en España para un SaaS con ticket de 20.000 euros".
 
-Ese último dato es el mapa. Las fuentes que cita son exactamente los sitios donde necesitas estar. No hay que adivinarlo.
+Pásalas por ChatGPT, Perplexity y Gemini, y anota tres cosas: si sales, quién sale en tu lugar y qué fuentes cita el modelo. Ese último dato es el mapa, porque las fuentes citadas son exactamente los sitios donde necesitas estar. No hay que adivinarlo.
 
-## Lo que no te va a funcionar
+La prueba hay que repetirla, y ahí es donde se abandona. Si la haces siempre con el mismo guion, déjalo escrito como una skill y lánzala cuando toque, en vez de reescribir el prompt cada mes: tienes los pasos en [cómo crear una skill en ChatGPT](/blog/crear-una-skill-en-chatgpt). Para el guion en sí, nos sirve el mismo criterio que usamos en la [skill de SEO para IA](/blog/skill-seo-para-ia): preguntas de compra reales, no términos genéricos. Y cuando quieras pasar de capturas sueltas a seguimiento, está en [cómo medir si la IA te cita](/blog/medir-si-la-ia-te-cita).
 
-Publicar cuarenta artículos genéricos sobre tu categoría. Los modelos no premian volumen, y ese contenido ya existe cien veces.
+## ¿Qué no te va a funcionar?
 
-Tampoco funciona pagar por aparecer en listados de baja calidad. Ese tipo de sitio pesa poco y cuesta dinero.
+Publicar cuarenta artículos genéricos sobre tu categoría. Los modelos no premian volumen y ese contenido ya existe cien veces.
 
-Y no esperes constancia: la misma pregunta hecha dos veces puede dar respuestas distintas. Se mide por tendencia a lo largo de semanas, no por capturas de pantalla.
+Pagar por aparecer en listados de baja calidad tampoco. Ese tipo de sitio pesa poco y cuesta dinero.
 
-## Preguntas rápidas
+Y no esperes constancia: la misma pregunta hecha dos veces puede dar respuestas distintas. Esto se mide por tendencia a lo largo de semanas, no con una captura de pantalla.
+
+## Preguntas frecuentes
+
+**¿Cómo puede una empresa B2B aparecer en ChatGPT?**
+Dejando que OAI-SearchBot y sus IPs lleguen a tu web, publicando respuestas que se entiendan fuera de contexto y consiguiendo que te nombren las fuentes que ChatGPT ya cita en tu categoría.
 
 **¿Cuánto tarda en notarse?**
-Los cambios técnicos, en semanas. La presencia en fuentes de terceros, en meses. Quien te prometa aparecer en ChatGPT en treinta días te está vendiendo humo.
+Los cambios técnicos, semanas. La presencia en fuentes de terceros, meses. Quien te prometa aparecer en ChatGPT en treinta días te está vendiendo humo.
 
-**¿Sirve el SEO clásico para esto?**
-Bastante, sí. Perplexity y ChatGPT buscan en la web en vivo, así que rankear sigue ayudando. [Aquí lo desarrollamos](/blog/geo-y-seo-que-cambia).
+**¿Sirve el SEO de siempre para esto?**
+Bastante. ChatGPT y Perplexity buscan en la web en vivo, así que rankear sigue ayudando. [Qué cambia de verdad entre GEO y SEO](/blog/geo-y-seo-que-cambia).
 
-**¿Cómo sé si estoy apareciendo?**
-Con seguimiento sistemático, no a mano. [Te contamos cómo se mide](/blog/medir-si-la-ia-te-cita).
+**¿Hay que estar en Bing para salir en ChatGPT?**
+La ayuda oficial dice que ChatGPT search se apoya a veces en proveedores de búsqueda de terceros, y nombra a Microsoft y a Shopify, pero no publica ningún requisito de indexación en Bing. Lo que sí pide es dejar pasar a OAI-SearchBot y a sus IPs.
 
 **¿Y el archivo llms.txt?**
-Menos de lo que te han dicho. [Los datos, aquí](/blog/llms-txt-sirve-de-algo).
+Menos de lo que te han contado. [Los datos, aquí](/blog/llms-txt-sirve-de-algo).
 
-## Dónde empezamos nosotros
+## Por dónde empezaríamos nosotros
 
-Con la prueba de los diez prompts, porque cuesta una tarde y te dice si tienes un problema de visibilidad o uno de categoría. A partir de ahí, primero lo técnico, que es rápido y barato, y luego la presencia en las fuentes que el propio modelo te ha señalado.
+Por la prueba de los diez prompts, porque cuesta una tarde y te dice si tienes un problema de visibilidad o uno de categoría. Después, lo técnico, que es rápido y barato: robots.txt, IPs del CDN y HTML servido. Y al final, lo lento, que es la presencia en las fuentes que el propio modelo te ha señalado.
 
 Es parte de lo que hacemos en [SEO y contenido](/servicios/seo). Si quieres, [media hora y miramos qué responde la IA sobre ti](/#contacto).
