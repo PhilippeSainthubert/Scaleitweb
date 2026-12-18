@@ -1,0 +1,124 @@
+---
+/**
+ * Landing de reserva: la llamada de 30 minutos con el equipo.
+ *
+ * El calendario y el formulario son los de GHL (calendario «Llamada con
+ * Scale It»): al reservar, el flujo de GHL crea el negocio en el pipeline de
+ * ventas. Esta página solo lo enmarca y pasa al iframe los parámetros de la
+ * URL (ref, utm_*), para saber qué afiliado o qué campaña trajo la reserva.
+ */
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+
+const RESERVA = 'https://api.leadconnectorhq.com/widget/bookings/llamada-scale-it';
+
+const pasos = [
+  {
+    titulo: 'Tu situación, en 10 minutos',
+    texto: 'Qué vendés, a quién, cuánto vale un cliente nuevo y de dónde salen hoy las oportunidades.',
+  },
+  {
+    titulo: 'Dónde está el cuello de botella',
+    texto: 'Captación, conversión o seguimiento. Te decimos cuál frena más y por qué, con lo que vemos en tu caso.',
+  },
+  {
+    titulo: 'Qué haríamos primero',
+    texto: 'El primer paso concreto y cuánto costaría. Si no somos la solución, también te lo decimos.',
+  },
+];
+
+const socios = [
+  { nombre: 'Philippe Saint-Hubert', rol: 'Sistemas, estrategia y agentes', foto: '/philippe.jpeg' },
+  { nombre: 'Patrick Saint-Hubert', rol: 'Outbound y generación de demanda', foto: '/patrick.jpeg' },
+];
+---
+
+<Layout
+  title="Llamada con el equipo de Scale It | Reserva 30 minutos"
+  description="Reservá una llamada de 30 minutos con el equipo de Scale It. Repasamos tu sistema de captación B2B y te decimos qué haríamos primero."
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      compacta
+      eyebrow="Agenda"
+      figuras={['pulpo']}
+      titulo="Llamada con el equipo de Scale It"
+      entradilla="Media hora por videollamada con uno de los dos socios. Elegí el día y la hora que te vengan bien y contanos un poco de tu empresa."
+    />
+
+    <section class="border-t border-line py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-5" data-revelar-grupo>
+          <p class="eyebrow">Qué pasa en la llamada</p>
+          <h2 class="display-md mt-4 text-balance">30 minutos y salís con un primer paso</h2>
+          <ol class="mt-8 space-y-6">
+            {pasos.map((p, i) => (
+              <li class="flex gap-4">
+                <span class="mt-0.5 font-mono text-[12px] text-accent">0{i + 1}</span>
+                <div>
+                  <h3 class="text-[17px] font-semibold tracking-[-0.015em] text-ink">{p.titulo}</h3>
+                  <p class="mt-1.5 text-[15px] leading-relaxed text-ink-2">{p.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="mt-10 border-t border-line pt-8">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Con quién vas a hablar</p>
+            <ul class="mt-5 space-y-4">
+              {socios.map((s) => (
+                <li class="flex items-center gap-4">
+                  <img src={s.foto} alt={s.nombre} width="52" height="52" class="h-13 w-13 rounded-full object-cover" loading="lazy" />
+                  <div>
+                    <p class="text-[15px] font-semibold text-ink">{s.nombre}</p>
+                    <p class="text-[13.5px] text-ink-3">{s.rol}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p class="mt-10 text-[13.5px] leading-relaxed text-ink-3">
+            Es por Google Meet y el enlace te llega por correo al reservar. Si ninguna hora te encaja, escribinos a
+            <a class="prose-link" href="mailto:philippe@growth-scaleit.com">philippe@growth-scaleit.com</a>.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7" data-revelar>
+          <div class="card overflow-hidden p-0">
+            <iframe
+              id="reserva-scale-it"
+              src={RESERVA}
+              data-base={RESERVA}
+              title="Reservar llamada con el equipo de Scale It"
+              loading="lazy"
+              scrolling="no"
+              style="width:100%;min-height:780px;border:none;overflow:hidden;"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script is:inline src="https://link.msgsndr.com/js/form_embed.js"></script>
+<script is:inline>
+  // Pasa al calendario los parámetros de la URL (ref de afiliado, utm_*), para
+  // que GHL sepa de dónde vino la reserva.
+  (function () {
+    var f = document.getElementById('reserva-scale-it');
+    if (!f) return;
+    var q = new URLSearchParams(location.search), extra = new URLSearchParams();
+    q.forEach(function (v, k) { if (/^(utm_|ref$)/.test(k)) extra.set(k, v); });
+    if (q.get('ref') && !q.get('utm_source')) { extra.set('utm_source', 'afiliado'); extra.set('utm_campaign', q.get('ref')); }
+    var s = extra.toString();
+    if (s) f.src = f.dataset.base + (f.dataset.base.indexOf('?') < 0 ? '?' : '&') + s;
+  })();
+</script>

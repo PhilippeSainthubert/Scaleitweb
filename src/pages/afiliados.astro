@@ -1,0 +1,341 @@
+---
+/**
+ * Programa de afiliados: setters, SDRs y comerciales que nos traen clientes a éxito.
+ *
+ * Las cifras son las que Philippe ofrece por LinkedIn (16-dic-2026): 300 US$ al
+ * mes durante los tres primeros meses de cada cliente, 900 US$ por cliente.
+ * Los nichos, señales y descartes salen de scale-it-plan/NICHOS-Y-ICP.md.
+ *
+ * El enlace de reserva lleva ?ref= para atribuir cada llamada al afiliado
+ * (la página de reserva lo pasa a GHL como utm_campaign).
+ */
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import Acordeon from '../components/Acordeon.astro';
+
+const RESERVA = '/llamada-con-el-equipo-scale-it';
+
+const pasos = [
+  { titulo: 'Elegís empresas que encajen', texto: 'Con la guía de abajo: empresas que venden a otras empresas, de 15 a 200 empleados, que pueden invertir 1.500 US$ o más al mes.' },
+  { titulo: 'Las contactás a tu manera', texto: 'LinkedIn, teléfono, correo o tu red. Les proponés una llamada de 30 minutos con nuestro equipo para ver cómo conseguir más clientes.' },
+  { titulo: 'Reservan con tu enlace', texto: 'Les pasás la página de reserva con tu nombre al final. Así cada llamada queda registrada a tu nombre, sin planillas ni discusiones.' },
+  { titulo: 'Nosotros cerramos, vos cobrás', texto: 'Hacemos la llamada, la propuesta y el cierre. Cuando el cliente firma y paga, empezás a cobrar.' },
+];
+
+const nichos = [
+  {
+    nombre: 'Industria y fabricación B2B',
+    quien: 'Fabricantes de componentes, maquinaria, envases, automatización o tratamiento de superficies. De 15 a 150 empleados.',
+    porque: 'Cada pedido vale de 20.000 a 200.000 €. Un solo cliente nuevo les paga el año.',
+    decide: 'Director general o director comercial',
+  },
+  {
+    nombre: 'Servicios técnicos B2B',
+    quien: 'Eficiencia energética, mantenimiento industrial, instalaciones, prevención, calidad, ciberseguridad para pymes.',
+    porque: 'Contratos recurrentes de 15.000 a 100.000 € al año, y crecen por normativa nueva.',
+    decide: 'Gerente o director comercial',
+  },
+  {
+    nombre: 'Despachos y consultoras especializadas',
+    quien: 'Propiedad industrial, fiscal internacional, laboral de empresa, extranjería corporativa, subvenciones.',
+    porque: 'Igualas altas y clientes que duran años. Hoy dependen de que el socio salga a hacer contactos.',
+    decide: 'Socio director',
+  },
+  {
+    nombre: 'Logística y transporte especializado',
+    quien: 'Transporte de carga, frío, aduanas, almacenaje para empresas.',
+    porque: 'Contratos anuales con empresas y poca captación más allá del boca a boca.',
+    decide: 'Gerente o director comercial',
+  },
+  {
+    nombre: 'Software vertical y ERP de nicho',
+    quien: 'Software para un sector concreto (construcción, talleres, clínicas, despachos), no el SaaS genérico.',
+    porque: 'Licencias anuales y clientes que se quedan años.',
+    decide: 'CEO o director comercial',
+  },
+  {
+    nombre: 'Construcción y reforma de proyecto grande',
+    quien: 'Constructoras e instaladoras que trabajan para empresas, naves, oficinas o comunidades.',
+    porque: 'Proyectos de seis cifras: una obra paga muchos meses de marketing.',
+    decide: 'Gerente o director comercial',
+  },
+];
+
+const senales = [
+  'Buscan su primer perfil de marketing y la vacante lleva meses abierta.',
+  'Entró a dirigir la segunda generación, el hijo o la hija del fundador.',
+  'Tienen la web vieja, sin formulario o sin datos de contacto claros.',
+  'Rehicieron la web hace poco pero no miden nada.',
+  'Van a ferias del sector: si pagan un stand, tienen presupuesto de captación.',
+  'Les llega una normativa nueva que los obliga a algo (servicios técnicos).',
+];
+
+const evitar = [
+  'Tiendas online y negocios que venden a consumidores con ticket bajo.',
+  'Startups sin ventas todavía.',
+  'Empresas de más de 250 empleados: compras y legal alargan todo meses.',
+  'Quien solo quiere que le lleven las redes sociales.',
+  'Quien busca un comercial barato y no un sistema.',
+];
+
+const calificar = [
+  '¿Venden a otras empresas?',
+  '¿Cuánto les deja un cliente nuevo en un año? Tiene que ser más de 6.000 €.',
+  '¿Cuántas personas tienen en ventas? Lo ideal es de 2 a 10.',
+  '¿De dónde salen hoy los clientes nuevos?',
+  '¿Podrían invertir 1.500 US$ al mes si eso les trae clientes?',
+];
+
+const faq = [
+  { q: '¿Hay sueldo fijo?', a: 'No. Es un programa a éxito: cobrás por cada cliente que firma con nosotros a través tuyo. Por eso no hay horarios ni mínimos, trabajás cuando y como quieras.' },
+  { q: '¿Cuánto cobro exactamente?', a: '300 US$ por mes durante los tres primeros meses de cada cliente que traigas: 900 US$ por cliente. Si traés diez clientes, son 9.000 US$.' },
+  { q: '¿Cuándo cobro?', a: 'Cada mes que el cliente nos paga su cuota, durante sus tres primeros meses. Cobrás después de que pague el cliente, nunca antes.' },
+  { q: '¿Tengo que vender o cerrar?', a: 'No. Tu trabajo es encontrar la empresa y conseguir que reserve la llamada. La propuesta, el precio y el cierre los hacemos nosotros.' },
+  { q: '¿Cómo sé que el cliente queda a mi nombre?', a: 'Porque reserva con tu enlace (la página de reserva con ?ref=tu-nombre). Si una empresa ya estaba hablando con nosotros antes, no cuenta como tuya.' },
+  { q: '¿Puedo trabajar desde cualquier país?', a: 'Sí. Es en remoto. Las empresas pueden ser de España o de América Latina.' },
+  { q: '¿Qué le prometo a la empresa?', a: 'Solo una llamada de 30 minutos donde le decimos qué haríamos primero. No prometas resultados ni precios: eso lo vemos nosotros con cada caso.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const check = 'M4.5 12.75l6 6 9-13.5';
+---
+
+<Layout
+  title="Programa de afiliados | Scale It"
+  description="Conseguinos empresas que necesiten más clientes y cobrá 900 US$ por cada una que firme. A éxito, en remoto, desde cualquier país."
+  schema={schema}
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      eyebrow="Programa de afiliados"
+      figuras={['lobo']}
+      titulo="Traenos clientes y cobrá 900 US$ por cada uno"
+      entradilla="Buscamos setters, SDRs y comerciales que nos presenten empresas que necesitan más clientes. Vos conseguís la llamada, nosotros cerramos y te pagamos cada mes durante los tres primeros meses del cliente."
+    >
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#sumarme" class="btn btn-primary">Quiero sumarme</a>
+        <a href="#a-quien" class="btn btn-ghost">A quién llamar</a>
+      </div>
+    </PageHero>
+
+    <!-- Video y qué hacemos -->
+    <section class="border-t border-line py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-5 flex justify-center" data-revelar>
+          <video
+            class="w-full max-w-[340px] rounded-3xl border border-line shadow-[0_30px_80px_-40px_rgba(10,22,40,0.45)]"
+            src="/video/que-hacemos.mp4"
+            poster="/video/que-hacemos.jpg"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+        </div>
+        <div class="lg:col-span-7" data-revelar-grupo>
+          <p class="eyebrow">Qué vendés cuando nos presentás</p>
+          <h2 class="display-lg mt-4 text-balance">Un sistema que le trae clientes a la empresa, operado por agentes de IA</h2>
+          <p class="lede mt-5">
+            Montamos y operamos la captación de clientes de empresas B2B: outbound, SEO y posicionamiento en buscadores de IA,
+            publicidad, CRM y agentes que hacen el trabajo repetitivo. Las personas supervisan cada entrega.
+          </p>
+          <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+            {['Outbound por LinkedIn y correo', 'SEO y GEO', 'Publicidad paga', 'CRM y automatización', 'Agentes de IA a medida', 'Panel de resultados por canal'].map((x) => (
+              <li class="flex items-start gap-2.5 text-[15px] text-ink">
+                <svg class="mt-[3px] h-4 w-4 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={check} /></svg>
+                {x}
+              </li>
+            ))}
+          </ul>
+          <p class="mt-8 text-[14.5px] text-ink-3">Un cliente paga entre 1.500 y 3.000 US$ al mes, según lo que haya que montar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuánto ganás -->
+    <section class="border-t border-line bg-surface py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-2xl" data-revelar-grupo>
+          <p class="eyebrow">Cuánto ganás</p>
+          <h2 class="display-lg mt-4 text-balance">300 US$ al mes por cliente, durante tres meses</h2>
+          <p class="lede mt-5">Sin fijo y sin mínimos. Cobrás después de que el cliente pague, cada mes de sus tres primeros meses.</p>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-3" data-revelar-grupo="110">
+          {[
+            { cifra: '300 US$', texto: 'por mes, por cada cliente que traigas' },
+            { cifra: '900 US$', texto: 'en total por cliente (tres meses)' },
+            { cifra: '9.000 US$', texto: 'si traés diez clientes' },
+          ].map((c) => (
+            <div class="card p-8">
+              <p class="text-[2.6rem] font-semibold leading-none tracking-[-0.04em] text-ink">{c.cifra}</p>
+              <p class="mt-3 text-[15px] text-ink-2">{c.texto}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="border-t border-line py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-2xl" data-revelar-grupo>
+          <p class="eyebrow">Cómo funciona</p>
+          <h2 class="display-lg mt-4 text-balance">Vos abrís la puerta, nosotros hacemos el resto</h2>
+        </div>
+        <ol class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-revelar-grupo="90">
+          {pasos.map((p, i) => (
+            <li class="card p-7">
+              <span class="font-mono text-[12px] text-accent">0{i + 1}</span>
+              <h3 class="mt-4 text-[18px] font-semibold tracking-[-0.015em] text-ink">{p.titulo}</h3>
+              <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{p.texto}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="card mt-8 p-7" data-revelar>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Tu enlace de reserva</p>
+          <p class="mt-3 break-all font-mono text-[15px] text-ink">
+            growth-scaleit.com{RESERVA}?ref=<span class="text-accent">tu-nombre</span>
+          </p>
+          <p class="mt-3 text-[14px] text-ink-2">Cambiá <span class="font-mono">tu-nombre</span> por tu nombre y apellido sin espacios (por ejemplo <span class="font-mono">?ref=ana-garcia</span>) y usá siempre el mismo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- A quién llamar -->
+    <section id="a-quien" class="border-t border-line bg-surface py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl" data-revelar-grupo>
+          <p class="eyebrow">A quién llamar</p>
+          <h2 class="display-lg mt-4 text-balance">Empresas medianas que venden a otras empresas y pueden invertir 1.500 US$ al mes</h2>
+          <p class="lede mt-5">
+            Lo que decide no es cuánto factura la empresa, sino cuánto vale para ella un cliente nuevo. Si un cliente le deja más de
+            6.000 € al año, invertir 1.500 al mes en conseguir más le sale a cuenta. Buscá de 15 a 200 empleados, en España o América Latina.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-revelar-grupo="90">
+          {nichos.map((n, i) => (
+            <article class="card flex flex-col p-7">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{i < 3 ? 'Prioridad alta' : 'También encaja'}</p>
+              <h3 class="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-ink">{n.nombre}</h3>
+              <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{n.quien}</p>
+              <p class="mt-3 text-[14.5px] leading-relaxed text-ink">{n.porque}</p>
+              <p class="mt-auto pt-5 text-[13.5px] text-ink-3"><span class="font-medium text-ink-2">Quién decide:</span> {n.decide}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-14 grid gap-10 lg:grid-cols-3">
+          <div data-revelar-grupo>
+            <h3 class="text-[19px] font-semibold tracking-[-0.02em] text-ink">Señales de que es buen momento</h3>
+            <ul class="mt-5 space-y-3">
+              {senales.map((s) => (
+                <li class="flex items-start gap-2.5 text-[14.5px] text-ink-2">
+                  <svg class="mt-[3px] h-4 w-4 shrink-0 text-positive" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={check} /></svg>
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div data-revelar-grupo>
+            <h3 class="text-[19px] font-semibold tracking-[-0.02em] text-ink">Cinco preguntas para calificar</h3>
+            <ol class="mt-5 space-y-3">
+              {calificar.map((c, i) => (
+                <li class="flex gap-3 text-[14.5px] text-ink-2"><span class="font-mono text-[12px] text-accent">{i + 1}</span>{c}</li>
+              ))}
+            </ol>
+          </div>
+          <div data-revelar-grupo>
+            <h3 class="text-[19px] font-semibold tracking-[-0.02em] text-ink">A quién no llamar</h3>
+            <ul class="mt-5 space-y-3">
+              {evitar.map((e) => (
+                <li class="flex items-start gap-2.5 text-[14.5px] text-ink-2"><span class="mt-[2px] text-ink-3">✕</span>{e}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="card mt-14 p-8" data-revelar>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Para abrir la conversación</p>
+          <p class="mt-4 text-[17px] leading-relaxed text-ink">
+            Hola, te llamo porque trabajo con un equipo que les consigue clientes nuevos a empresas como la tuya, que venden a otras empresas.
+            ¿Hoy los clientes nuevos te llegan sobre todo por recomendación? Te propongo media hora con ellos: te dicen qué harían primero en tu caso y, si no encaja, te lo dicen también.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="border-t border-line py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-4" data-revelar-grupo>
+          <p class="eyebrow">Preguntas</p>
+          <h2 class="display-lg mt-4 text-balance">Lo que nos preguntan los afiliados</h2>
+        </div>
+        <div class="lg:col-span-8" data-revelar>
+          <Acordeon preguntas={faq} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Sumarme -->
+    <section id="sumarme" class="border-t border-line bg-surface py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-5" data-revelar-grupo>
+          <p class="eyebrow">Sumate</p>
+          <h2 class="display-lg mt-4 text-balance">Dejanos tus datos y empezá esta semana</h2>
+          <p class="lede mt-5">Te escribimos para confirmar tu enlace y resolver dudas. Si preferís hablarlo antes, reservá una llamada.</p>
+          <a href={`${RESERVA}?ref=afiliado-nuevo`} class="btn btn-ghost mt-8">Reservar una llamada</a>
+        </div>
+        <div class="lg:col-span-7" data-revelar>
+          <form action="https://formsubmit.co/philosh95@gmail.com" method="POST" class="card grid gap-4 p-8">
+            <input type="hidden" name="_subject" value="Nuevo afiliado de Scale It" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="box" />
+            <input type="hidden" name="_next" value="https://www.growth-scaleit.com/gracias" />
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" />
+            <input type="hidden" name="origen" value="afiliados" />
+            {[
+              { n: 'nombre', l: 'Nombre y apellido', t: 'text', r: true, a: 'name' },
+              { n: 'email', l: 'Correo', t: 'email', r: true, a: 'email' },
+              { n: 'linkedin', l: 'Tu LinkedIn', t: 'url', r: true, a: 'url' },
+              { n: 'pais', l: 'País', t: 'text', r: true, a: 'country-name' },
+            ].map((c) => (
+              <label class="grid gap-1.5 text-[13.5px] font-medium text-ink">
+                {c.l}
+                <input type={c.t} name={c.n} required={c.r} autocomplete={c.a} class="rounded-xl border border-line bg-bg px-4 py-3 text-[15px] font-normal text-ink outline-none focus:border-accent" />
+              </label>
+            ))}
+            <label class="grid gap-1.5 text-[13.5px] font-medium text-ink">
+              Tu experiencia
+              <select name="experiencia" required class="rounded-xl border border-line bg-bg px-4 py-3 text-[15px] font-normal text-ink outline-none focus:border-accent">
+                <option value="">Elegí una opción</option>
+                <option>Setter o appointment setter</option>
+                <option>SDR o BDR</option>
+                <option>Closer</option>
+                <option>Comercial o agente de ventas</option>
+                <option>Estoy en formación</option>
+                <option>Otra</option>
+              </select>
+            </label>
+            <label class="grid gap-1.5 text-[13.5px] font-medium text-ink">
+              ¿A qué tipo de empresas pensás llamar?
+              <textarea name="nichos" rows="3" class="rounded-xl border border-line bg-bg px-4 py-3 text-[15px] font-normal text-ink outline-none focus:border-accent"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary mt-2 justify-self-start">Quiero ser afiliado</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
