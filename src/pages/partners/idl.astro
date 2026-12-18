@@ -1,0 +1,183 @@
+---
+/**
+ * Brief para el equipo de IDL Consulting (lead generation por teléfono, cobran solo visitas validadas).
+ * Página sin indexar: se le pasa el enlace a Rosa Mazuelas y a su equipo.
+ * Los nichos, señales y descartes son los mismos que /afiliados (scale-it-plan/NICHOS-Y-ICP.md).
+ * Las condiciones económicas no van acá: son las que se acuerden con Philippe.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+
+const RESERVA = 'growth-scaleit.com/llamada-con-el-equipo-scale-it?ref=idl';
+
+const servicios = ['Outbound por LinkedIn y correo', 'SEO y posicionamiento en buscadores de IA', 'Publicidad en Google y LinkedIn', 'CRM y automatización comercial', 'Agentes de IA a medida', 'Panel de resultados por canal'];
+
+const nichos = [
+  { nombre: 'Industria y fabricación B2B', quien: 'Componentes, maquinaria, envases, automatización, tratamiento de superficies. De 15 a 150 empleados.', decide: 'Director general o director comercial' },
+  { nombre: 'Servicios técnicos B2B', quien: 'Eficiencia energética, mantenimiento industrial, instalaciones, prevención, calidad, ciberseguridad para pymes.', decide: 'Gerente o director comercial' },
+  { nombre: 'Despachos y consultoras especializadas', quien: 'Propiedad industrial, fiscal internacional, laboral de empresa, extranjería corporativa, subvenciones.', decide: 'Socio director' },
+  { nombre: 'Logística y transporte especializado', quien: 'Transporte de carga, frío, aduanas, almacenaje para empresas.', decide: 'Gerente o director comercial' },
+  { nombre: 'Software vertical y ERP de nicho', quien: 'Software para un sector concreto (construcción, talleres, clínicas, despachos), no el SaaS genérico.', decide: 'CEO o director comercial' },
+  { nombre: 'Construcción y reforma para empresas', quien: 'Constructoras e instaladoras de naves, oficinas y comunidades.', decide: 'Gerente o director comercial' },
+];
+
+const valida = [
+  { t: 'Con quien decide', d: 'Gerente, director general, director comercial o socio director. No vale con un técnico ni con recepción.' },
+  { t: 'Empresa dentro del perfil', d: 'Vende a otras empresas, tiene de 15 a 200 empleados y un cliente nuevo le deja más de 6.000 € al año.' },
+  { t: 'Sabe a qué viene', d: 'Media hora con Scale It para ver cómo conseguir más clientes. No se le vende una auditoría gratis ni otra cosa.' },
+  { t: 'Agendada y celebrada', d: 'Reservada en nuestro calendario con el enlace de IDL y celebrada. Si no se presenta y no la reprograma, no cuenta.' },
+  { t: 'Nueva para nosotros', d: 'No estaba hablando con Scale It en los últimos 90 días. Si ya la teníamos, os lo decimos el mismo día.' },
+];
+
+const senales = [
+  'Buscan su primer perfil de marketing y la vacante lleva meses abierta.',
+  'Ha entrado a dirigir la segunda generación.',
+  'La web es vieja, no tiene formulario o no mide nada.',
+  'Van a ferias del sector: si pagan un stand, tienen presupuesto de captación.',
+  'Les llega una normativa nueva que les obliga a algo (servicios técnicos).',
+];
+
+const evitar = [
+  'Tiendas online y negocios que venden a consumidores con ticket bajo.',
+  'Startups sin ventas todavía.',
+  'Empresas de más de 250 empleados: compras y legal alargan todo meses.',
+  'Banca, seguros, fintech y agencias de marketing o ventas.',
+  'Quien solo quiere que le lleven las redes sociales.',
+];
+
+const preguntas = [
+  '¿Vendéis a otras empresas?',
+  '¿Cuánto os deja un cliente nuevo en un año?',
+  '¿Cuántas personas tenéis en ventas?',
+  '¿De dónde os llegan hoy los clientes nuevos?',
+  '¿Podríais invertir unos 1.500 € al mes si eso os trae clientes?',
+];
+
+const objeciones = [
+  { q: '¿Cuánto cuesta?', a: 'Depende de lo que haya que montar, normalmente entre 1.500 y 3.000 € al mes. En la llamada te dicen qué harían y cuánto costaría, sin compromiso.' },
+  { q: 'Ya tenemos agencia.', a: 'Perfecto, la llamada te sirve de segunda opinión: te dicen qué cambiarían. Si lo que tenéis funciona, te lo dirán también.' },
+  { q: 'Mándame información.', a: 'Te la mando, pero en media hora te cuentan qué harían en tu caso, que es lo que de verdad sirve. ¿Te va mejor el martes o el jueves?' },
+  { q: 'Ahora no es buen momento.', a: '¿Cuándo lo sería? Lo dejo agendado para entonces y te lo confirmo el día antes.' },
+];
+---
+
+<Layout
+  title="Brief para IDL Consulting | Scale It"
+  description="Qué vende Scale It, a quién llamar y qué cuenta como visita válida."
+  noindex
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      eyebrow="Brief para IDL Consulting"
+      figuras={['pulpo']}
+      titulo="A quién llamar para Scale It y qué cuenta como visita"
+      entradilla="Todo lo que necesita vuestro equipo para empezar: qué vendemos, a qué empresas, quién decide, el guion y cómo agendar para que cada visita quede a nombre de IDL."
+    >
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#visita" class="btn btn-primary">Qué es una visita válida</a>
+        <a href="#guion" class="btn btn-ghost">Guion</a>
+      </div>
+    </PageHero>
+
+    <section class="border-t border-line py-20 sm:py-24">
+      <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12">
+        <div class="lg:col-span-5" data-revelar-grupo>
+          <p class="eyebrow">Qué vendemos</p>
+          <h2 class="display-md mt-4 text-balance">Un sistema para que una empresa B2B consiga clientes nuevos cada mes</h2>
+          <p class="lede mt-5">Somos una agencia de growth B2B en Barcelona. Montamos y operamos la captación de clientes de la empresa, con agentes de IA supervisados por el equipo. Un cliente nos paga entre 1.500 y 3.000 € al mes.</p>
+        </div>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-7" data-revelar-grupo="80">
+          {servicios.map((s) => <li class="card p-5 text-[15px] text-ink">{s}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-surface py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl" data-revelar-grupo>
+          <p class="eyebrow">A quién llamar</p>
+          <h2 class="display-md mt-4 text-balance">Empresas de 15 a 200 empleados que venden a otras empresas</h2>
+          <p class="lede mt-5">Lo que importa es cuánto vale para ellas un cliente nuevo. Si un cliente les deja más de 6.000 € al año, invertir 1.500 al mes en conseguir más les sale a cuenta. España primero; México, Chile y Colombia si lo hablamos antes.</p>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-revelar-grupo="90">
+          {nichos.map((n, i) => (
+            <article class="card flex flex-col p-7">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{i < 3 ? 'Prioridad alta' : 'También encaja'}</p>
+              <h3 class="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-ink">{n.nombre}</h3>
+              <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{n.quien}</p>
+              <p class="mt-auto pt-5 text-[13.5px] text-ink-3"><span class="font-medium text-ink-2">Quién decide:</span> {n.decide}</p>
+            </article>
+          ))}
+        </div>
+        <div class="mt-14 grid gap-10 lg:grid-cols-2">
+          <div data-revelar-grupo>
+            <h3 class="text-[19px] font-semibold tracking-[-0.02em] text-ink">Señales de buen momento</h3>
+            <ul class="mt-5 space-y-3">{senales.map((s) => <li class="text-[14.5px] text-ink-2">· {s}</li>)}</ul>
+          </div>
+          <div data-revelar-grupo>
+            <h3 class="text-[19px] font-semibold tracking-[-0.02em] text-ink">A quién no llamar</h3>
+            <ul class="mt-5 space-y-3">{evitar.map((e) => <li class="text-[14.5px] text-ink-2">✕ {e}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visita" class="border-t border-line py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-3xl" data-revelar-grupo>
+          <p class="eyebrow">Visita válida</p>
+          <h2 class="display-md mt-4 text-balance">Cuenta como visita si cumple las cinco</h2>
+        </div>
+        <ol class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-revelar-grupo="90">
+          {valida.map((v, i) => (
+            <li class="card p-7">
+              <p class="font-mono text-[12px] text-accent">{i + 1}</p>
+              <h3 class="mt-2 text-[18px] font-semibold tracking-[-0.02em] text-ink">{v.t}</h3>
+              <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{v.d}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="card mt-10 p-7" data-revelar>
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Cómo agendar</p>
+          <p class="mt-3 break-all font-mono text-[15px] text-ink">{RESERVA}</p>
+          <p class="mt-3 text-[14.5px] text-ink-2">Reservad siempre con este enlace, con el correo y el nombre de la persona que decide. Así cada visita queda a nombre de IDL. Llamadas de 30 minutos por Google Meet, de lunes a viernes de 9 a 17 (hora de Madrid). Os confirmamos cada visita y os decimos cuáles se celebraron.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guion" class="border-t border-line bg-surface py-20 sm:py-24">
+      <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2">
+        <div data-revelar-grupo>
+          <p class="eyebrow">Guion</p>
+          <h2 class="display-md mt-4 text-balance">Para abrir la llamada</h2>
+          <div class="card mt-8 p-7 text-[16px] leading-relaxed text-ink">
+            Hola, te llamo de parte de Scale It, un equipo de Barcelona que consigue clientes nuevos a empresas como la vuestra, que venden a otras empresas. ¿Hoy los clientes nuevos os llegan sobre todo por recomendación? Te propongo media hora con ellos: te dicen qué harían primero en tu caso y, si no encaja, te lo dicen también.
+          </div>
+          <h3 class="mt-10 text-[19px] font-semibold tracking-[-0.02em] text-ink">Cinco preguntas para calificar</h3>
+          <ol class="mt-5 space-y-3">
+            {preguntas.map((p, i) => <li class="flex gap-3 text-[14.5px] text-ink-2"><span class="font-mono text-[12px] text-accent">{i + 1}</span>{p}</li>)}
+          </ol>
+        </div>
+        <div data-revelar-grupo>
+          <p class="eyebrow">Objeciones</p>
+          <h2 class="display-md mt-4 text-balance">Lo que os van a decir</h2>
+          <div class="mt-8 space-y-4">
+            {objeciones.map((o) => (
+              <div class="card p-6">
+                <p class="text-[15.5px] font-semibold text-ink">{o.q}</p>
+                <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{o.a}</p>
+              </div>
+            ))}
+          </div>
+          <p class="mt-8 text-[14.5px] text-ink-2">No prometáis resultados ni precios cerrados: eso lo vemos nosotros con cada empresa. Dudas: <a class="text-accent hover:underline" href="mailto:philippe@growth-scaleit.com">philippe@growth-scaleit.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
