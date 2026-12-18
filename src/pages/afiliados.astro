@@ -91,6 +91,7 @@ const calificar = [
 const faq = [
   { q: '¿Hay sueldo fijo?', a: 'No. Es un programa a éxito: cobrás por cada cliente que firma con nosotros a través tuyo. Por eso no hay horarios ni mínimos, trabajás cuando y como quieras.' },
   { q: '¿Cuánto cobro exactamente?', a: '300 US$ por mes durante los tres primeros meses de cada cliente que traigas: 900 US$ por cliente. Si traés diez clientes, son 9.000 US$.' },
+  { q: '¿Cobro en dólares o en euros?', a: 'Depende de dónde vivas. En América Latina, en dólares: 300 US$ al mes y 900 US$ por cliente. En Europa, en euros: 300 € al mes y 900 € por cliente.' },
   { q: '¿Cuándo cobro?', a: 'Cada mes que el cliente nos paga su cuota, durante sus tres primeros meses. Cobrás después de que pague el cliente, nunca antes.' },
   { q: '¿Tengo que vender o cerrar?', a: 'No. Tu trabajo es encontrar la empresa y conseguir que reserve la llamada. La propuesta, el precio y el cierre los hacemos nosotros.' },
   { q: '¿Cómo sé que el cliente queda a mi nombre?', a: 'Porque reserva con tu enlace (la página de reserva con ?ref=tu-nombre). Si una empresa ya estaba hablando con nosotros antes, no cuenta como tuya.' },
@@ -166,7 +167,7 @@ const check = 'M4.5 12.75l6 6 9-13.5';
         <div class="max-w-2xl" data-revelar-grupo>
           <p class="eyebrow">Cuánto ganás</p>
           <h2 class="display-lg mt-4 text-balance">300 US$ al mes por cliente, durante tres meses</h2>
-          <p class="lede mt-5">Sin fijo y sin mínimos. Cobrás después de que el cliente pague, cada mes de sus tres primeros meses.</p>
+          <p class="lede mt-5">Sin fijo y sin mínimos. Cobrás después de que el cliente pague, cada mes de sus tres primeros meses. Si vivís en Europa, cobrás en euros: 300 € al mes, 900 € por cliente.</p>
         </div>
         <div class="mt-12 grid gap-5 md:grid-cols-3" data-revelar-grupo="110">
           {[
@@ -296,7 +297,7 @@ const check = 'M4.5 12.75l6 6 9-13.5';
           <a href={`${RESERVA}?ref=afiliado-nuevo`} class="btn btn-ghost mt-8">Reservar una llamada</a>
         </div>
         <div class="lg:col-span-7" data-revelar>
-          <form action="https://formsubmit.co/philosh95@gmail.com" method="POST" class="card grid gap-4 p-8">
+          <form action="https://formsubmit.co/philippe@growth-scaleit.com" method="POST" class="card grid gap-4 p-8">
             <input type="hidden" name="_subject" value="Nuevo afiliado de Scale It" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_template" value="box" />
