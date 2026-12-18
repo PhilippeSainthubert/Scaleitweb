@@ -4,7 +4,7 @@
  *
  * Las cifras son las que Philippe ofrece por LinkedIn (16-dic-2026): 300 US$ al
  * mes durante los tres primeros meses de cada cliente, 900 US$ por cliente.
- * Los nichos, señales y descartes salen de scale-it-plan/NICHOS-Y-ICP.md.
+ * Nichos, señales y descartes: 18-dic, Philippe pide negocios simples donde decide una persona, e-commerce incluido.
  *
  * El enlace de reserva lleva ?ref= para atribuir cada llamada al afiliado
  * (la página de reserva lo pasa a GHL como utm_campaign).
@@ -18,7 +18,7 @@ import Acordeon from '../components/Acordeon.astro';
 const RESERVA = '/llamada-con-el-equipo-scale-it';
 
 const pasos = [
-  { titulo: 'Elegís empresas que encajen', texto: 'Con la guía de abajo: empresas que venden a otras empresas, de 15 a 200 empleados, que pueden invertir 1.500 US$ o más al mes.' },
+  { titulo: 'Elegís empresas que encajen', texto: 'Con la guía de abajo: negocios que ya venden, donde decide el dueño o el gerente, y que pueden invertir 1.500 US$ o más al mes.' },
   { titulo: 'Las contactás a tu manera', texto: 'LinkedIn, teléfono, correo o tu red. Les proponés una llamada de 30 minutos con nuestro equipo para ver cómo conseguir más clientes.' },
   { titulo: 'Reservan con tu enlace', texto: 'Les pasás la página de reserva con tu nombre al final. Así cada llamada queda registrada a tu nombre, sin planillas ni discusiones.' },
   { titulo: 'Nosotros cerramos, vos cobrás', texto: 'Hacemos la llamada, la propuesta y el cierre. Cuando el cliente firma y paga, empezás a cobrar.' },
@@ -26,65 +26,64 @@ const pasos = [
 
 const nichos = [
   {
-    nombre: 'Industria y fabricación B2B',
-    quien: 'Fabricantes de componentes, maquinaria, envases, automatización o tratamiento de superficies. De 15 a 150 empleados.',
-    porque: 'Cada pedido vale de 20.000 a 200.000 €. Un solo cliente nuevo les paga el año.',
-    decide: 'Director general o director comercial',
+    nombre: 'Tiendas online que ya venden',
+    quien: 'Marcas propias de moda, cosmética, hogar, alimentación, mascotas o deporte, con ventas todos los meses.',
+    porque: 'Viven de la publicidad y del correo. Si les bajamos lo que pagan por venta, lo ven en semanas.',
+    decide: 'Fundador o fundadora',
   },
   {
-    nombre: 'Servicios técnicos B2B',
-    quien: 'Eficiencia energética, mantenimiento industrial, instalaciones, prevención, calidad, ciberseguridad para pymes.',
-    porque: 'Contratos recurrentes de 15.000 a 100.000 € al año, y crecen por normativa nueva.',
-    decide: 'Gerente o director comercial',
+    nombre: 'Clínicas y centros privados',
+    quien: 'Dental, estética, fisioterapia, psicología, veterinaria, fertilidad, oftalmología.',
+    porque: 'Un paciente nuevo vale cientos o miles. Necesitan agenda llena y que alguien conteste rápido.',
+    decide: 'Dueño, dueña o director médico',
   },
   {
-    nombre: 'Despachos y consultoras especializadas',
-    quien: 'Propiedad industrial, fiscal internacional, laboral de empresa, extranjería corporativa, subvenciones.',
-    porque: 'Igualas altas y clientes que duran años. Hoy dependen de que el socio salga a hacer contactos.',
-    decide: 'Socio director',
+    nombre: 'Academias y formación',
+    quien: 'Idiomas, oposiciones, autoescuelas, cursos online, escuelas de negocio pequeñas.',
+    porque: 'Captan alumnos cada temporada y casi siempre con el dueño haciendo todo a mano.',
+    decide: 'Director o dueño',
   },
   {
-    nombre: 'Logística y transporte especializado',
-    quien: 'Transporte de carga, frío, aduanas, almacenaje para empresas.',
-    porque: 'Contratos anuales con empresas y poca captación más allá del boca a boca.',
-    decide: 'Gerente o director comercial',
+    nombre: 'Servicios para el hogar de ticket alto',
+    quien: 'Reformas, placas solares, climatización, cocinas, ventanas, piscinas.',
+    porque: 'Cada trabajo vale miles. Con pocos presupuestos más al mes, el servicio se paga solo.',
+    decide: 'Dueño o gerente',
   },
   {
-    nombre: 'Software vertical y ERP de nicho',
-    quien: 'Software para un sector concreto (construcción, talleres, clínicas, despachos), no el SaaS genérico.',
-    porque: 'Licencias anuales y clientes que se quedan años.',
-    decide: 'CEO o director comercial',
+    nombre: 'Inmobiliarias y promotoras pequeñas',
+    quien: 'Agencias con varias oficinas o promotoras que venden obra nueva.',
+    porque: 'Una operación paga muchos meses. Viven de captar propietarios y compradores.',
+    decide: 'Dueño o gerente',
   },
   {
-    nombre: 'Construcción y reforma de proyecto grande',
-    quien: 'Constructoras e instaladoras que trabajan para empresas, naves, oficinas o comunidades.',
-    porque: 'Proyectos de seis cifras: una obra paga muchos meses de marketing.',
-    decide: 'Gerente o director comercial',
+    nombre: 'Servicios a empresas fáciles de explicar',
+    quien: 'Gestorías, asesorías, limpieza, mantenimiento, seguridad, formación para empresas.',
+    porque: 'Clientes que pagan cada mes durante años, y hoy crecen solo por recomendación.',
+    decide: 'Gerente',
   },
 ];
 
 const senales = [
-  'Buscan su primer perfil de marketing y la vacante lleva meses abierta.',
-  'Entró a dirigir la segunda generación, el hijo o la hija del fundador.',
-  'Tienen la web vieja, sin formulario o sin datos de contacto claros.',
-  'Rehicieron la web hace poco pero no miden nada.',
-  'Van a ferias del sector: si pagan un stand, tienen presupuesto de captación.',
-  'Les llega una normativa nueva que los obliga a algo (servicios técnicos).',
+  'Ya hacen publicidad en Instagram o Google, pero la lleva el dueño o un freelance.',
+  'Tienen buenas reseñas pero se los conoce poco fuera de su zona.',
+  'Abrieron otro local, otra clínica o lanzaron un producto nuevo.',
+  'Buscan a alguien de marketing y la vacante sigue abierta.',
+  'La web es vieja o no deja comprar, reservar o pedir presupuesto fácil.',
 ];
 
 const evitar = [
-  'Tiendas online y negocios que venden a consumidores con ticket bajo.',
-  'Startups sin ventas todavía.',
-  'Empresas de más de 250 empleados: compras y legal alargan todo meses.',
+  'Negocios que facturan poco o están empezando: 1.500 US$ al mes les pesa demasiado.',
+  'Empresas grandes donde decide un comité o un departamento de compras.',
+  'Banca, seguros y fintech.',
+  'Agencias de marketing o de ventas.',
   'Quien solo quiere que le lleven las redes sociales.',
-  'Quien busca un comercial barato y no un sistema.',
 ];
 
 const calificar = [
-  '¿Venden a otras empresas?',
-  '¿Cuánto les deja un cliente nuevo en un año? Tiene que ser más de 6.000 €.',
-  '¿Cuántas personas tienen en ventas? Lo ideal es de 2 a 10.',
+  '¿Sos vos quien decide estas cosas en el negocio?',
+  '¿Cuánto facturan al año? Tiene que ser más de 300.000 US$ o €.',
   '¿De dónde salen hoy los clientes nuevos?',
+  '¿Invierten ya algo en publicidad o marketing?',
   '¿Podrían invertir 1.500 US$ al mes si eso les trae clientes?',
 ];
 
@@ -145,11 +144,11 @@ const check = 'M4.5 12.75l6 6 9-13.5';
           <p class="eyebrow">Qué vendés cuando nos presentás</p>
           <h2 class="display-lg mt-4 text-balance">Un sistema que le trae clientes a la empresa, operado por agentes de IA</h2>
           <p class="lede mt-5">
-            Montamos y operamos la captación de clientes de empresas B2B: outbound, SEO y posicionamiento en buscadores de IA,
+            Montamos y operamos la captación de clientes de negocios que ya venden: publicidad, SEO y posicionamiento en buscadores de IA, outbound,
             publicidad, CRM y agentes que hacen el trabajo repetitivo. Las personas supervisan cada entrega.
           </p>
           <ul class="mt-8 grid gap-3 sm:grid-cols-2">
-            {['Outbound por LinkedIn y correo', 'SEO y GEO', 'Publicidad paga', 'CRM y automatización', 'Agentes de IA a medida', 'Panel de resultados por canal'].map((x) => (
+            {['Publicidad en Google, Meta y LinkedIn', 'SEO y GEO', 'Outbound por LinkedIn y correo', 'CRM, WhatsApp y automatización', 'Agentes de IA a medida', 'Panel de resultados por canal'].map((x) => (
               <li class="flex items-start gap-2.5 text-[15px] text-ink">
                 <svg class="mt-[3px] h-4 w-4 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={check} /></svg>
                 {x}
@@ -215,17 +214,17 @@ const check = 'M4.5 12.75l6 6 9-13.5';
       <div class="mx-auto max-w-6xl px-6">
         <div class="max-w-3xl" data-revelar-grupo>
           <p class="eyebrow">A quién llamar</p>
-          <h2 class="display-lg mt-4 text-balance">Empresas medianas que venden a otras empresas y pueden invertir 1.500 US$ al mes</h2>
+          <h2 class="display-lg mt-4 text-balance">Negocios que ya venden, donde decide una persona y pueden invertir 1.500 US$ al mes</h2>
           <p class="lede mt-5">
-            Lo que decide no es cuánto factura la empresa, sino cuánto vale para ella un cliente nuevo. Si un cliente le deja más de
-            6.000 € al año, invertir 1.500 al mes en conseguir más le sale a cuenta. Buscá de 15 a 200 empleados, en España o América Latina.
+            Puede vender a consumidores o a empresas, por internet o en local. Buscá negocios que ya facturen más de 300.000 al año,
+            con una venta fácil de explicar y donde decida el dueño o el gerente, en España o América Latina.
           </p>
         </div>
 
         <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-revelar-grupo="90">
           {nichos.map((n, i) => (
             <article class="card flex flex-col p-7">
-              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{i < 3 ? 'Prioridad alta' : 'También encaja'}</p>
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{'Encaja'}</p>
               <h3 class="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-ink">{n.nombre}</h3>
               <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{n.quien}</p>
               <p class="mt-3 text-[14.5px] leading-relaxed text-ink">{n.porque}</p>
@@ -267,8 +266,8 @@ const check = 'M4.5 12.75l6 6 9-13.5';
         <div class="card mt-14 p-8" data-revelar>
           <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Para abrir la conversación</p>
           <p class="mt-4 text-[17px] leading-relaxed text-ink">
-            Hola, te llamo porque trabajo con un equipo que les consigue clientes nuevos a empresas como la tuya, que venden a otras empresas.
-            ¿Hoy los clientes nuevos te llegan sobre todo por recomendación? Te propongo media hora con ellos: te dicen qué harían primero en tu caso y, si no encaja, te lo dicen también.
+            Hola, te llamo porque trabajo con un equipo que les consigue clientes nuevos a negocios como el tuyo.
+            ¿Hoy los clientes nuevos te llegan sobre todo por recomendación o por redes? Te propongo media hora con ellos: te dicen qué harían primero en tu caso y, si no encaja, te lo dicen también.
           </p>
         </div>
       </div>
