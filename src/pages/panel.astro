@@ -1,0 +1,127 @@
+---
+/**
+ * Panel de setters: cuántos leads trajo cada uno y en qué estado están.
+ * Entra con su correo y un código de 8 dígitos; solo ve lo suyo. Sin indexar.
+ * La lógica vive en src/lib/panel/panel.ts y src/pages/api/panel/.
+ */
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+export const prerender = true;
+---
+
+<Layout title="Panel de afiliados | Scale It" description="Tus leads y su estado." noindex>
+  <Navbar />
+
+  <main class="border-t border-line py-16 sm:py-24">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="eyebrow">Panel de afiliados</p>
+
+      <!-- Entrada -->
+      <section id="entrada" hidden>
+        <h1 class="display-md mt-4 text-balance">Mira cuántos leads trajiste y en qué estado están</h1>
+        <p class="lede mt-5">Entra con el correo con el que te sumaste. Te mandamos un código de 8 dígitos.</p>
+
+        <form id="f-correo" class="card mt-8 flex flex-col gap-4 p-7">
+          <label class="text-[14px] font-medium text-ink" for="correo">Tu correo</label>
+          <input id="correo" type="email" required autocomplete="email" class="rounded-xl border border-line bg-bg px-4 py-3 text-[15px] text-ink outline-none focus:border-accent" />
+          <button class="btn btn-primary self-start" type="submit">Enviarme el código</button>
+          <p id="m-correo" class="text-[14px] text-ink-2" role="status"></p>
+        </form>
+
+        <form id="f-codigo" class="card mt-8 flex flex-col gap-4 p-7" hidden>
+          <label class="text-[14px] font-medium text-ink" for="codigo">Código de 8 dígitos</label>
+          <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required class="rounded-xl border border-line bg-bg px-4 py-3 font-mono text-[18px] tracking-[0.2em] text-ink outline-none focus:border-accent" />
+          <div class="flex flex-wrap gap-3">
+            <button class="btn btn-primary" type="submit">Entrar</button>
+            <button class="btn btn-ghost" type="button" id="otro">Usar otro correo</button>
+          </div>
+          <p id="m-codigo" class="text-[14px] text-ink-2" role="status"></p>
+        </form>
+      </section>
+
+      <!-- Panel -->
+      <section id="panel" hidden>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="display-md mt-4 text-balance">Tus leads</h1>
+          <button class="btn btn-ghost" id="salir" type="button">Salir</button>
+        </div>
+        <p class="mt-2 text-[14px] text-ink-3" id="quien"></p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-3" id="tarjetas"></div>
+
+        <h2 class="mt-12 text-[19px] font-semibold tracking-[-0.02em] text-ink">Por estado</h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-5" id="etapas"></div>
+
+        <h2 class="mt-12 text-[19px] font-semibold tracking-[-0.02em] text-ink">Tus leads</h2>
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line">
+          <table class="w-full text-left text-[14.5px]">
+            <thead class="bg-surface text-[12px] uppercase tracking-[0.1em] text-ink-3">
+              <tr><th class="px-5 py-3 font-medium">Empresa</th><th class="px-5 py-3 font-medium">Fecha</th><th class="px-5 py-3 font-medium">Estado</th></tr>
+            </thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+        <p class="mt-6 text-[13.5px] leading-relaxed text-ink-3" id="nota"></p>
+      </section>
+
+      <p id="cargando" class="mt-6 text-[15px] text-ink-2">Cargando…</p>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script is:inline>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var correo = '';
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    function ver(cual) { ['entrada', 'panel'].forEach(function (s) { $(s).hidden = s !== cual; }); $('cargando').hidden = true; }
+    function post(url, cuerpo) {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Algo falló.' }; }); });
+    }
+    function pintar(d, email) {
+      $('quien').textContent = email;
+      var base = d.total;
+      $('tarjetas').innerHTML = [
+        ['Leads que trajiste', base],
+        ['Clientes ganados', d.ganados],
+        ['Comisión prevista', d.comisionPrevista.toLocaleString('es-ES')],
+      ].map(function (t) { return '<div class="card p-6"><p class="text-[13px] text-ink-3">' + esc(t[0]) + '</p><p class="mt-2 text-[34px] font-semibold tracking-[-0.03em] text-ink">' + esc(t[1]) + '</p></div>'; }).join('');
+      $('etapas').innerHTML = Object.keys(d.porEtapa).map(function (k) {
+        return '<div class="card p-4"><p class="text-[12.5px] text-ink-3">' + esc(k) + '</p><p class="mt-1 text-[24px] font-semibold text-ink">' + d.porEtapa[k] + '</p></div>';
+      }).join('');
+      $('filas').innerHTML = d.leads.length ? d.leads.map(function (l) {
+        var color = l.estado === 'ganado' ? 'text-positive' : l.estado === 'perdido' ? 'text-ink-3' : 'text-accent';
+        return '<tr class="border-t border-line"><td class="px-5 py-3 text-ink">' + esc(l.empresa) + '</td><td class="px-5 py-3 text-ink-2">' + esc(l.fecha) + '</td><td class="px-5 py-3 font-medium ' + color + '">' + esc(l.etapa) + '</td></tr>';
+      }).join('') : '<tr><td class="px-5 py-6 text-ink-2" colspan="3">Todavía no hay leads con tu enlace. Cuando una empresa reserve una llamada desde tu enlace, aparece acá.</td></tr>';
+      $('nota').textContent = 'Un lead cuenta cuando una empresa reserva una llamada con tu enlace. La comisión prevista es 900 por cada cliente ganado (300 al mes durante sus tres primeros meses) y se paga a mes vencido, después de que el cliente pague.';
+    }
+    function cargar() {
+      fetch('/api/panel/datos', { cache: 'no-store' }).then(function (r) {
+        if (r.status === 401) { ver('entrada'); $('f-correo').hidden = false; $('f-codigo').hidden = true; return null; }
+        return r.json();
+      }).then(function (j) { if (j && j.ok) { pintar(j.datos, j.email); ver('panel'); } else if (j) { ver('entrada'); $('m-correo').textContent = j.error || 'No pudimos cargar tus datos.'; } })
+        .catch(function () { ver('entrada'); $('m-correo').textContent = 'No pudimos conectar. Recarga la página.'; });
+    }
+    $('f-correo').addEventListener('submit', function (e) {
+      e.preventDefault(); correo = $('correo').value.trim(); $('m-correo').textContent = 'Enviando…';
+      post('/api/panel/codigo', { email: correo }).then(function (j) {
+        if (j.ok) { $('f-correo').hidden = true; $('f-codigo').hidden = false; $('m-codigo').textContent = 'Si ese correo está registrado como afiliado, ya te llegó el código. Revisa también el spam.'; $('codigo').focus(); }
+        else $('m-correo').textContent = j.error || 'Algo falló.';
+      });
+    });
+    $('f-codigo').addEventListener('submit', function (e) {
+      e.preventDefault(); $('m-codigo').textContent = 'Comprobando…';
+      post('/api/panel/entrar', { email: correo, codigo: $('codigo').value }).then(function (j) {
+        if (j.ok) { $('cargando').hidden = false; cargar(); } else $('m-codigo').textContent = j.error || 'Algo falló.';
+      });
+    });
+    $('otro').addEventListener('click', function () { $('f-codigo').hidden = true; $('f-correo').hidden = false; $('m-correo').textContent = ''; $('codigo').value = ''; });
+    $('salir').addEventListener('click', function () { fetch('/api/panel/datos', { method: 'DELETE' }).then(function () { location.reload(); }); });
+    cargar();
+  })();
+</script>

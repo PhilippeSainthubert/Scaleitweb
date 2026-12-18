@@ -51,7 +51,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // /gracias es la unica que no debe indexarse.
-      filter: (page) => !page.includes('/gracias') && !page.includes('/partners/'), // los briefs de partners no se indexan
+      filter: (page) => !page.includes('/gracias') && !page.includes('/partners/') && !/\/panel\/?$/.test(page), // los briefs de partners no se indexan
       changefreq: 'weekly',
       serialize(item) {
         // Sin barra final, para que coincida exactamente con el canonical.
