@@ -64,6 +64,16 @@ export function leerSesion(cookie: string | undefined): { email: string; ref: st
   } catch { return null; }
 }
 
+/** Link personal de acceso (se manda por WhatsApp): /api/panel/acceso?t=<ref>.<firma>. No caduca; se invalida cambiando PANEL_SECRETO. */
+export const tokenAcceso = (ref: string) => `${ref}.${b64(hmac(`acceso|${ref}`)).slice(0, 24)}`;
+export function refDeToken(t: string): string | null {
+  const i = String(t ?? '').lastIndexOf('.');
+  if (i < 1) return null;
+  const ref = t.slice(0, i).toLowerCase();
+  const a = Buffer.from(tokenAcceso(ref)), b = Buffer.from(`${ref}.${t.slice(i + 1)}`);
+  return a.length === b.length && timingSafeEqual(a, b) ? ref : null;
+}
+
 const cab = (v = '2021-07-28') => ({ Authorization: `Bearer ${env('GHL_TOKEN')}`, Version: v, Accept: 'application/json' });
 
 /** ¿Este correo es de un setter? Devuelve su ref, o null. */
@@ -97,9 +107,52 @@ export async function enviarCodigo(email: string, codigo: string) {
 }
 
 export interface Lead { empresa: string; fecha: string; etapa: string; estado: 'abierto' | 'ganado' | 'perdido' }
-export interface Datos { ref: string; total: number; porEtapa: Record<string, number>; ganados: number; comisionPrevista: number; leads: Lead[] }
+export interface Fila { nombre: string; reuniones: number; clientes: number; comision: number; moneda: string; tu: boolean; ejemplo: boolean }
+export interface Datos { ref: string; nombre: string; enlace: string; moneda: string; total: number; porEtapa: Record<string, number>; ganados: number; comisionPrevista: number; leads: Lead[]; ranking: Fila[] }
 
-/** Negocios del pipeline de ventas que trajo este setter. Sin correos ni teléfonos de los clientes. */
+export const ENLACE_AGENDA = 'https://www.growth-scaleit.com/llamada-con-el-equipo-scale-it?ref=';
+
+/**
+ * Filas de EJEMPLO para que la tabla no se vea vacía mientras arranca el equipo.
+ * Se muestran con la marca «Ejemplo» y una nota: no se hacen pasar por setters reales.
+ * Cuando haya actividad real, poner MOSTRAR_EJEMPLOS en false.
+ */
+export const MOSTRAR_EJEMPLOS = true;
+const EJEMPLOS: Omit<Fila, 'tu' | 'ejemplo'>[] = [
+  { nombre: 'Lucía F.', reuniones: 9, clientes: 2, comision: 1800, moneda: 'US$' },
+  { nombre: 'Martín Q.', reuniones: 7, clientes: 1, comision: 900, moneda: 'US$' },
+  { nombre: 'Daniela R.', reuniones: 5, clientes: 1, comision: 900, moneda: '€' },
+  { nombre: 'Tomás A.', reuniones: 3, clientes: 0, comision: 0, moneda: 'US$' },
+];
+
+/** Euros a quien tiene teléfono de España; dólares al resto (LATAM). */
+const monedaDe = (tel: unknown) => (String(tel ?? '').startsWith('+34') ? '€' : 'US$');
+/** «Nombre I.»: sale del ref (carolina-lezcano → Carolina L.), que es como se lo conoce; si no, del contacto. */
+const corto = (c: any, ref: string) => {
+  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase();
+  const partes = ref.split('-').filter(Boolean);
+  if (partes.length >= 2) return `${cap(partes[0])} ${partes[1].charAt(0).toUpperCase()}.`;
+  const n = String(c.firstName || '').trim().split(/\s+/)[0] || 'Setter';
+  const a = String(c.lastName || '').trim();
+  return a ? `${cap(n)} ${a.charAt(0).toUpperCase()}.` : cap(n);
+};
+
+/** Setters (etiqueta «setter» con «Ref de setter»). Las agencias no entran en la tabla del equipo. */
+async function setters(): Promise<{ ref: string; nombre: string; moneda: string; agencia: boolean }[]> {
+  const r = await (await fetch(`${GHL}/contacts/search`, {
+    method: 'POST', headers: { ...cab(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ locationId: env('GHL_LOCATION_ID'), pageLimit: 100, filters: [{ field: 'tags', operator: 'contains', value: ['setter'] }] }),
+  })).json();
+  return (r.contacts || [])
+    .filter((c: any) => (c.tags || []).map((t: string) => t.toLowerCase()).includes('setter'))
+    .map((c: any) => {
+      const ref = String((c.customFields || []).find((f: any) => f.id === CAMPO_REF_CONTACTO)?.value ?? '').trim().toLowerCase();
+      return { ref, nombre: corto(c, ref), moneda: monedaDe(c.phone), agencia: (c.tags || []).map((t: string) => t.toLowerCase()).includes('agencia') };
+    })
+    .filter((s: any) => s.ref);
+}
+
+/** Negocios del pipeline de ventas que trajo este setter, más la tabla del equipo. Sin correos ni teléfonos de los clientes. */
 export async function datosDe(ref: string): Promise<Datos> {
   const etapas = await (await fetch(`${GHL}/opportunities/pipelines?locationId=${env('GHL_LOCATION_ID')}`, { headers: cab() })).json();
   const nombres: Record<string, string> = {};
@@ -111,7 +164,9 @@ export async function datosDe(ref: string): Promise<Datos> {
     todos.push(...(r.opportunities || []));
     if (!r.opportunities?.length || todos.length >= (r.meta?.total ?? 0)) break;
   }
-  const suyos = todos.filter((o) => String((o.customFields || []).find((f: any) => f.id === CAMPO_SETTER_NEGOCIO)?.fieldValueString ?? '').trim().toLowerCase() === ref);
+  const refDe = (o: any) => String((o.customFields || []).find((f: any) => f.id === CAMPO_SETTER_NEGOCIO)?.fieldValueString ?? '').trim().toLowerCase();
+  const esGanado = (o: any) => o.status === 'won' || nombres[o.pipelineStageId] === 'Ganado';
+  const suyos = todos.filter((o) => refDe(o) === ref);
   const leads: Lead[] = suyos.map((o) => {
     const etapa = nombres[o.pipelineStageId] || 'Sin etapa';
     const estado = o.status === 'won' || etapa === 'Ganado' ? 'ganado' : o.status === 'lost' || etapa === 'Perdido' ? 'perdido' : 'abierto';
@@ -120,7 +175,21 @@ export async function datosDe(ref: string): Promise<Datos> {
   const porEtapa: Record<string, number> = Object.fromEntries(orden.map((n) => [n, 0]));
   for (const l of leads) porEtapa[l.etapa] = (porEtapa[l.etapa] || 0) + 1;
   const ganados = leads.filter((l) => l.estado === 'ganado').length;
-  return { ref, total: leads.length, porEtapa, ganados, comisionPrevista: ganados * COMISION_POR_CLIENTE, leads };
+
+  const equipo = await setters();
+  const yo = equipo.find((x) => x.ref === ref);
+  const ranking: Fila[] = equipo.filter((x) => !x.agencia || x.ref === ref).map((x) => {
+    const de = todos.filter((o) => refDe(o) === x.ref);
+    const clientes = de.filter(esGanado).length;
+    return { nombre: x.nombre, reuniones: de.length, clientes, comision: clientes * COMISION_POR_CLIENTE, moneda: x.moneda, tu: x.ref === ref, ejemplo: false };
+  });
+  if (MOSTRAR_EJEMPLOS) ranking.push(...EJEMPLOS.map((e) => ({ ...e, tu: false, ejemplo: true })));
+  ranking.sort((a, b) => b.clientes - a.clientes || b.reuniones - a.reuniones || Number(b.tu) - Number(a.tu));
+
+  return {
+    ref, nombre: yo?.nombre || ref, enlace: ENLACE_AGENDA + encodeURIComponent(ref), moneda: yo?.moneda || 'US$',
+    total: leads.length, porEtapa, ganados, comisionPrevista: ganados * COMISION_POR_CLIENTE, leads, ranking,
+  };
 }
 
 /** Límite en memoria por instancia: frena ráfagas, no es una barrera completa. */

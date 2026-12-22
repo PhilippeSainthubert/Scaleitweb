@@ -20,8 +20,8 @@ export const prerender = true;
 
       <!-- Entrada -->
       <section id="entrada" hidden>
-        <h1 class="display-md mt-4 text-balance">Mira cuántos leads trajiste y en qué estado están</h1>
-        <p class="lede mt-5">Entra con el correo con el que te sumaste. Te mandamos un código de 8 dígitos.</p>
+        <h1 class="display-md mt-4 text-balance">Tus reuniones, tus clientes y tu comisión</h1>
+        <p class="lede mt-5">Entra con el link personal que te mandamos por WhatsApp. Si no lo tienes a mano, entra con tu correo y te mandamos un código de 8 dígitos.</p>
 
         <form id="f-correo" class="card mt-8 flex flex-col gap-4 p-7">
           <label class="text-[14px] font-medium text-ink" for="correo">Tu correo</label>
@@ -44,14 +44,35 @@ export const prerender = true;
       <!-- Panel -->
       <section id="panel" hidden>
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h1 class="display-md mt-4 text-balance">Tus leads</h1>
+          <h1 class="display-md mt-4 text-balance" id="hola">Tu panel</h1>
           <button class="btn btn-ghost" id="salir" type="button">Salir</button>
         </div>
         <p class="mt-2 text-[14px] text-ink-3" id="quien"></p>
 
-        <div class="mt-8 grid gap-4 sm:grid-cols-3" id="tarjetas"></div>
+        <div class="card mt-8 p-6">
+          <p class="text-[13px] font-medium text-ink">Tu link de agenda</p>
+          <p class="mt-1 text-[13.5px] leading-relaxed text-ink-2">Pásaselo a los negocios con los que hables. Cuando reservan la llamada desde este link, la reunión y el cliente quedan a tu nombre.</p>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input id="enlace" readonly class="min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 py-3 font-mono text-[13.5px] text-ink outline-none" />
+            <button class="btn btn-primary shrink-0" id="copiar" type="button">Copiar link</button>
+          </div>
+        </div>
 
-        <h2 class="mt-12 text-[19px] font-semibold tracking-[-0.02em] text-ink">Por estado</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-3" id="tarjetas"></div>
+
+        <h2 class="mt-12 text-[19px] font-semibold tracking-[-0.02em] text-ink">Tabla del equipo</h2>
+        <p class="mt-1 text-[14px] text-ink-2">Ordenada por clientes cerrados y, después, por reuniones.</p>
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line">
+          <table class="w-full text-left text-[14.5px]">
+            <thead class="bg-surface text-[12px] uppercase tracking-[0.1em] text-ink-3">
+              <tr><th class="px-5 py-3 font-medium">#</th><th class="px-5 py-3 font-medium">Setter</th><th class="px-5 py-3 text-right font-medium">Reuniones</th><th class="px-5 py-3 text-right font-medium">Clientes</th><th class="px-5 py-3 text-right font-medium">Comisión</th></tr>
+            </thead>
+            <tbody id="ranking"></tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-[13px] leading-relaxed text-ink-3" id="nota-ejemplo" hidden>Las filas marcadas como Ejemplo muestran cómo se ve la tabla con actividad. Se quitan cuando el equipo tenga sus primeros números.</p>
+
+        <h2 class="mt-12 text-[19px] font-semibold tracking-[-0.02em] text-ink">Tus leads por estado</h2>
         <div class="mt-4 grid gap-3 sm:grid-cols-5" id="etapas"></div>
 
         <h2 class="mt-12 text-[19px] font-semibold tracking-[-0.02em] text-ink">Tus leads</h2>
@@ -83,21 +104,37 @@ export const prerender = true;
       return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
         .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Algo falló.' }; }); });
     }
+    var num = function (n) { return Number(n).toLocaleString('es-ES'); };
     function pintar(d, email) {
-      $('quien').textContent = email;
-      var base = d.total;
+      $('hola').textContent = 'Hola, ' + String(d.nombre).split(' ')[0];
+      $('quien').textContent = email || '';
+      $('enlace').value = d.enlace;
       $('tarjetas').innerHTML = [
-        ['Leads que trajiste', base],
-        ['Clientes ganados', d.ganados],
-        ['Comisión prevista', d.comisionPrevista.toLocaleString('es-ES')],
+        ['Reuniones agendadas', d.total],
+        ['Clientes cerrados', d.ganados],
+        ['Comisión ganada', d.moneda + ' ' + num(d.comisionPrevista)],
       ].map(function (t) { return '<div class="card p-6"><p class="text-[13px] text-ink-3">' + esc(t[0]) + '</p><p class="mt-2 text-[34px] font-semibold tracking-[-0.03em] text-ink">' + esc(t[1]) + '</p></div>'; }).join('');
+      var hayEjemplo = false;
+      $('ranking').innerHTML = (d.ranking || []).map(function (f, i) {
+        if (f.ejemplo) hayEjemplo = true;
+        var marca = f.tu ? ' <span class="ml-2 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-white">Tú</span>'
+          : f.ejemplo ? ' <span class="ml-2 rounded-full border border-line px-2 py-0.5 text-[11px] text-ink-3">Ejemplo</span>' : '';
+        var fondo = f.tu ? ' bg-surface-2' : '';
+        var tono = f.ejemplo ? 'text-ink-3' : 'text-ink';
+        return '<tr class="border-t border-line' + fondo + '"><td class="px-5 py-3 text-ink-3">' + (i + 1) + '</td>'
+          + '<td class="px-5 py-3 font-medium ' + tono + '">' + esc(f.nombre) + marca + '</td>'
+          + '<td class="px-5 py-3 text-right ' + tono + '">' + f.reuniones + '</td>'
+          + '<td class="px-5 py-3 text-right ' + tono + '">' + f.clientes + '</td>'
+          + '<td class="px-5 py-3 text-right font-medium ' + (f.comision > 0 && !f.ejemplo ? 'text-positive' : tono) + '">' + esc(f.moneda) + ' ' + num(f.comision) + '</td></tr>';
+      }).join('');
+      $('nota-ejemplo').hidden = !hayEjemplo;
       $('etapas').innerHTML = Object.keys(d.porEtapa).map(function (k) {
         return '<div class="card p-4"><p class="text-[12.5px] text-ink-3">' + esc(k) + '</p><p class="mt-1 text-[24px] font-semibold text-ink">' + d.porEtapa[k] + '</p></div>';
       }).join('');
       $('filas').innerHTML = d.leads.length ? d.leads.map(function (l) {
         var color = l.estado === 'ganado' ? 'text-positive' : l.estado === 'perdido' ? 'text-ink-3' : 'text-accent';
         return '<tr class="border-t border-line"><td class="px-5 py-3 text-ink">' + esc(l.empresa) + '</td><td class="px-5 py-3 text-ink-2">' + esc(l.fecha) + '</td><td class="px-5 py-3 font-medium ' + color + '">' + esc(l.etapa) + '</td></tr>';
-      }).join('') : '<tr><td class="px-5 py-6 text-ink-2" colspan="3">Todavía no hay leads con tu enlace. Cuando una empresa reserve una llamada desde tu enlace, aparece acá.</td></tr>';
+      }).join('') : '<tr><td class="px-5 py-6 text-ink-2" colspan="3">Todavía no hay leads con tu enlace. Cuando una empresa reserve una llamada desde tu enlace, aparece aquí.</td></tr>';
       $('nota').textContent = 'Un lead cuenta cuando una empresa reserva una llamada con tu enlace. La comisión prevista es 900 por cada cliente ganado (300 al mes durante sus tres primeros meses) y se paga a mes vencido, después de que el cliente pague.';
     }
     function cargar() {
@@ -121,6 +158,13 @@ export const prerender = true;
       });
     });
     $('otro').addEventListener('click', function () { $('f-codigo').hidden = true; $('f-correo').hidden = false; $('m-correo').textContent = ''; $('codigo').value = ''; });
+    $('copiar').addEventListener('click', function () {
+      var t = $('enlace').value;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () { $('enlace').select(); document.execCommand('copy'); })
+        .finally(function () { $('copiar').textContent = 'Copiado'; setTimeout(function () { $('copiar').textContent = 'Copiar link'; }, 1800); });
+    });
+    var err = new URLSearchParams(location.search).get('error');
+    if (err) $('m-correo').textContent = err === 'link' ? 'Ese link de acceso no es válido. Pídenos uno nuevo o entra con tu correo.' : 'No pudimos entrar con el link. Inténtalo en unos minutos.';
     $('salir').addEventListener('click', function () { fetch('/api/panel/datos', { method: 'DELETE' }).then(function () { location.reload(); }); });
     cargar();
   })();
