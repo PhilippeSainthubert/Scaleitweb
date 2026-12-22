@@ -2,8 +2,8 @@
 /**
  * Programa de afiliados: setters, SDRs y comerciales que nos traen clientes a éxito.
  *
- * Las cifras son las que Philippe ofrece por LinkedIn (16-dic-2026): 300 US$ al
- * mes durante los tres primeros meses de cada cliente, 900 US$ por cliente.
+ * Comisión (22-dic-2026, Philippe): el 30 % de lo que paga cada cliente durante sus
+ * tres primeros meses. Con la cuota mínima de 1.500 US$ al mes, son 1.350 US$ por cliente.
  * Nichos, señales y descartes: 18-dic, Philippe pide negocios simples donde decide una persona, e-commerce incluido.
  *
  * El enlace de reserva lleva ?ref= para atribuir cada llamada al afiliado
@@ -91,8 +91,8 @@ const faq = [
   { q: '¿Qué es exactamente lo que se vende?', a: 'Marketing para hacer crecer un negocio, hecho por una agencia que trabaja con agentes de IA: anuncios, aparecer en Google y en ChatGPT, mensajes a posibles clientes y seguimiento. La empresa paga entre 1.500 y 3.000 al mes. Vos no lo explicás ni lo vendés: conseguís que el dueño hable media hora con nosotros.' },
   { q: '¿Cómo encuentro a las empresas? ¿Hay una base de datos?', a: 'No hay base de datos. Las empresas las buscás vos, por tu LinkedIn, por correo, por teléfono o en tu red, como prefieras. La guía de más arriba te dice a qué tipo de negocios ir, quién decide en cada uno y qué preguntarles.' },
   { q: '¿Hay sueldo fijo?', a: 'No. Es un programa a éxito: cobrás por cada cliente que firma con nosotros a través tuyo. Por eso no hay horarios ni mínimos, trabajás cuando y como quieras.' },
-  { q: '¿Cuánto cobro exactamente?', a: '300 US$ por mes durante los tres primeros meses de cada cliente que traigas: 900 US$ por cliente. Si traés diez clientes, son 9.000 US$.' },
-  { q: '¿Cobro en dólares o en euros?', a: 'Depende de dónde vivas. En América Latina, en dólares: 300 US$ al mes y 900 US$ por cliente. En Europa, en euros: 300 € al mes y 900 € por cliente.' },
+  { q: '¿Cuánto cobro exactamente?', a: 'El 30 % de lo que paga cada cliente que traigas durante sus tres primeros meses. Con un cliente de 1.500 US$ al mes, cobrás 450 US$ al mes y 1.350 US$ en total. Con uno de 3.000 US$ al mes, 2.700 US$ en total.' },
+  { q: '¿Cobro en dólares o en euros?', a: 'Depende de dónde vivas: en América Latina cobrás en dólares y en Europa, en euros. El porcentaje es el mismo, el 30 % de los tres primeros meses de cada cliente.' },
   { q: '¿Cuándo cobro?', a: 'A mes vencido: a final de mes, por cada cliente que ya pagó su cuota ese mes, durante sus tres primeros meses. No se paga por cada reunión que conseguís, sino cuando el cliente firma y paga. Cobrás después de que pague el cliente, nunca antes.' },
   { q: '¿Tengo que vender o cerrar?', a: 'No. Tu trabajo es encontrar la empresa y conseguir que reserve la llamada. La propuesta, el precio y el cierre los hacemos nosotros.' },
   { q: '¿Cómo sé que el cliente queda a mi nombre?', a: 'Porque reserva con tu enlace (la página de reserva con ?ref=tu-nombre). Si una empresa ya estaba hablando con nosotros antes, no cuenta como tuya.' },
@@ -111,7 +111,7 @@ const check = 'M4.5 12.75l6 6 9-13.5';
 
 <Layout
   title="Programa de afiliados | Scale It"
-  description="Conseguinos empresas que necesiten más clientes y cobrá 900 US$ por cada una que firme. A éxito, en remoto, desde cualquier país."
+  description="Conseguinos empresas que necesiten más clientes y cobrá el 30 % de sus tres primeros meses. A éxito, en remoto, desde cualquier país."
   schema={schema}
 >
   <Navbar />
@@ -120,7 +120,7 @@ const check = 'M4.5 12.75l6 6 9-13.5';
     <PageHero
       eyebrow="Programa de afiliados"
       figuras={['lobo']}
-      titulo="Traenos clientes y cobrá 900 US$ por cada uno"
+      titulo="Traenos clientes y cobrá el 30 % de sus tres primeros meses"
       entradilla="Buscamos setters, SDRs y comerciales que nos presenten empresas que necesitan más clientes. Vos conseguís la llamada, nosotros cerramos y te pagamos cada mes durante los tres primeros meses del cliente."
     >
       <div class="mt-8 flex flex-wrap gap-3">
@@ -154,7 +154,7 @@ const check = 'M4.5 12.75l6 6 9-13.5';
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Un ejemplo para entenderlo</p>
             <p class="mt-3 text-[15.5px] leading-relaxed text-ink">
               Una clínica dental recibe hoy unos pocos pacientes nuevos al mes, casi todos por recomendación. Le montamos anuncios y seguimiento para que lleguen más.
-              Ella nos paga 2.000 al mes. Vos le conseguiste la llamada y cobrás 900 en total.
+              Ella nos paga 2.000 al mes. Vos le conseguiste la llamada y cobrás el 30 % de sus tres primeros meses: 600 al mes, 1.800 en total.
             </p>
           </div>
           <h3 class="mt-8 text-[17px] font-semibold tracking-[-0.015em] text-ink">Qué incluye</h3>
@@ -176,14 +176,14 @@ const check = 'M4.5 12.75l6 6 9-13.5';
       <div class="mx-auto max-w-6xl px-6">
         <div class="max-w-2xl" data-revelar-grupo>
           <p class="eyebrow">Cuánto ganás</p>
-          <h2 class="display-lg mt-4 text-balance">300 US$ al mes por cliente, durante tres meses</h2>
-          <p class="lede mt-5">Sin fijo y sin mínimos. Cobrás después de que el cliente pague, cada mes de sus tres primeros meses. Si vivís en Europa, cobrás en euros: 300 € al mes, 900 € por cliente.</p>
+          <h2 class="display-lg mt-4 text-balance">El 30 % de cada cliente, durante sus tres primeros meses</h2>
+          <p class="lede mt-5">Sin fijo y sin mínimos. Cobrás después de que el cliente pague, cada mes de sus tres primeros meses. Si vivís en Europa, cobrás en euros.</p>
         </div>
         <div class="mt-12 grid gap-5 md:grid-cols-3" data-revelar-grupo="110">
           {[
-            { cifra: '300 US$', texto: 'por mes, por cada cliente que traigas' },
-            { cifra: '900 US$', texto: 'en total por cliente (tres meses)' },
-            { cifra: '9.000 US$', texto: 'si traés diez clientes' },
+            { cifra: '30 %', texto: 'de lo que paga cada cliente que traigas, durante sus tres primeros meses' },
+            { cifra: '1.350 US$', texto: 'por un cliente de 1.500 US$ al mes, la cuota mínima' },
+            { cifra: '2.700 US$', texto: 'por un cliente de 3.000 US$ al mes' },
           ].map((c) => (
             <div class="card p-8">
               <p class="text-[2.6rem] font-semibold leading-none tracking-[-0.04em] text-ink">{c.cifra}</p>
