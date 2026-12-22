@@ -304,7 +304,7 @@ const check = 'M4.5 12.75l6 6 9-13.5';
           <p class="eyebrow">Sumate</p>
           <h2 class="display-lg mt-4 text-balance">Dejanos tus datos y empezá esta semana</h2>
           <p class="lede mt-5">Te escribimos para confirmar tu enlace y resolver dudas. Si preferís hablarlo antes, reservá una llamada.</p>
-          <a href="https://api.leadconnectorhq.com/widget/bookings/llamada-afiliados-scale-it" class="btn btn-ghost mt-8">Reservar una llamada</a>
+          <a href="https://api.leadconnectorhq.com/widget/bookings/llamada-afiliados-scale-it" data-reserva-setter class="btn btn-ghost mt-8">Reservar una llamada</a>
         </div>
         <div class="lg:col-span-7" data-revelar>
           <form action="https://formsubmit.co/philippe@growth-scaleit.com" method="POST" class="card grid gap-4 p-8">
@@ -349,4 +349,20 @@ const check = 'M4.5 12.75l6 6 9-13.5';
   </main>
 
   <Footer />
+<script is:inline>
+  // Referidos entre setters (22-dic): /afiliados?invita=<ref> guarda quién invitó (30 días) y lo pasa al
+  // calendario de setters; GHL lo deja en la atribución del contacto y setters-citas.mjs lo copia a «Referido por».
+  (function () {
+    var limpio = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60); };
+    var invita = limpio(new URLSearchParams(location.search).get('invita'));
+    try {
+      if (invita) localStorage.setItem('scaleit_invita', JSON.stringify({ r: invita, x: Date.now() + 30 * 864e5 }));
+      else { var g = JSON.parse(localStorage.getItem('scaleit_invita') || 'null'); if (g && g.x > Date.now()) invita = limpio(g.r); }
+    } catch (e) {}
+    if (!invita) return;
+    document.querySelectorAll('a[data-reserva-setter]').forEach(function (a) {
+      var u = new URL(a.href); u.searchParams.set('invita', invita); u.searchParams.set('utm_source', 'referido'); u.searchParams.set('utm_campaign', invita); a.href = u.toString();
+    });
+  })();
+</script>
 </Layout>

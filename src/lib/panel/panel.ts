@@ -15,6 +15,10 @@ const GHL = 'https://services.leadconnectorhq.com';
 const PIPELINE = 'QSvG3dFyNaL2EgLuTwWM'; // Scale It · Ventas
 const CAMPO_SETTER_NEGOCIO = 'YNeY5v8DlgfQ1g0o1s6o';
 const CAMPO_REF_CONTACTO = '4AnpnLzbl73dDfdMt6Ph';
+const CAMPO_REFERIDO_POR = 'dcLFZGpv1yoJDgv3QO95'; // contacto: ref del setter que lo invitó
+/** Referidos (22-dic, Philippe): quien invita se lleva el 10 % de lo que cobra su referido; el referido cobra su 30 % entero. */
+export const PARTE_REFERIDO = 0.1;
+export const ENLACE_INVITAR = 'https://www.growth-scaleit.com/afiliados?invita=';
 const VENTANA_MS = 10 * 60 * 1000;
 export const COOKIE = 'scaleit_panel';
 export const DIAS_SESION = 7;
@@ -113,7 +117,8 @@ export async function enviarCodigo(email: string, codigo: string) {
 
 export interface Lead { empresa: string; fecha: string; etapa: string; estado: 'abierto' | 'ganado' | 'perdido' }
 export interface Fila { nombre: string; reuniones: number; clientes: number; comision: number; moneda: string; tu: boolean; ejemplo: boolean }
-export interface Datos { ref: string; nombre: string; enlace: string; moneda: string; total: number; porEtapa: Record<string, number>; ganados: number; comisionPrevista: number; leads: Lead[]; ranking: Fila[] }
+export interface Datos { ref: string; nombre: string; enlace: string; moneda: string; total: number; porEtapa: Record<string, number>; ganados: number; comisionPrevista: number; leads: Lead[]; ranking: Fila[];
+  enlaceInvitar: string; referidos: { nombre: string; clientes: number; comision: number; tuParte: number }[]; comisionReferidos: number }
 
 export const ENLACE_AGENDA = 'https://www.growth-scaleit.com/llamada-con-el-equipo-scale-it?ref=';
 
@@ -141,7 +146,7 @@ const corto = (c: any, ref: string) => {
 };
 
 /** Setters (etiqueta «setter» con «Ref de setter»). Las agencias no entran en la tabla del equipo. */
-async function setters(): Promise<{ ref: string; nombre: string; moneda: string; agencia: boolean }[]> {
+async function setters(): Promise<{ ref: string; nombre: string; moneda: string; agencia: boolean; referidoPor: string }[]> {
   const r = await (await fetch(`${GHL}/contacts/search`, {
     method: 'POST', headers: { ...cab(), 'Content-Type': 'application/json' },
     body: JSON.stringify({ locationId: env('GHL_LOCATION_ID'), pageLimit: 100, filters: [{ field: 'tags', operator: 'contains', value: ['setter'] }] }),
@@ -150,7 +155,8 @@ async function setters(): Promise<{ ref: string; nombre: string; moneda: string;
     .filter((c: any) => (c.tags || []).map((t: string) => t.toLowerCase()).includes('setter'))
     .map((c: any) => {
       const ref = String((c.customFields || []).find((f: any) => f.id === CAMPO_REF_CONTACTO)?.value ?? '').trim().toLowerCase();
-      return { ref, nombre: corto(c, ref), moneda: monedaDe(c.phone), agencia: (c.tags || []).map((t: string) => t.toLowerCase()).includes('agencia') };
+      const referidoPor = String((c.customFields || []).find((f: any) => f.id === CAMPO_REFERIDO_POR)?.value ?? '').trim().toLowerCase();
+      return { ref, nombre: corto(c, ref), moneda: monedaDe(c.phone), agencia: (c.tags || []).map((t: string) => t.toLowerCase()).includes('agencia'), referidoPor };
     })
     .filter((s: any) => s.ref);
 }
@@ -187,12 +193,19 @@ export async function datosDe(ref: string): Promise<Datos> {
     const clientes = ganadosDe.length;
     return { nombre: x.nombre, reuniones: de.length, clientes, comision: ganadosDe.reduce((t, o) => t + comisionDe(o), 0), moneda: x.moneda, tu: x.ref === ref, ejemplo: false };
   });
+  const comisionPorRef = (r: string) => todos.filter((o) => refDe(o) === r && esGanado(o)).reduce((t, o) => t + comisionDe(o), 0);
+  const referidos = equipo.filter((x) => x.referidoPor === ref && x.ref !== ref).map((x) => {
+    const comision = comisionPorRef(x.ref);
+    return { nombre: x.nombre, clientes: todos.filter((o) => refDe(o) === x.ref && esGanado(o)).length, comision, tuParte: Math.round(comision * PARTE_REFERIDO) };
+  });
+  const comisionReferidos = referidos.reduce((t, x) => t + x.tuParte, 0);
   ranking.push(...EQUIPO_A_MANO.map((e) => ({ ...e, tu: false, ejemplo: false })));
   ranking.sort((a, b) => b.clientes - a.clientes || b.reuniones - a.reuniones || Number(b.tu) - Number(a.tu));
 
   return {
     ref, nombre: yo?.nombre || ref, enlace: ENLACE_AGENDA + encodeURIComponent(ref), moneda: yo?.moneda || 'US$',
     total: leads.length, porEtapa, ganados, comisionPrevista: suyos.filter(esGanado).reduce((t, o) => t + comisionDe(o), 0), leads, ranking,
+    enlaceInvitar: ENLACE_INVITAR + encodeURIComponent(ref), referidos, comisionReferidos,
   };
 }
 

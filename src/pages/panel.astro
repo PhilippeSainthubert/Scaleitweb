@@ -58,7 +58,16 @@ export const prerender = true;
           </div>
         </div>
 
-        <div class="mt-4 grid gap-4 sm:grid-cols-3" id="tarjetas"></div>
+        <div class="card mt-4 p-6">
+          <p class="text-[13px] font-medium text-ink">Tu link para invitar setters</p>
+          <p class="mt-1 text-[13.5px] leading-relaxed text-ink-2">Si tienes amigos que quieran sumarse al programa, pásales este link. Por cada cliente que cierren, te llevas el 10 % de lo que cobran ellos, y ellos cobran su comisión entera.</p>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input id="invitar" readonly class="min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 py-3 font-mono text-[13.5px] text-ink outline-none" />
+            <button class="btn btn-primary shrink-0" id="copiar-invitar" type="button">Copiar link</button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="tarjetas"></div>
 
         <h2 class="mt-12 text-[19px] font-semibold tracking-[-0.02em] text-ink">Tabla del equipo</h2>
         <p class="mt-1 text-[14px] text-ink-2">Ordenada por clientes cerrados y, después, por reuniones.</p>
@@ -68,6 +77,16 @@ export const prerender = true;
               <tr><th class="px-5 py-3 font-medium">#</th><th class="px-5 py-3 font-medium">Setter</th><th class="px-5 py-3 text-right font-medium">Reuniones</th><th class="px-5 py-3 text-right font-medium">Clientes</th><th class="px-5 py-3 text-right font-medium">Comisión</th></tr>
             </thead>
             <tbody id="ranking"></tbody>
+          </table>
+        </div>
+
+        <h2 class="mt-12 text-[19px] font-semibold tracking-[-0.02em] text-ink">Tus referidos</h2>
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line">
+          <table class="w-full text-left text-[14.5px]">
+            <thead class="bg-surface text-[12px] uppercase tracking-[0.1em] text-ink-3">
+              <tr><th class="px-5 py-3 font-medium">Setter</th><th class="px-5 py-3 text-right font-medium">Clientes</th><th class="px-5 py-3 text-right font-medium">Su comisión</th><th class="px-5 py-3 text-right font-medium">Tu 10 %</th></tr>
+            </thead>
+            <tbody id="referidos"></tbody>
           </table>
         </div>
 
@@ -108,10 +127,15 @@ export const prerender = true;
       $('hola').textContent = 'Hola, ' + String(d.nombre).split(' ')[0];
       $('quien').textContent = email || '';
       $('enlace').value = d.enlace;
+      $('invitar').value = d.enlaceInvitar;
+      $('referidos').innerHTML = (d.referidos || []).length ? d.referidos.map(function (r) {
+        return '<tr class="border-t border-line"><td class="px-5 py-3 font-medium text-ink">' + esc(r.nombre) + '</td><td class="px-5 py-3 text-right text-ink">' + r.clientes + '</td><td class="px-5 py-3 text-right text-ink">' + d.moneda + ' ' + num(r.comision) + '</td><td class="px-5 py-3 text-right font-medium ' + (r.tuParte > 0 ? 'text-positive' : 'text-ink') + '">' + d.moneda + ' ' + num(r.tuParte) + '</td></tr>';
+      }).join('') : '<tr><td class="px-5 py-6 text-ink-2" colspan="4">Todavía no invitaste a nadie. Cuando alguien se sume con tu link, aparece aquí.</td></tr>';
       $('tarjetas').innerHTML = [
         ['Reuniones agendadas', d.total],
         ['Clientes cerrados', d.ganados],
         ['Comisión ganada', d.moneda + ' ' + num(d.comisionPrevista)],
+        ['Por tus referidos', d.moneda + ' ' + num(d.comisionReferidos || 0)],
       ].map(function (t) { return '<div class="card p-6"><p class="text-[13px] text-ink-3">' + esc(t[0]) + '</p><p class="mt-2 text-[34px] font-semibold tracking-[-0.03em] text-ink">' + esc(t[1]) + '</p></div>'; }).join('');
       $('ranking').innerHTML = (d.ranking || []).map(function (f, i) {
         var marca = f.tu ? ' <span class="ml-2 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-white">Tú</span>'
@@ -154,11 +178,15 @@ export const prerender = true;
       });
     });
     $('otro').addEventListener('click', function () { $('f-codigo').hidden = true; $('f-correo').hidden = false; $('m-correo').textContent = ''; $('codigo').value = ''; });
-    $('copiar').addEventListener('click', function () {
-      var t = $('enlace').value;
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () { $('enlace').select(); document.execCommand('copy'); })
-        .finally(function () { $('copiar').textContent = 'Copiado'; setTimeout(function () { $('copiar').textContent = 'Copiar link'; }, 1800); });
-    });
+    function copiador(boton, campo) {
+      $(boton).addEventListener('click', function () {
+        var t = $(campo).value;
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () { $(campo).select(); document.execCommand('copy'); })
+          .finally(function () { $(boton).textContent = 'Copiado'; setTimeout(function () { $(boton).textContent = 'Copiar link'; }, 1800); });
+      });
+    }
+    copiador('copiar', 'enlace');
+    copiador('copiar-invitar', 'invitar');
     var err = new URLSearchParams(location.search).get('error');
     if (err) $('m-correo').textContent = err === 'link' ? 'Ese link de acceso no es válido. Pídenos uno nuevo o entra con tu correo.' : 'No pudimos entrar con el link. Inténtalo en unos minutos.';
     $('salir').addEventListener('click', function () { fetch('/api/panel/datos', { method: 'DELETE' }).then(function () { location.reload(); }); });
