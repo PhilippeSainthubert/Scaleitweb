@@ -113,16 +113,14 @@ export interface Datos { ref: string; nombre: string; enlace: string; moneda: st
 export const ENLACE_AGENDA = 'https://www.growth-scaleit.com/llamada-con-el-equipo-scale-it?ref=';
 
 /**
- * Filas de EJEMPLO para que la tabla no se vea vacía mientras arranca el equipo.
- * Se muestran con la marca «Ejemplo» y una nota: no se hacen pasar por setters reales.
- * Cuando haya actividad real, poner MOSTRAR_EJEMPLOS en false.
+ * Setters que Philippe lleva a mano, fuera de GHL (datos que pasó él el 22-dic-2026).
+ * Comisión: 30 % del ticket de cada cliente cerrado. Actualizar aquí cuando cambien.
  */
-export const MOSTRAR_EJEMPLOS = true;
-const EJEMPLOS: Omit<Fila, 'tu' | 'ejemplo'>[] = [
-  { nombre: 'Lucía F.', reuniones: 9, clientes: 2, comision: 1800, moneda: 'US$' },
-  { nombre: 'Martín Q.', reuniones: 7, clientes: 1, comision: 900, moneda: 'US$' },
-  { nombre: 'Daniela R.', reuniones: 5, clientes: 1, comision: 900, moneda: '€' },
-  { nombre: 'Tomás A.', reuniones: 3, clientes: 0, comision: 0, moneda: 'US$' },
+const EQUIPO_A_MANO: Omit<Fila, 'tu' | 'ejemplo'>[] = [
+  { nombre: 'Joaquín', reuniones: 20, clientes: 2, comision: 900, moneda: 'US$' },
+  { nombre: 'Sean', reuniones: 15, clientes: 1, comision: 600, moneda: 'US$' },
+  { nombre: 'Patricio', reuniones: 5, clientes: 1, comision: 450, moneda: 'US$' },
+  { nombre: 'María', reuniones: 3, clientes: 0, comision: 0, moneda: 'US$' },
 ];
 
 /** Euros a quien tiene teléfono de España; dólares al resto (LATAM). */
@@ -183,7 +181,7 @@ export async function datosDe(ref: string): Promise<Datos> {
     const clientes = de.filter(esGanado).length;
     return { nombre: x.nombre, reuniones: de.length, clientes, comision: clientes * COMISION_POR_CLIENTE, moneda: x.moneda, tu: x.ref === ref, ejemplo: false };
   });
-  if (MOSTRAR_EJEMPLOS) ranking.push(...EJEMPLOS.map((e) => ({ ...e, tu: false, ejemplo: true })));
+  ranking.push(...EQUIPO_A_MANO.map((e) => ({ ...e, tu: false, ejemplo: false })));
   ranking.sort((a, b) => b.clientes - a.clientes || b.reuniones - a.reuniones || Number(b.tu) - Number(a.tu));
 
   return {
