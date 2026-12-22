@@ -1,0 +1,165 @@
+{
+ "skills-en-chatgpt": {
+  "id": "ioOjP4ZDhyE",
+  "titulo": "Skills en ChatGPT: dónde están, en qué planes y qué hacer si no las tienes",
+  "descripcion": "¿ChatGPT tiene skills? Sí, pero no en todas las cuentas. Te enseño dónde están, en qué planes, cómo se usan y cómo crear la tuya. Y lo probamos en una cuenta gratis el 21 de diciembre de 2026: en Free no aparecen. Para ese caso, te muestro el plan B que sí funciona gratis: un proyecto con el archivo SKILL.md.",
+  "subido": "2026-12-22T12:00:00.000Z",
+  "duracion": 255,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Qué es una skill"
+   },
+   {
+    "t": 27,
+    "titulo": "Skill o GPT personalizado"
+   },
+   {
+    "t": 45,
+    "titulo": "Dónde están (y qué ves en una cuenta Free)"
+   },
+   {
+    "t": 64,
+    "titulo": "En qué planes están"
+   },
+   {
+    "t": 84,
+    "titulo": "Cómo se usan"
+   },
+   {
+    "t": 105,
+    "titulo": "Cómo añadir una"
+   },
+   {
+    "t": 131,
+    "titulo": "Cómo crear la tuya: la descripción"
+   },
+   {
+    "t": 153,
+    "titulo": "Si no te aparecen"
+   },
+   {
+    "t": 183,
+    "titulo": "Plan B: un proyecto con el SKILL.md"
+   },
+   {
+    "t": 240,
+    "titulo": "La guía completa"
+   }
+  ]
+ },
+ "skills-en-gemini": {
+  "id": "-T6g-vekp38",
+  "titulo": "Skills en Gemini: cómo instalarlas en la app, en Gemini CLI y en Enterprise",
+  "descripcion": "¿Cómo se instala una skill en Gemini? Depende de qué Gemini uses: la app web y la de Mac, la terminal (Gemini CLI y Antigravity CLI) o Gemini Enterprise. En el vídeo subo una skill en directo a la app de Gemini, la uso en el chat con @ y te cuento qué pasa con los Gems y con Gemini CLI.",
+  "subido": "2026-12-22T17:00:00.000Z",
+  "duracion": 263,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Tres sitios distintos"
+   },
+   {
+    "t": 12,
+    "titulo": "El archivo: SKILL.md"
+   },
+   {
+    "t": 30,
+    "titulo": "App, terminal o Enterprise"
+   },
+   {
+    "t": 47,
+    "titulo": "Subir una habilidad en la app de Gemini"
+   },
+   {
+    "t": 88,
+    "titulo": "Antes de subir la tuya"
+   },
+   {
+    "t": 110,
+    "titulo": "Usarla en el chat con @"
+   },
+   {
+    "t": 141,
+    "titulo": "Qué pasa con los Gems"
+   },
+   {
+    "t": 163,
+    "titulo": "En la terminal: ~/.gemini/skills"
+   },
+   {
+    "t": 180,
+    "titulo": "¿Sigue funcionando Gemini CLI?"
+   },
+   {
+    "t": 207,
+    "titulo": "Gemini Enterprise"
+   },
+   {
+    "t": 225,
+    "titulo": "Si no aparece tu skill"
+   },
+   {
+    "t": 250,
+    "titulo": "La guía completa"
+   }
+  ]
+ },
+ "crear-una-skill-en-chatgpt": {
+  "id": "-Q3moAxgQ_Y",
+  "titulo": "Cómo crear una skill en ChatGPT: el SKILL.md, la descripción y la prueba",
+  "descripcion": "¿Cómo se crea una skill en ChatGPT? Dónde está el botón (Complementos, Habilidades, Añadir), las dos reglas del nombre y la descripción, y cómo escribirla y probarla con el propio ChatGPT. Lo grabamos en una cuenta gratis el 22 de diciembre de 2026: ahí la pestaña Habilidades no está disponible, pero el SKILL.md lo escribe igual.",
+  "subido": "2026-12-22T19:09:20.996Z",
+  "duracion": 245,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Crear una skill en ChatGPT"
+   },
+   {
+    "t": 12,
+    "titulo": "Dónde está el botón: las tres vías"
+   },
+   {
+    "t": 35,
+    "titulo": "Qué ves en una cuenta Free"
+   },
+   {
+    "t": 51,
+    "titulo": "Qué lleva el SKILL.md"
+   },
+   {
+    "t": 67,
+    "titulo": "Las reglas del nombre y la descripción"
+   },
+   {
+    "t": 89,
+    "titulo": "Una descripción que sirve y una que no"
+   },
+   {
+    "t": 104,
+    "titulo": "Escribirla con ChatGPT"
+   },
+   {
+    "t": 132,
+    "titulo": "Cómo probar que se activa"
+   },
+   {
+    "t": 156,
+    "titulo": "Las peticiones de prueba"
+   },
+   {
+    "t": 184,
+    "titulo": "Con qué herramienta escribirla"
+   },
+   {
+    "t": 208,
+    "titulo": "Cuándo no compensa"
+   },
+   {
+    "t": 229,
+    "titulo": "La guía completa"
+   }
+  ]
+ }
+}
