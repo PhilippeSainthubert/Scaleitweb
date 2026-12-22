@@ -60,7 +60,7 @@ export const prerender = true;
 
         <div class="card mt-4 p-6">
           <p class="text-[13px] font-medium text-ink">Tu link para invitar setters</p>
-          <p class="mt-1 text-[13.5px] leading-relaxed text-ink-2">Si tienes amigos que quieran sumarse al programa, pásales este link. Por cada cliente que cierren, te llevas el 10 % de lo que cobran ellos, y ellos cobran su comisión entera.</p>
+          <p class="mt-1 text-[13.5px] leading-relaxed text-ink-2">Si tienes amigos que quieran sumarse al programa, pásales este link. Por cada cliente que cierren, te llevas el 10 % de lo que cobran ellos, y ellos cobran su comisión entera.</p>
           <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
             <input id="invitar" readonly class="min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 py-3 font-mono text-[13.5px] text-ink outline-none" />
             <button class="btn btn-primary shrink-0" id="copiar-invitar" type="button">Copiar link</button>
@@ -84,7 +84,7 @@ export const prerender = true;
         <div class="mt-4 overflow-x-auto rounded-2xl border border-line">
           <table class="w-full text-left text-[14.5px]">
             <thead class="bg-surface text-[12px] uppercase tracking-[0.1em] text-ink-3">
-              <tr><th class="px-5 py-3 font-medium">Setter</th><th class="px-5 py-3 text-right font-medium">Clientes</th><th class="px-5 py-3 text-right font-medium">Su comisión</th><th class="px-5 py-3 text-right font-medium">Tu 10 %</th></tr>
+              <tr><th class="px-5 py-3 font-medium">Setter</th><th class="px-5 py-3 text-right font-medium">Clientes</th><th class="px-5 py-3 text-right font-medium">Su comisión</th><th class="px-5 py-3 text-right font-medium">Tu 10 %</th></tr>
             </thead>
             <tbody id="referidos"></tbody>
           </table>
@@ -155,7 +155,7 @@ export const prerender = true;
         var color = l.estado === 'ganado' ? 'text-positive' : l.estado === 'perdido' ? 'text-ink-3' : 'text-accent';
         return '<tr class="border-t border-line"><td class="px-5 py-3 text-ink">' + esc(l.empresa) + '</td><td class="px-5 py-3 text-ink-2">' + esc(l.fecha) + '</td><td class="px-5 py-3 font-medium ' + color + '">' + esc(l.etapa) + '</td></tr>';
       }).join('') : '<tr><td class="px-5 py-6 text-ink-2" colspan="3">Todavía no hay leads con tu enlace. Cuando una empresa reserve una llamada desde tu enlace, aparece aquí.</td></tr>';
-      $('nota').textContent = 'Un lead cuenta cuando una empresa reserva una llamada con tu enlace. La comisión es el 30 % de lo que paga cada cliente que cierres durante sus tres primeros meses (con un cliente de 1.000 al mes, son 900) y se paga a mes vencido, después de que el cliente pague.';
+      $('nota').textContent = 'Un lead cuenta cuando una empresa reserva una llamada con tu enlace. La comisión es el 30 % de lo que paga cada cliente que cierres durante sus tres primeros meses (con un cliente de 1.000 al mes, son 900) y se paga a mes vencido, después de que el cliente pague.';
     }
     function cargar() {
       fetch('/api/panel/datos', { cache: 'no-store' }).then(function (r) {
