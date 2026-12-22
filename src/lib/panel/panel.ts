@@ -18,7 +18,12 @@ const CAMPO_REF_CONTACTO = '4AnpnLzbl73dDfdMt6Ph';
 const VENTANA_MS = 10 * 60 * 1000;
 export const COOKIE = 'scaleit_panel';
 export const DIAS_SESION = 7;
-export const COMISION_POR_CLIENTE = 900;
+/** Comisión: 30 % de lo que paga el cliente en sus 3 primeros meses (ticket de 1.000 → 900). */
+export const PORCENTAJE_COMISION = 0.3;
+export const MESES_COMISION = 3;
+/** Si el negocio de GHL no tiene valor cargado, se cuenta la cuota mínima. */
+export const TICKET_POR_DEFECTO = 1500;
+const comisionDe = (o: any) => Math.round((Number(o?.monetaryValue) > 0 ? Number(o.monetaryValue) : TICKET_POR_DEFECTO) * MESES_COMISION * PORCENTAJE_COMISION);
 
 const env = (k: string) => process.env[k] || (import.meta as any).env?.[k] || '';
 function secreto() {
@@ -114,12 +119,12 @@ export const ENLACE_AGENDA = 'https://www.growth-scaleit.com/llamada-con-el-equi
 
 /**
  * Setters que Philippe lleva a mano, fuera de GHL (datos que pasó él el 22-dic-2026).
- * Comisión: 30 % del ticket de cada cliente cerrado. Actualizar aquí cuando cambien.
+ * Comisión: 30 % del ticket mensual durante los 3 primeros meses. Actualizar aquí cuando cambien.
  */
 const EQUIPO_A_MANO: Omit<Fila, 'tu' | 'ejemplo'>[] = [
-  { nombre: 'Joaquín', reuniones: 20, clientes: 2, comision: 900, moneda: 'US$' },
-  { nombre: 'Sean', reuniones: 15, clientes: 1, comision: 600, moneda: 'US$' },
-  { nombre: 'Patricio', reuniones: 5, clientes: 1, comision: 450, moneda: 'US$' },
+  { nombre: 'Joaquín', reuniones: 20, clientes: 2, comision: 2700, moneda: 'US$' },
+  { nombre: 'Sean', reuniones: 15, clientes: 1, comision: 1800, moneda: 'US$' },
+  { nombre: 'Patricio', reuniones: 5, clientes: 1, comision: 1350, moneda: 'US$' },
   { nombre: 'María', reuniones: 3, clientes: 0, comision: 0, moneda: 'US$' },
 ];
 
@@ -178,15 +183,16 @@ export async function datosDe(ref: string): Promise<Datos> {
   const yo = equipo.find((x) => x.ref === ref);
   const ranking: Fila[] = equipo.filter((x) => !x.agencia || x.ref === ref).map((x) => {
     const de = todos.filter((o) => refDe(o) === x.ref);
-    const clientes = de.filter(esGanado).length;
-    return { nombre: x.nombre, reuniones: de.length, clientes, comision: clientes * COMISION_POR_CLIENTE, moneda: x.moneda, tu: x.ref === ref, ejemplo: false };
+    const ganadosDe = de.filter(esGanado);
+    const clientes = ganadosDe.length;
+    return { nombre: x.nombre, reuniones: de.length, clientes, comision: ganadosDe.reduce((t, o) => t + comisionDe(o), 0), moneda: x.moneda, tu: x.ref === ref, ejemplo: false };
   });
   ranking.push(...EQUIPO_A_MANO.map((e) => ({ ...e, tu: false, ejemplo: false })));
   ranking.sort((a, b) => b.clientes - a.clientes || b.reuniones - a.reuniones || Number(b.tu) - Number(a.tu));
 
   return {
     ref, nombre: yo?.nombre || ref, enlace: ENLACE_AGENDA + encodeURIComponent(ref), moneda: yo?.moneda || 'US$',
-    total: leads.length, porEtapa, ganados, comisionPrevista: ganados * COMISION_POR_CLIENTE, leads, ranking,
+    total: leads.length, porEtapa, ganados, comisionPrevista: suyos.filter(esGanado).reduce((t, o) => t + comisionDe(o), 0), leads, ranking,
   };
 }
 
