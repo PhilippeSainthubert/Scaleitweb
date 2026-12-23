@@ -4,7 +4,9 @@
  *
  * Comisión (22-dic-2026, Philippe): el 30 % de lo que paga cada cliente durante sus
  * tres primeros meses. Con la cuota mínima de 1.500 US$ al mes, son 1.350 US$ por cliente.
- * Nichos, señales y descartes: 18-dic, Philippe pide negocios simples donde decide una persona, e-commerce incluido.
+ * Nichos, señales y descartes (23-dic-2026, Philippe): los del research de ICP del 21 y 22-dic.
+ * Promotoras e inmobiliarias primero, grupos de estética como prueba, piso de 1 M de facturación.
+ * Fuera: dental, reformas, e-commerce, concesionarios y corredurías.
  *
  * El enlace de reserva lleva ?ref= para atribuir cada llamada al afiliado
  * (la página de reserva lo pasa a GHL como utm_campaign).
@@ -18,78 +20,70 @@ import Acordeon from '../components/Acordeon.astro';
 const RESERVA = '/llamada-con-el-equipo-scale-it';
 
 const pasos = [
-  { titulo: 'Elegís empresas que encajen', texto: 'Con la guía de abajo: negocios que ya venden, donde decide el dueño o el gerente, y que pueden invertir 1.500 US$ o más al mes.' },
-  { titulo: 'Las contactás a tu manera', texto: 'LinkedIn, teléfono, correo o tu red. Les proponés una llamada de 30 minutos con nuestro equipo para ver cómo conseguir más clientes.' },
+  { titulo: 'Elegís empresas que encajen', texto: 'Con la guía de abajo: promotoras e inmobiliarias primero, que facturan más de 1 M al año, ya pagan anuncios o portales y donde decide el gerente o el director.' },
+  { titulo: 'Las contactás a tu manera', texto: 'LinkedIn, teléfono o tu red. Les proponés una llamada de 30 minutos con nuestro equipo para ver cómo no perder los contactos que ya pagan.' },
   { titulo: 'Reservan con tu enlace', texto: 'Les pasás la página de reserva con tu nombre al final. Así cada llamada queda registrada a tu nombre, sin planillas ni discusiones.' },
   { titulo: 'Nosotros cerramos, vos cobrás', texto: 'Hacemos la llamada, la propuesta y el cierre. Cuando el cliente firma y paga, empezás a cobrar.' },
 ];
 
 const nichos = [
   {
-    nombre: 'Tiendas online que ya venden',
-    quien: 'Marcas propias de moda, cosmética, hogar, alimentación, mascotas o deporte, con ventas todos los meses.',
-    porque: 'Viven de la publicidad y del correo. Si les bajamos lo que pagan por venta, lo ven en semanas.',
-    decide: 'Fundador o fundadora',
+    etiqueta: 'Primero',
+    nombre: 'Promotoras y desarrolladoras',
+    quien: 'Venden obra nueva, en preventa o en pozo. En España, México, Argentina y Chile.',
+    porque: 'Pagan anuncios y portales para conseguir interesados, y cada vivienda vale cientos de miles. Ya les pagan a agencias cifras como la nuestra.',
+    decide: 'Director comercial o gerente',
   },
   {
-    nombre: 'Clínicas y centros privados',
-    quien: 'Dental, estética, fisioterapia, psicología, veterinaria, fertilidad, oftalmología.',
-    porque: 'Un paciente nuevo vale cientos o miles. Necesitan agenda llena y que alguien conteste rápido.',
-    decide: 'Dueño, dueña o director médico',
+    etiqueta: 'Primero',
+    nombre: 'Inmobiliarias con equipo',
+    quien: 'Agencias de 10 o más personas, con varias oficinas o un equipo comercial de 3 o más. Sobre todo en España y México.',
+    porque: 'Viven de captar propietarios y compradores en portales y anuncios. Cada operación les deja miles en comisión.',
+    decide: 'Gerente o director',
   },
   {
-    nombre: 'Academias y formación',
-    quien: 'Idiomas, oposiciones, autoescuelas, cursos online, escuelas de negocio pequeñas.',
-    porque: 'Captan alumnos cada temporada y casi siempre con el dueño haciendo todo a mano.',
-    decide: 'Director o dueño',
+    etiqueta: 'También',
+    nombre: 'Grupos de medicina estética',
+    quien: 'Solo grupos con varias clínicas, en España, México o Chile. Una clínica sola no llega a la cuota.',
+    porque: 'Invierten mucho en anuncios, y los grupos ya les pagan a agencias 2.500 o más al mes.',
+    decide: 'Director médico o gerente',
   },
   {
-    nombre: 'Servicios para el hogar de ticket alto',
-    quien: 'Reformas, placas solares, climatización, cocinas, ventanas, piscinas.',
-    porque: 'Cada trabajo vale miles. Con pocos presupuestos más al mes, el servicio se paga solo.',
-    decide: 'Dueño o gerente',
-  },
-  {
-    nombre: 'Inmobiliarias y promotoras pequeñas',
-    quien: 'Agencias con varias oficinas o promotoras que venden obra nueva.',
-    porque: 'Una operación paga muchos meses. Viven de captar propietarios y compradores.',
-    decide: 'Dueño o gerente',
-  },
-  {
-    nombre: 'Servicios a empresas fáciles de explicar',
-    quien: 'Gestorías, asesorías, limpieza, mantenimiento, seguridad, formación para empresas.',
-    porque: 'Clientes que pagan cada mes durante años, y hoy crecen solo por recomendación.',
-    decide: 'Gerente',
+    etiqueta: 'Si es grande',
+    nombre: 'Academias y despachos que anuncian',
+    quien: 'Escuelas con matrícula y despachos de abogados con anuncios activos, siempre que facturen más de 1 M.',
+    porque: 'Pagan por cada interesado que deja sus datos, y muchos se enfrían antes de que alguien los llame.',
+    decide: 'Director o socio',
   },
 ];
 
 const senales = [
-  'Ya hacen publicidad en Instagram o Google, pero la lleva el dueño o un freelance.',
-  'Tienen buenas reseñas pero se los conoce poco fuera de su zona.',
-  'Abrieron otro local, otra clínica o lanzaron un producto nuevo.',
-  'Buscan a alguien de marketing y la vacante sigue abierta.',
-  'La web es vieja o no deja comprar, reservar o pedir presupuesto fácil.',
+  'Tienen anuncios activos: se ven en la Biblioteca de Anuncios de Meta o en Google.',
+  'Publican en portales (Idealista, Zonaprop, Inmuebles24) o lanzaron una promoción nueva.',
+  'Tienen botón de WhatsApp o un formulario en la web y en los anuncios.',
+  'Tardan en contestar: escribiles y medí cuánto tardan. Si pasan horas, ese es tu gancho.',
+  'Tienen varias oficinas o sedes, o un equipo comercial de 3 o más personas.',
 ];
 
 const evitar = [
-  'Negocios que facturan poco o están empezando: 1.500 US$ al mes les pesa demasiado.',
-  'Empresas grandes donde decide un comité o un departamento de compras.',
-  'Banca, seguros y fintech.',
+  'Negocios que facturan menos de 1 M al año: la cuota les pesa demasiado.',
+  'Por ahora no: clínicas dentales, reformas, tiendas online, concesionarios y corredurías de seguros.',
+  'Clínicas de estética de una sola sede.',
+  'Empresas grandes donde decide un comité o un área de compras, y banca o fintech.',
   'Agencias de marketing o de ventas.',
-  'Quien solo quiere que le lleven las redes sociales.',
 ];
 
 const calificar = [
-  '¿Sos vos quien decide estas cosas en el negocio?',
-  '¿Cuánto facturan al año? Tiene que ser más de 300.000 US$ o €.',
-  '¿De dónde salen hoy los clientes nuevos?',
-  '¿Invierten ya algo en publicidad o marketing?',
-  '¿Podrían invertir 1.500 US$ al mes si eso les trae clientes?',
+  '¿Sos vos quien decide estas cosas, o el director comercial?',
+  '¿Cuánto facturan al año? Tiene que ser más de 1 M de US$ o €.',
+  '¿De dónde les llegan hoy los interesados: portales, anuncios o recomendación?',
+  '¿Cuánto pagan hoy en portales, anuncios o agencia?',
+  '¿Cuántos de esos contactos terminan en una visita?',
 ];
 
 const faq = [
   { q: '¿Qué es exactamente lo que se vende?', a: 'Marketing para hacer crecer un negocio, hecho por una agencia que trabaja con agentes de IA: anuncios, aparecer en Google y en ChatGPT, mensajes a posibles clientes y seguimiento. La empresa paga entre 1.500 y 3.000 al mes. Vos no lo explicás ni lo vendés: conseguís que el dueño hable media hora con nosotros.' },
-  { q: '¿Cómo encuentro a las empresas? ¿Hay una base de datos?', a: 'No hay base de datos. Las empresas las buscás vos, por tu LinkedIn, por correo, por teléfono o en tu red, como prefieras. La guía de más arriba te dice a qué tipo de negocios ir, quién decide en cada uno y qué preguntarles.' },
+  { q: '¿Cómo encuentro a las empresas? ¿Hay una base de datos?', a: 'No hay base de datos. Las empresas las buscás vos. Para promotoras e inmobiliarias funciona bien LinkedIn buscando por cargo (gerente inmobiliaria, director comercial de promotora), los portales y la Biblioteca de Anuncios de Meta. Después las contactás por LinkedIn, por teléfono o por tu red. En España no mandes correos ni WhatsApp en frío: la ley lo restringe.' },
   { q: '¿Hay sueldo fijo?', a: 'No. Es un programa a éxito: cobrás por cada cliente que firma con nosotros a través tuyo. Por eso no hay horarios ni mínimos, trabajás cuando y como quieras.' },
   { q: '¿Cuánto cobro exactamente?', a: 'El 30 % de lo que paga cada cliente que traigas durante sus tres primeros meses. Con un cliente de 1.500 US$ al mes, cobrás 450 US$ al mes y 1.350 US$ en total. Con uno de 3.000 US$ al mes, 2.700 US$ en total.' },
   { q: '¿Cobro en dólares o en euros?', a: 'Depende de dónde vivas: en América Latina cobrás en dólares y en Europa, en euros. El porcentaje es el mismo, el 30 % de los tres primeros meses de cada cliente.' },
@@ -153,8 +147,8 @@ const check = 'M4.5 12.75l6 6 9-13.5';
           <div class="card mt-8 p-6">
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Un ejemplo para entenderlo</p>
             <p class="mt-3 text-[15.5px] leading-relaxed text-ink">
-              Una clínica dental recibe hoy unos pocos pacientes nuevos al mes, casi todos por recomendación. Le montamos anuncios y seguimiento para que lleguen más.
-              Ella nos paga 2.000 al mes. Vos le conseguiste la llamada y cobrás el 30 % de sus tres primeros meses: 600 al mes, 1.800 en total.
+              Una promotora vende una obra nueva y recibe muchas consultas por portales y anuncios, pero su equipo no llega a contestarlas todas a tiempo. Le montamos anuncios, respuesta en menos de un minuto y seguimiento hasta la visita.
+              Nos paga 2.000 al mes. Vos le conseguiste la llamada y cobrás el 30 % de sus tres primeros meses: 600 al mes, 1.800 en total.
             </p>
           </div>
           <h3 class="mt-8 text-[17px] font-semibold tracking-[-0.015em] text-ink">Qué incluye</h3>
@@ -225,17 +219,17 @@ const check = 'M4.5 12.75l6 6 9-13.5';
       <div class="mx-auto max-w-6xl px-6">
         <div class="max-w-3xl" data-revelar-grupo>
           <p class="eyebrow">A quién llamar</p>
-          <h2 class="display-lg mt-4 text-balance">Negocios que ya venden, donde decide una persona y pueden invertir 1.500 US$ al mes</h2>
+          <h2 class="display-lg mt-4 text-balance">Promotoras e inmobiliarias primero: ya pagan por cada interesado</h2>
           <p class="lede mt-5">
-            Pueden vender a consumidores o a empresas, por internet o en local. Buscá negocios que ya facturen más de 300.000 al año,
-            con una venta fácil de explicar y donde decida el dueño o el gerente, en España o América Latina.
+            Buscá empresas que facturen más de 1 M al año, que ya inviertan en anuncios o portales y donde decida el gerente o el director comercial.
+            Lo que les ofrecemos es simple: no perder los contactos que ya pagaron. En España, México, Argentina y Chile.
           </p>
         </div>
 
-        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-revelar-grupo="90">
+        <div class="mt-12 grid gap-5 md:grid-cols-2" data-revelar-grupo="90">
           {nichos.map((n, i) => (
             <article class="card flex flex-col p-7">
-              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{'Encaja'}</p>
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{n.etiqueta}</p>
               <h3 class="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-ink">{n.nombre}</h3>
               <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{n.quien}</p>
               <p class="mt-3 text-[14.5px] leading-relaxed text-ink">{n.porque}</p>
@@ -277,8 +271,8 @@ const check = 'M4.5 12.75l6 6 9-13.5';
         <div class="card mt-14 p-8" data-revelar>
           <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Para abrir la conversación</p>
           <p class="mt-4 text-[17px] leading-relaxed text-ink">
-            Hola, te llamo porque trabajo con un equipo que les consigue clientes nuevos a negocios como el tuyo.
-            ¿Hoy los clientes nuevos te llegan sobre todo por recomendación o por redes? Te propongo media hora con ellos: te dicen qué harían primero en tu caso y, si no encaja, te lo dicen también.
+            Hola, te escribo porque trabajo con un equipo que ayuda a promotoras e inmobiliarias a no perder los contactos que ya pagaron en portales y anuncios.
+            ¿Cuántos de los interesados que les llegan terminan en una visita? Te propongo media hora con ellos: te dicen qué harían primero en tu caso y, si no encaja, te lo dicen también.
           </p>
         </div>
       </div>
