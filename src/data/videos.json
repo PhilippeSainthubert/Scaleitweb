@@ -214,5 +214,62 @@
     "titulo": "La guía completa"
    }
   ]
+ },
+ "skills-en-codex": {
+  "id": "8nnuuFsLv40",
+  "titulo": "Skills en Codex: cómo instalar, crear y usar skills en Codex CLI",
+  "descripcion": "¿Cómo se usan las skills en Codex? Una skill es una carpeta con un archivo SKILL.md que va en ~/.agents/skills (o en .agents/skills dentro del repositorio), y se invoca con $ y su nombre, o con /skills. En el vídeo ves los tres pasos para instalarla, cómo se crea, por qué desde la versión 0.176.0 manda el nombre, y lo que grabamos el 24 de diciembre de 2026: ChatGPT escribiendo un SKILL.md para Codex, el README de openai/skills que dice que está deprecado y el informe abierto",
+  "subido": "2026-12-24T13:16:21.637Z",
+  "duracion": 286,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Skills en Codex"
+   },
+   {
+    "t": 12,
+    "titulo": "Añadirla en tres pasos"
+   },
+   {
+    "t": 39,
+    "titulo": "Dónde está la carpeta"
+   },
+   {
+    "t": 64,
+    "titulo": "Crear una skill"
+   },
+   {
+    "t": 85,
+    "titulo": "Escribirla con ChatGPT"
+   },
+   {
+    "t": 120,
+    "titulo": "Cómo se invoca: $ y /skills"
+   },
+   {
+    "t": 160,
+    "titulo": "Cuántas skills caben"
+   },
+   {
+    "t": 179,
+    "titulo": "skill-installer y plugins"
+   },
+   {
+    "t": 206,
+    "titulo": "Que no se active sola"
+   },
+   {
+    "t": 229,
+    "titulo": "¿Funcionan en Codex Cloud?"
+   },
+   {
+    "t": 256,
+    "titulo": "Si no aparece tu skill"
+   },
+   {
+    "t": 275,
+    "titulo": "La guía completa"
+   }
+  ]
  }
 }
