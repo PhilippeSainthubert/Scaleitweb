@@ -1,64 +1,140 @@
 ---
 title: "Skills en GitHub Copilot: VS Code, CLI y agente en la nube"
-description: "Qué partes de GitHub Copilot usan skills, dónde se guardan en el repositorio y en tu equipo, cómo se invocan en VS Code y cómo compartirlas con el equipo."
+description: "Dónde van las skills de GitHub Copilot (.github/skills y ~/.copilot/skills), cómo se invocan en VS Code y en la CLI, y cómo llegan al agente en la nube."
 pubDate: 2026-09-15
+updatedDate: 2026-12-25
 author: "Philippe Saint-Hubert"
 cluster: "agentes-de-ia"
-tags: ["skills", "GitHub Copilot", "VS Code"]
+tags: ["skills", "GitHub Copilot", "VS Code", "agentes de IA"]
 ---
 
-GitHub Copilot admite skills en casi todos sus sitios: el editor, la terminal, la revisión de código y el agente que trabaja en la nube. El formato es el mismo estándar que usan Claude Code, Codex o Cursor.
+En GitHub Copilot, una skill es una carpeta con un archivo `SKILL.md` que se guarda en `.github/skills/` dentro del repositorio o en `~/.copilot/skills/` en tu equipo, y se invoca escribiendo `/` seguido de su nombre. Funciona en el agente en la nube, la revisión de código, Copilot CLI, la app de Copilot y el modo agente de VS Code, Visual Studio y JetBrains.
 
-Lo que hace interesante a Copilot no es tanto cómo usa las skills como dónde las guarda: en el propio repositorio, junto al trabajo. Para un equipo, eso resuelve el problema de que cada persona tenga una versión distinta de la misma skill.
+Lo que hace útil a Copilot para un equipo es que las skills viven en el repositorio, junto al trabajo. Lo que más despista es que cada superficie lee carpetas distintas, y que una skill personal no llega sola al agente que trabaja en la nube. Esta guía sigue la documentación de GitHub y de VS Code revisada el 25 de diciembre de 2026.
 
-## ¿Qué partes de Copilot usan skills?
+## ¿Qué partes de GitHub Copilot usan skills?
 
-Según la documentación de GitHub:
+Según la [página de agent skills de GitHub](https://docs.github.com/en/copilot/concepts/customizations/agent-skills):
 
-- El agente de Copilot en la nube.
-- La revisión de código de Copilot.
-- GitHub Copilot CLI.
 - La app de GitHub Copilot.
-- El modo agente en Visual Studio Code y en los IDE de JetBrains.
+- GitHub Copilot CLI.
+- El agente en la nube (cloud agent) y la revisión de código de Copilot en GitHub.com.
+- El modo agente en Visual Studio Code, Visual Studio y los IDE de JetBrains.
 
-## ¿Dónde se guardan las skills?
+La misma página avisa de que el soporte en los IDE depende de la versión que uses. Si una skill no aparece en tu editor, lo primero es actualizarlo.
+
+## ¿Dónde se guardan las skills de GitHub Copilot?
 
 | Tipo | Carpetas |
 |---|---|
-| De proyecto, en el repositorio | `.github/skills/`, `.claude/skills/` y `.agents/skills/` |
-| Personales, en tu equipo | `~/.copilot/skills/` y `~/.agents/skills/` |
+| De proyecto, en el repositorio | `.github/skills/`, `.claude/skills/` o `.agents/skills/` |
+| Personales, en tu equipo | `~/.copilot/skills/` o `~/.agents/skills/` |
 
-VS Code lee además `~/.claude/skills/` como carpeta personal. Si ya usas skills en Claude Code, las tendrás disponibles en Copilot dentro del editor.
+Cada skill va en su propia subcarpeta, en minúsculas y con guiones, y el archivo se tiene que llamar `SKILL.md`. GitHub añade una advertencia que conviene leer dos veces: las ubicaciones admitidas dependen de cada superficie, así que no des por hecho que una skill personal está disponible para un agente que corre en la nube.
+
+### ¿Y en VS Code?
+
+VS Code organiza ahora las sesiones por harness, y la [referencia de agent skills de VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) da una carpeta de proyecto y otra personal para cada uno:
+
+| Harness | Proyecto | Personal |
+|---|---|---|
+| Copilot | `.github/skills/` | `~/.copilot/skills/` |
+| Anthropic Claude | `.claude/skills/` | `~/.claude/skills/` |
+| OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Local (en desuso) | `.github/skills/` | `~/.copilot/skills/` |
+
+La propia referencia aclara que la tabla no enumera todas las carpetas que reconoce cada harness. Lo que sí dice es que las sesiones Local leen además `.claude/skills/`, `.agents/skills/`, `~/.claude/skills/` y `~/.agents/skills/`, y que el harness Local "is deprecated and will be removed in February 2027". Si hoy usas en VS Code las skills de Claude Code gracias a Local, ese camino tiene fecha de cierre.
+
+Mi recomendación: las skills del equipo, en `.github/skills/`, que es la carpeta que GitHub y VS Code documentan para Copilot en todas partes.
 
 ## ¿Por qué .github/skills es la opción para un equipo?
 
-Porque las skills del repositorio viajan con el código. Quien clona el repositorio las tiene, el agente en la nube las usa, y cualquier cambio en una skill pasa por una pull request, con su revisión y su historial.
+Porque las skills del repositorio viajan con el código. Quien clona el repositorio las tiene, el agente en la nube las encuentra, y cualquier cambio en una skill pasa por una pull request, con su revisión y su historial.
 
-Para una agencia o un equipo que trabaja con varios clientes, el patrón es especialmente útil: cada repositorio de cliente puede llevar sus propias skills con el tono, el cliente ideal o las prohibiciones de esa marca, y nadie tiene que acordarse de configurarlas.
+Para una agencia o un equipo de marketing que trabaja con varias marcas, el patrón encaja bien: cada repositorio lleva sus skills con el tono, el cliente ideal o las prohibiciones de esa marca, y nadie tiene que acordarse de configurarlas.
 
-## ¿Cómo se invocan las skills en VS Code?
+## ¿Cómo se crea una skill en GitHub Copilot?
 
-- **Solas**: Copilot detecta y carga las skills relevantes según su descripción y lo que pides.
-- **A mano**: escribe `/` en el chat para ver las skills disponibles y elige una, por ejemplo `/brief-seo-b2b`.
+Con una carpeta y un `SKILL.md` que tenga dos campos obligatorios en el frontmatter, según la [guía de Copilot CLI para añadir skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills):
 
-Dos ajustes de VS Code relacionados con las skills:
+```markdown
+---
+name: brief-seo-b2b
+description: Qué hace la skill y cuándo debe usarla Copilot.
+---
 
-- `github.copilot.chat.skillTool.enabled` permite ejecutar skills en contextos separados.
-- `chat.useCustomizationsInParentRepositories` hace que, en repositorios con varios proyectos, se encuentren las skills de la raíz.
+Instrucciones que debe seguir Copilot.
+```
 
-El antiguo ajuste `chat.agentSkillsLocations` está en desuso.
+- `name`: en minúsculas, con guiones en lugar de espacios. En VS Code, además, hasta 64 caracteres y tiene que coincidir con el nombre de la carpeta. Con un nombre no válido, la skill falla sin avisar.
+- `description`: qué hace y cuándo usarla, hasta 1.024 caracteres en VS Code. Es lo que Copilot lee para decidir si la carga.
+- Opcionales en GitHub: `license` y `allowed-tools`, la lista de herramientas que la skill puede usar sin pedir confirmación.
 
-## ¿Qué campos entiende VS Code en el SKILL.md?
+Sobre `allowed-tools`, GitHub es tajante: pre-aprueba `shell` o `bash` solo si has revisado la skill y sus scripts y te fías de su origen, porque una skill manipulada podría ejecutar comandos en tu equipo. Para skills de marketing, que son instrucciones, no hace falta.
 
-Obligatorios, `name` y `description`, con los límites del estándar: nombre en minúsculas con guiones, hasta 64 caracteres, y descripción de hasta 1.024 caracteres que explique qué hace y cuándo usarla.
+Si nunca has escrito una, la [guía para crear una skill en ChatGPT](/blog/crear-una-skill-en-chatgpt) trae una plantilla más completa con el mismo formato.
 
-Opcionales, `argument-hint`, `user-invocable`, `disable-model-invocation` y `context`.
+## ¿Cómo se invoca una skill en VS Code?
 
-## ¿Cómo encuentro skills ya hechas?
+Según la [guía de agent skills de VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills), de dos formas:
 
-GitHub CLI incluye comandos `gh skill` para descubrir skills, y hay repositorios públicos con colecciones, como el de Anthropic. Antes de instalar una skill de un tercero, léela entera: es un conjunto de instrucciones que tu agente va a seguir, y puede incluir scripts.
+- **A mano**: escribe `/` en el chat y elige la skill. Puedes añadir contexto detrás, por ejemplo `/brief-seo-b2b para la página de precios`.
+- **Sola**: el agente la carga cuando tu petición encaja con la descripción. La guía avisa de que detectarla no garantiza que el agente la elija.
 
-## Las seis skills de Scale It en Copilot
+Dos campos opcionales controlan cada vía:
+
+| Configuración | Menú `/` | Carga automática |
+|---|---|---|
+| Ninguno de los dos | Sí | Sí |
+| `user-invocable: false` | No | Sí |
+| `disable-model-invocation: true` | Sí | No |
+| Los dos | No | No |
+
+`disable-model-invocation: true` es lo que quieres en skills con efectos, como publicar o enviar. Hay dos campos más: `argument-hint`, el texto de ayuda que aparece al invocarla, y `context: fork`, que ejecuta la skill en un subagente aparte y solo devuelve el resultado. Este último es experimental y exige activar el ajuste `github.copilot.chat.skillTool.enabled`.
+
+Dos ajustes que quizá encuentres en guías antiguas:
+
+- `chat.agentSkillsLocations` está en desuso. Solo añade carpetas para sesiones Local y la referencia recomienda mover las skills a las ubicaciones admitidas.
+- `chat.useCustomizationsInParentRepositories`, desactivado por defecto, busca skills e instrucciones en la raíz del repositorio cuando abres una subcarpeta de un monorepo. Según la [página de personalización de VS Code](https://code.visualstudio.com/docs/agent-customization/overview), se aplica al harness Local; los demás tienen sus propias reglas.
+
+## ¿Cómo se usan las skills en Copilot CLI?
+
+En la terminal, Copilot elige la skill por tu petición y su descripción. Para pedirla expresamente, nómbrala con `/` en el prompt: "Usa la skill /brief-seo-b2b para el artículo de precios". Los comandos de la [guía de Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills):
+
+| Comando | Qué hace |
+|---|---|
+| `/skills list` | Lista las skills disponibles |
+| `/skills` | Abre un menú para activarlas o desactivarlas |
+| `/skills get NOMBRE` | Muestra los detalles y dónde está |
+| `/skills add CARPETA` | Añade otra carpeta de skills |
+| `/skills reload` | Recarga las skills añadidas durante la sesión |
+
+Fuera de una sesión, `copilot skill list`, `copilot skill enable` y `copilot skill disable` hacen lo mismo desde la línea de comandos.
+
+## ¿El agente en la nube de Copilot usa mis skills personales?
+
+Las del repositorio, sí. Las personales, solo si las pones en tu repositorio de dotfiles. Según la [guía para personalizar las sesiones en la nube](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/personalize-cloud-sessions), el repositorio de dotfiles necesita una carpeta `.copilot` en la raíz, las skills van en `.copilot/skills/NOMBRE/SKILL.md`, y Copilot copia ese repositorio a la sandbox cuando se crea o se reanuda.
+
+Dos condiciones de esa misma guía: funciona solo en las sandboxes en la nube, no en las sesiones que corren en GitHub Actions, y copia el repositorio entero, no solo `.copilot`. No metas credenciales ahí.
+
+Para la revisión de código, la [guía de skills del agente en la nube](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) dice que las skills de `.github/skills` se usan cuando son relevantes, y que para asegurarte de que una se lea conviene darle un nombre de carpeta centrado en revisión, como `code-review`.
+
+## ¿Cómo instalo skills de otros con gh skill?
+
+GitHub CLI trae el comando [`gh skill`](https://cli.github.com/manual/gh_skill), en vista previa y sujeto a cambios. Según la [guía de skills del agente en la nube](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills), necesita GitHub CLI 2.90.0 o posterior:
+
+```bash
+gh skill search terraform
+gh skill preview github/awesome-copilot documentation-writer
+gh skill install github/awesome-copilot documentation-writer
+gh skill update --all
+```
+
+Por defecto instala para Copilot a nivel de proyecto. Con `--agent` y `--scope user` lo instalas para otro agente o en tu carpeta personal. Colecciones públicas: [github/awesome-copilot](https://github.com/github/awesome-copilot) y [anthropics/skills](https://github.com/anthropics/skills).
+
+Usa siempre `preview` antes de instalar. Esa misma guía de skills del agente en la nube lo dice sin rodeos: las skills no están verificadas por GitHub y pueden contener inyecciones de prompt, instrucciones ocultas o scripts maliciosos.
+
+## Las skills de Scale It en GitHub Copilot
 
 | Servicio | Skill | Invocarla a mano | Descargar |
 |---|---|---|---|
@@ -69,7 +145,7 @@ GitHub CLI incluye comandos `gh skill` para descubrir skills, y hay repositorios
 | Agentes de IA | [spec-agente-ia](/blog/skill-disenar-agentes-de-ia) | `/spec-agente-ia` | [SKILL.md](/skills/spec-agente-ia/SKILL.md) · [.zip](/skills/spec-agente-ia.zip) |
 | CRM y RevOps | [diagnostico-crm](/blog/skill-crm-revops-para-ia) | `/diagnostico-crm` | [SKILL.md](/skills/diagnostico-crm/SKILL.md) · [.zip](/skills/diagnostico-crm.zip) |
 
-Para tenerlas en tu equipo, las seis de una vez:
+Las seis de una vez, en tu carpeta personal:
 
 ```bash
 for s in brief-seo-b2b secuencia-outbound seleccion-creadores auditoria-paid-b2b spec-agente-ia diagnostico-crm; do
@@ -78,24 +154,28 @@ for s in brief-seo-b2b secuencia-outbound seleccion-creadores auditoria-paid-b2b
 done
 ```
 
-Para compartirlas con todo el equipo, copia las carpetas a `.github/skills/` dentro del repositorio y haz commit.
+Para el equipo, copia las carpetas a `.github/skills/` y haz commit.
+
+Copilot rinde más en marketing cuando el contenido vive en archivos, como un blog en Markdown. Ahí encajan skills que trabajan sobre el propio repositorio: [plan-enlazado-interno](/skills/plan-enlazado-interno/SKILL.md) propone enlaces entre páginas que ya existen, [mapa-keyword-url](/skills/mapa-keyword-url/SKILL.md) asigna cada keyword a una URL y [generar-llms-txt](/skills/generar-llms-txt/SKILL.md) redacta el `llms.txt` del sitio. El resto está en el [catálogo de skills de marketing por caso de uso](/blog/catalogo-skills-marketing-b2b).
+
+Una skill le da a Copilot el criterio de un trabajo, pero alguien tiene que pedírselo. Si buscas algo que corra solo, empieza por [qué procesos conviene dar a un agente](/blog/que-procesos-dar-a-un-agente); es lo que montamos en [agentes de IA](/servicios/agentes-de-ia).
 
 ## Preguntas frecuentes
 
-**¿Funcionan en los IDE de JetBrains?**
-Sí, en el modo agente de Copilot, según la documentación de GitHub.
+**¿Dónde se guardan las skills de GitHub Copilot?**
+En el repositorio, en `.github/skills/`, `.claude/skills/` o `.agents/skills/`. Las personales, en `~/.copilot/skills/` o `~/.agents/skills/`. Para el equipo, `.github/skills/` es la apuesta segura.
+
+**¿Cómo uso una skill en Copilot?**
+Escribe `/` y su nombre en el chat de VS Code o en el prompt de Copilot CLI. Si no, Copilot la carga solo cuando tu petición encaja con su descripción.
+
+**¿Puedo usar en Copilot las skills de Claude Code?**
+Sí, el formato es el mismo y GitHub lee `.claude/skills/` en el repositorio. Para las personales, cópialas a `~/.copilot/skills/`: en VS Code, `~/.claude/skills/` aparece documentado para los harness Claude y Local, no para el de Copilot. Más detalle en [skills en Claude](/blog/skills-en-claude).
 
 **¿El agente en la nube usa mis skills personales?**
-El agente en la nube trabaja sobre el repositorio, así que la forma segura de que use una skill es tenerla dentro del propio repositorio, en `.github/skills/`.
-
-**¿Sirven las skills que ya tengo para Claude Code?**
-Sí. Copilot lee `.claude/skills/` en los repositorios, y VS Code también `~/.claude/skills/` en tu equipo.
+Solo si están en `.copilot/skills/` de tu repositorio de dotfiles, y solo en sandboxes en la nube, no en sesiones de GitHub Actions.
 
 **¿Las skills ocupan contexto aunque no se usen?**
-Solo su descripción. Copilot carga el contenido completo cuando la skill es relevante para la tarea.
-
-**¿Qué ventaja tiene sobre copiar instrucciones en cada petición?**
-Que no depende de que alguien se acuerde. La skill está en el repositorio, se activa cuando toca y es la misma para todo el equipo.
+Solo `name` y `description`. El `SKILL.md` entero se carga cuando la skill encaja o la invocas, y los demás archivos de la carpeta cuando las instrucciones los piden.
 
 ## Toda la serie
 
@@ -108,6 +188,6 @@ Que no depende de que alguien se acuerde. La skill está en el repositorio, se a
 - [Agentes de IA: spec-agente-ia](/blog/skill-disenar-agentes-de-ia)
 - [CRM y RevOps: diagnostico-crm](/blog/skill-crm-revops-para-ia)
 
-**Cómo instalarlas**, una guía por herramienta:
+**Cómo instalarlas**, una guía por herramienta, y la [comparativa de asistentes con skills](/blog/comparativa-asistentes-ia-con-skills):
 
-[Claude](/blog/skills-en-claude) · [Codex](/blog/skills-en-codex) · [ChatGPT](/blog/skills-en-chatgpt) · [Gemini](/blog/skills-en-gemini) · [Cursor](/blog/skills-en-cursor) · **GitHub Copilot** · [GLM](/blog/skills-en-glm) · [DeepSeek](/blog/skills-en-deepseek)
+[Claude](/blog/skills-en-claude) · [Codex](/blog/skills-en-codex) · [ChatGPT](/blog/skills-en-chatgpt) · [Gemini](/blog/skills-en-gemini) · [Cursor](/blog/skills-en-cursor) · **GitHub Copilot** · [Microsoft 365 Copilot](/blog/skills-en-copilot-microsoft-365) · [Perplexity](/blog/skills-en-perplexity) · [Grok](/blog/skills-en-grok) · [Mistral](/blog/skills-en-mistral) · [Qwen](/blog/skills-en-qwen) · [GLM](/blog/skills-en-glm) · [DeepSeek](/blog/skills-en-deepseek)
