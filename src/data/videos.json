@@ -271,5 +271,58 @@
     "titulo": "La guía completa"
    }
   ]
+ },
+ "mejores-herramientas-seo-api": {
+  "id": "e2wKj2eQ88Q",
+  "titulo": "API para SEO: alternativas a DataForSEO, Ahrefs y Semrush con precios",
+  "descripcion": "¿Qué API para SEO elegir? Si necesitas SERPs, volúmenes y backlinks a granel, lo más barato es pagar por llamada (DataForSEO o treg); si necesitas una métrica con marca, como el Domain Rating de Ahrefs, la API va dentro de una suscripción de 129 a 599 $ al mes. En el vídeo comparo los tres modelos de cobro con precios de diciembre de 2026, hago con ChatGPT la cuenta de 300 keywords al día y preparo con Gemini la petición a la API gratuita de Search Console.",
+  "subido": "2026-12-25T10:11:40.386Z",
+  "duracion": 317,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Qué API SEO elegir"
+   },
+   {
+    "t": 17,
+    "titulo": "Tres modelos de cobro"
+   },
+   {
+    "t": 64,
+    "titulo": "Cuánto cuestan 300 keywords al día"
+   },
+   {
+    "t": 95,
+    "titulo": "La cuenta, con ChatGPT"
+   },
+   {
+    "t": 120,
+    "titulo": "Alternativas a DataForSEO"
+   },
+   {
+    "t": 147,
+    "titulo": "Ahrefs, Semrush y Sistrix"
+   },
+   {
+    "t": 173,
+    "titulo": "API para auditoría SEO"
+   },
+   {
+    "t": 196,
+    "titulo": "Qué dato necesitas"
+   },
+   {
+    "t": 223,
+    "titulo": "La API gratis de Search Console"
+   },
+   {
+    "t": 274,
+    "titulo": "Cómo elegir en tu caso"
+   },
+   {
+    "t": 301,
+    "titulo": "La guía completa"
+   }
+  ]
  }
 }
