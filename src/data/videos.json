@@ -324,5 +324,62 @@
     "titulo": "La guía completa"
    }
   ]
+ },
+ "dar-acceso-search-console": {
+  "id": "lDzSuL3c2Xk",
+  "titulo": "Dar acceso a Google Search Console: permisos, pasos y qué darle a tu agencia",
+  "descripcion": "Para dar acceso a Google Search Console entra en Ajustes, Usuarios y permisos, Añadir usuario, escribe el correo de Google de la persona, elige el nivel de permiso y guarda; solo lo puede hacer un propietario. A una agencia de SEO, dale Usuario con acceso total. En el vídeo ves los cuatro permisos según Google, por qué quitar a un propietario verificado no le quita el acceso mientras queden sus tokens, y cómo ChatGPT y Gemini te ayudan a pedir el acceso y a cortarlo al cambia",
+  "subido": "2026-12-28T09:51:33.442Z",
+  "duracion": 273,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Dar acceso a Search Console"
+   },
+   {
+    "t": 11,
+    "titulo": "Los pasos para añadir un usuario"
+   },
+   {
+    "t": 32,
+    "titulo": "Si no te deja añadirlo"
+   },
+   {
+    "t": 53,
+    "titulo": "Pedirle la cuenta a la agencia"
+   },
+   {
+    "t": 76,
+    "titulo": "Los cuatro permisos"
+   },
+   {
+    "t": 103,
+    "titulo": "Qué permiso darle a tu agencia"
+   },
+   {
+    "t": 128,
+    "titulo": "Sitemaps y retiradas"
+   },
+   {
+    "t": 156,
+    "titulo": "Por qué quitarlo no basta"
+   },
+   {
+    "t": 176,
+    "titulo": "Cómo quitar el acceso"
+   },
+   {
+    "t": 210,
+    "titulo": "Lista para cambiar de agencia"
+   },
+   {
+    "t": 233,
+    "titulo": "Los fallos habituales"
+   },
+   {
+    "t": 259,
+    "titulo": "La guía completa"
+   }
+  ]
  }
 }
