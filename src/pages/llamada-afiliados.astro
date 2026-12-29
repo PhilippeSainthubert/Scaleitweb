@@ -1,0 +1,128 @@
+---
+/**
+ * Landing de reserva para quien quiere ser setter: la llamada de 15 minutos con Philippe.
+ *
+ * 29-dic (Philippe): los candidatos recibían el link crudo de api.leadconnectorhq.com, que da menos
+ * confianza que nuestro dominio. Esta página enmarca el calendario de setters de GHL («Llamada
+ * afiliados Scale It»), igual que /llamada-con-el-equipo-scale-it hace con el de ventas.
+ *
+ * Referidos: pasa al iframe ?invita=<ref> (de la URL o del que guardó /afiliados en localStorage,
+ * 30 días) y los utm_*. También deja ?invita en la URL de la página, para que llegue a GHL venga la
+ * atribución del iframe o de la página. setters-citas.mjs lo copia a «Referido por».
+ */
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+
+const RESERVA = 'https://api.leadconnectorhq.com/widget/bookings/llamada-afiliados-scale-it';
+
+const pasos = [
+  {
+    titulo: 'Cómo funciona y cuánto cobrás',
+    texto: 'El 30\u00A0% de lo que paga cada cliente que traés durante sus 3 primeros meses, cómo se paga y qué ves en tu panel.',
+  },
+  {
+    titulo: 'A qué empresas ir',
+    texto: 'Qué tipo de negocio encaja, las señales para reconocerlo y cómo abrir la conversación con quien decide.',
+  },
+  {
+    titulo: 'Tus dudas y tu link',
+    texto: 'Resolvemos lo que quieras preguntar y te llevás tu link personal para que las reuniones queden a tu nombre.',
+  },
+];
+---
+
+<Layout
+  title="Llamada para setters de Scale It | Reservá 15 minutos"
+  description="Reservá una llamada de 15 minutos para sumarte como setter de Scale It: cómo funciona el programa, a qué empresas ir y cuánto cobrás."
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      compacta
+      eyebrow="Setters"
+      figuras={['pulpo']}
+      titulo="Llamada para sumarte como setter"
+      entradilla="Quince minutos por videollamada para contarte cómo trabajamos y resolver tus dudas. Elegí el día y la hora que te vengan bien."
+    />
+
+    <section class="border-t border-line py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-5" data-revelar-grupo>
+          <p class="eyebrow">Qué vemos en la llamada</p>
+          <h2 class="display-md mt-4 text-balance">15 minutos y salís con tu link</h2>
+          <ol class="mt-8 space-y-6">
+            {pasos.map((p, i) => (
+              <li class="flex gap-4">
+                <span class="mt-0.5 font-mono text-[12px] text-accent">0{i + 1}</span>
+                <div>
+                  <h3 class="text-[17px] font-semibold tracking-[-0.015em] text-ink">{p.titulo}</h3>
+                  <p class="mt-1.5 text-[15px] leading-relaxed text-ink-2">{p.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="mt-10 border-t border-line pt-8">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Con quién vas a hablar</p>
+            <div class="mt-5 flex items-center gap-4">
+              <img src="/philippe.jpeg" alt="Philippe Saint-Hubert" width="52" height="52" class="h-13 w-13 rounded-full object-cover" loading="lazy" />
+              <div>
+                <p class="text-[15px] font-semibold text-ink">Philippe Saint-Hubert</p>
+                <p class="text-[13.5px] text-ink-3">Socio de Scale It</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-10 text-[13.5px] leading-relaxed text-ink-3">
+            Es por Google Meet y el enlace te llega por correo al reservar. Antes, si querés, mirá
+            <a class="prose-link" href="/afiliados">cómo funciona el programa</a>. Si ninguna hora te encaja, escribinos a
+            <a class="prose-link" href="mailto:philippe@growth-scaleit.com">philippe@growth-scaleit.com</a>.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7" data-revelar>
+          <div class="card overflow-hidden p-0">
+            <iframe
+              id="reserva-setter"
+              src={RESERVA}
+              data-base={RESERVA}
+              title="Reservar llamada para setters de Scale It"
+              loading="lazy"
+              scrolling="no"
+              style="width:100%;min-height:780px;border:none;overflow:hidden;"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script is:inline src="https://link.msgsndr.com/js/form_embed.js"></script>
+<script is:inline>
+  // Pasa al calendario quién invitó (?invita=, o el guardado por /afiliados) y los utm_*.
+  (function () {
+    var f = document.getElementById('reserva-setter');
+    if (!f) return;
+    var limpio = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60); };
+    var q = new URLSearchParams(location.search), extra = new URLSearchParams();
+    q.forEach(function (v, k) { if (/^utm_/.test(k)) extra.set(k, v); });
+    var invita = limpio(q.get('invita'));
+    try {
+      if (invita) localStorage.setItem('scaleit_invita', JSON.stringify({ r: invita, x: Date.now() + 30 * 864e5 }));
+      else { var g = JSON.parse(localStorage.getItem('scaleit_invita') || 'null'); if (g && g.x > Date.now()) invita = limpio(g.r); }
+    } catch (e) {}
+    if (invita) {
+      extra.set('invita', invita);
+      if (!extra.get('utm_source')) { extra.set('utm_source', 'referido'); extra.set('utm_campaign', invita); }
+      if (!q.get('invita')) { q.set('invita', invita); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); }
+    }
+    var s = extra.toString();
+    if (s) f.src = f.dataset.base + '?' + s;
+  })();
+</script>
