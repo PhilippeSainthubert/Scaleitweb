@@ -1,104 +1,102 @@
 ---
-title: "Skills en ChatGPT: qué son, cómo usarlas y cómo crear una"
-description: "Qué es una skill en ChatGPT, en qué planes está, cómo invocarla con @, cómo crear la tuya con skill-creator o el editor y qué hacer si no te aparecen."
+title: "Skills en ChatGPT: qué son, cómo instalarlas, usarlas y llamarlas"
+description: "Dónde están las skills en ChatGPT, en qué planes, cómo instalar una, cómo usarla, cómo llamarla con @ y qué hacer si no te aparece la pestaña."
 pubDate: 2026-09-15
-updatedDate: 2026-12-10
+updatedDate: 2026-12-29
 author: "Philippe Saint-Hubert"
 cluster: "agentes-de-ia"
 tags: ["skills", "ChatGPT", "OpenAI"]
 ---
 
-Una skill en ChatGPT es una carpeta con un archivo `SKILL.md` que describe cómo hacer una tarea concreta, siempre igual, y que ChatGPT carga cuando la necesita o cuando la llamas con `@`. OpenAI las define en su ayuda como ["reusable, shareable workflows that help ChatGPT complete specific tasks more consistently"](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), y pueden incluir instrucciones, ejemplos y código.
+Una skill en ChatGPT es una carpeta con un archivo `SKILL.md` que describe cómo hacer una tarea concreta, siempre igual. Se instala desde **Plugins**, pestaña **Skills**, y después ChatGPT la usa sola cuando tu petición encaja o la llamas tú escribiendo `@` en el chat.
 
-Para un equipo de marketing o ventas eso significa una cosa práctica: el proceso que hoy explicas a mano en cada conversación lo escribes una vez y ChatGPT lo sigue cuando toca. Según la [guía de OpenAI](https://learn.chatgpt.com/codex/build-skills), las skills se basan en el estándar abierto de agent skills, aunque en cada herramienta cambia dónde se guardan y cómo se invocan.
+OpenAI las define en su ayuda como ["reusable, shareable workflows that help ChatGPT complete specific tasks more consistently"](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). Para marketing o ventas eso significa algo práctico: el proceso que hoy explicas a mano en cada conversación lo escribes una vez y ChatGPT lo sigue cuando toca. Aquí van, por separado, instalar, usar y llamar, que son tres cosas distintas.
 
 ## ¿ChatGPT tiene skills?
 
-Sí. Están dentro de **Plugins**, en una pestaña propia llamada **Skills**, y vienen con una ya instalada, `skill-creator`, que sirve para crear las tuyas. Lo que no está claro es en qué planes, porque las páginas oficiales de OpenAI no dicen lo mismo (lo tienes desglosado más abajo).
+Sí. Están dentro de **Plugins**, en una pestaña propia llamada **Skills**, y las cuentas elegibles incluyen una skill por defecto, `skill-creator`, que sirve para crear las tuyas. Lo que no está claro es en qué planes, porque las páginas oficiales de OpenAI no dicen lo mismo (lo tienes más abajo).
 
 ## ¿Qué es una skill en ChatGPT y en qué se diferencia de un GPT?
 
-Una skill es un procedimiento que se carga dentro de cualquier conversación cuando hace falta. Un GPT personalizado es un asistente aparte que abres para una tarea. La skill no te obliga a cambiar de sitio: estás en un chat normal, pides un brief SEO y ChatGPT aplica tu proceso de brief.
+Una skill es un procedimiento que se carga dentro de cualquier conversación cuando hace falta. Un GPT personalizado es un asistente aparte que abres para una tarea. Con la skill no cambias de sitio: estás en un chat normal, pides un brief SEO y ChatGPT aplica tu proceso de brief.
 
-La dirección en la que va OpenAI es clara. Su ayuda de plugins recoge que ["New GPT creation ended on October 26, 2026 for affected Enterprise workspaces, with the exception of FedRAMP workspaces"](https://help.openai.com/en/articles/20001256). Si estás eligiendo dónde meter un proceso que usas cada semana, hoy la apuesta razonable son las skills.
+Según la [ayuda de plugins](https://help.openai.com/en/articles/20001256), un plugin puede llevar skills, apps o ambas: la skill es el procedimiento y el plugin, el paquete. La misma página recoge que ["New GPT creation ended on October 26, 2026 for affected Enterprise workspaces, with the exception of FedRAMP workspaces"](https://help.openai.com/en/articles/20001256). Si eliges dónde meter un proceso que usas cada semana, hoy la apuesta razonable son las skills.
 
-Una skill tampoco convierte a ChatGPT en un agente. Le da el criterio y el formato, pero sigue haciendo falta que alguien abra el chat y le pida el trabajo. Si lo que buscas es algo que corra solo, lo contamos en [la diferencia entre un agente y una automatización](/blog/agente-o-automatizacion).
-
-## ¿Cómo se llaman las skills en ChatGPT?
-
-Se llaman **Skills**, y así aparece la pestaña en la documentación de OpenAI. Lo que confunde es que viven dentro de **Plugins**: según la ayuda, un plugin ["can include skills, apps, or both"](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). Una skill suelta es solo el procedimiento; un plugin es el paquete que puede llevar varias skills y conexiones con otras aplicaciones.
-
-Si lo que buscabas es cómo llamar a una skill dentro de un chat, es con `@`: lo tienes en la sección de cómo usarlas.
+Una skill tampoco convierte a ChatGPT en un agente: le da criterio y formato, pero alguien tiene que abrir el chat y pedir el trabajo. Si buscas algo que corra solo, está en [la diferencia entre un agente y una automatización](/blog/agente-o-automatizacion).
 
 ## ¿Dónde están las skills en ChatGPT?
 
-En la web, en la barra lateral: **Plugins**, después **Plugin Directory** y la pestaña **Skills**. La página de Skills se divide en cuatro apartados:
+En la barra lateral: **Plugins**, después **Plugin Directory** y la pestaña **Skills**. Con ChatGPT en español, la [ayuda en español](https://help.openai.com/es-es/articles/20001066-skills-in-chatgpt), traducida automáticamente, lo nombra **Complementos**, **Directorio de complementos** y pestaña **Habilidades**. La página se divide en cuatro apartados:
 
-| Apartado | Qué hay |
-|---|---|
-| **Installed** | Las skills que tienes instaladas, incluida `skill-creator` |
-| **Created by me** | Las que has creado tú |
-| **Shared with me** | Las que alguien te ha compartido |
-| **Shared by {espacio de trabajo}** | Las publicadas para toda tu organización |
+| Apartado (inglés) | En la ayuda en español | Qué hay |
+|---|---|---|
+| **Installed** | **Instaladas** | Las que tienes instaladas |
+| **Created by me** | **Creadas por mí** | Las que has creado tú |
+| **Shared with me** | **Compartidas conmigo** | Las que alguien te ha compartido |
+| **Shared by {workspace name}** | **Compartidas por {workspace name}** | Las publicadas para toda tu organización |
 
-El directorio de plugins está en [chatgpt.com/plugins](https://chatgpt.com/plugins), y según la [ayuda de plugins](https://help.openai.com/en/articles/20001256) se llega a él desde la barra lateral en la web, el escritorio y el móvil. En la app de escritorio hay además un acceso directo: la [guía de OpenAI para construir skills](https://learn.chatgpt.com/codex/build-skills) indica que basta con abrir **Skills** en la barra lateral para ver las skills creadas en tus proyectos.
-
-Si no ves la pestaña, más abajo tienes qué hacer si no te aparecen.
+La [ayuda de plugins](https://help.openai.com/en/articles/20001256) dice que **Plugins** está en la barra lateral de ChatGPT en la web, el escritorio y el móvil. En la app de escritorio hay además un atajo: según la [guía de OpenAI para construir skills](https://learn.chatgpt.com/codex/build-skills), "In the ChatGPT desktop app, open **Skills** in the sidebar to view and explore skills created across your projects".
 
 ## ¿En qué planes hay skills en ChatGPT?
 
-Aquí OpenAI se contradice a sí misma, así que te doy las fuentes y qué hacer con ellas.
+OpenAI se contradice, así que van las fuentes y qué hacer con ellas.
 
-| Fuente oficial, consultada el 10 de diciembre de 2026 | Qué dice |
+| Fuente oficial, consultada el 29 de diciembre de 2026 | Qué dice |
 |---|---|
-| [Ayuda: Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) | "Skills are available to eligible ChatGPT Business, Enterprise, Healthcare, and Edu users", sujeto a la configuración del espacio de trabajo |
+| [Ayuda: Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) | "Skills are available to eligible ChatGPT Business, Enterprise, Healthcare, and Edu users, subject to workspace settings and product availability" |
 | [Ayuda: Plugins in ChatGPT](https://help.openai.com/en/articles/20001256) | "Personal Skills are generally available to ChatGPT Business, Enterprise, Healthcare, and Edu users" |
-| [Página de precios de ChatGPT](https://chatgpt.com/pricing) | Una fila "Skills" marcada como incluida en Free, Go, Plus y Pro, sin etiqueta beta |
+| [Página de precios de ChatGPT](https://chatgpt.com/pricing) | Incluye una fila "Skills" en la comparativa de Free, Go, Plus y Pro |
 
 Lo prudente:
 
-- **Business, Enterprise, Healthcare y Edu**: disponibles. En Enterprise y Edu dependen de los permisos que active quien administra el espacio.
-- **Free, Go, Plus y Pro**: la página de precios las incluye, pero la ayuda no lo confirma. Compruébalo en tu cuenta antes de montar nada encima.
+- **Business, Enterprise, Healthcare y Edu**: disponibles, sujetas a lo que active quien administra el espacio.
+- **Free, Go, Plus y Pro**: la página de precios tiene la fila, pero la ayuda no lo confirma. Compruébalo en tu cuenta antes de montar nada encima.
 
-La comprobación es de diez segundos: barra lateral, **Plugins**, y mira si hay pestaña **Skills**.
+La comprobación lleva diez segundos: barra lateral, **Plugins** y mira si hay pestaña **Skills**.
+
+## ¿Cómo instalar una skill en ChatGPT?
+
+Depende de dónde venga la skill. La [ayuda de OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) documenta tres caminos:
+
+1. **Una skill descargada (un `SKILL.md` o una carpeta).** Pestaña **Skills**, botón **Add** y **Upload from your computer** (en español, **Añadir** y **Subir desde tu ordenador**). Es la vía para las de nuestra [biblioteca de skills](/skills) o las del [catálogo de skills de marketing para ChatGPT](/blog/catalogo-skills-marketing-b2b).
+2. **Una que te ha compartido alguien de tu espacio.** En **Shared with me** o **Shared by {workspace name}**, menú `•••` de la skill e **Install**. No hace falta subir nada.
+3. **Una que te genera ChatGPT.** Con **Add** y **Create with chat**, ChatGPT te hace preguntas y te propone instalarla al final. La [OpenAI Academy](https://openai.com/es-ES/academy/skills/) describe ese paso: revisas el borrador y seleccionas **Instalar**.
+
+Antes de dejarla disponible, ChatGPT escanea la skill que subes y puede marcarla como **Needs Review** (en español, **Requiere revisión**) o **Blocked** (**Bloqueada**), en cuyo caso no se puede usar. Que pase el escaneo no basta: una skill puede incluir código, así que abre el `SKILL.md` de cualquier fuente que no conozcas y léelo antes de subirlo.
+
+Si el botón **Add** o **Install** no aparece, lo más probable es un permiso del espacio de trabajo: lo tienes en la sección de qué hacer si no te aparecen.
 
 ## ¿Cómo usar una skill en ChatGPT?
 
-De dos formas, que la [guía de OpenAI](https://learn.chatgpt.com/codex/build-skills) llama activación explícita e implícita:
+Una vez instalada, no tienes que hacer nada especial: pides el trabajo con tus palabras y ChatGPT decide si la carga. La ayuda lo dice así: "After a skill is created and installed, ChatGPT can automatically use one or more skills when they are helpful". La [guía de skills](https://learn.chatgpt.com/codex/build-skills) llama a esto activación implícita.
 
-- **Sola.** ChatGPT elige la skill cuando lo que pides encaja con su descripción. La [ayuda de skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) lo resume así: "ChatGPT can automatically use one or more skills when they are helpful".
-- **Llamándola tú.** La guía lo dice en una línea: "In ChatGPT, type `@` to select a skill". Escribes `@` en el chat y eliges, por ejemplo, `@auditoria-paid-b2b`. La [ayuda de plugins](https://help.openai.com/en/articles/20001256) añade otras dos vías para los plugins: el botón **+** del compositor escribiendo el nombre, o el botón **Plugins** del compositor.
+Para que funcione bien en la práctica:
 
-Lo que ves depende de dónde uses ChatGPT, de tu plan y de la configuración del espacio de trabajo. Y no confundas la sintaxis: `$` y `/skills` son de Codex, no de ChatGPT.
+- **Pide la tarea con las palabras de la descripción.** El modelo decide por la descripción de la skill, así que "audita esta exportación de Google Ads contra el CRM" tiene más opciones de activarla que "mira esto".
+- **Adjunta lo que la skill necesita.** Las de diagnóstico trabajan sobre lo que subes a la conversación: un CSV de la plataforma, una transcripción, capturas.
+- **Si no se activa sola, llámala con `@`.** Si así funciona, el problema no es la skill, es su descripción.
 
-Un detalle que ahorra frustración: si una skill no se activa sola, llámala con `@`. Si así funciona, el problema no es la skill, es su descripción.
+## ¿Cómo llamar a una skill en ChatGPT?
 
-## ¿Cómo poner skills en ChatGPT?
+Escribe `@` en el chat y elige la skill de la lista, por ejemplo `@auditoria-paid-b2b`. La [guía de OpenAI](https://learn.chatgpt.com/codex/build-skills) lo dice en una línea: "In ChatGPT, type `@` to select a skill", y la [OpenAI Academy en español](https://openai.com/es-ES/academy/skills/) lo confirma: "puedes seleccionar una explícitamente mencionándola con @".
 
-Desde la pestaña **Skills**, botón **Add**. La ayuda documenta tres vías para meter una skill nueva y una para instalar las compartidas:
+Para los plugins, la [ayuda de plugins](https://help.openai.com/en/articles/20001256) añade dos vías más: el botón **+** del compositor escribiendo el nombre, o el botón **Plugins** del compositor.
 
-1. **Create with chat.** Describes lo que quieres y ChatGPT te hace preguntas de seguimiento. Por debajo usa `skill-creator`, que según la ayuda viene instalada de serie en las cuentas elegibles.
-2. **Create with editor.** El [editor de skills](https://chatgpt.com/skills/editor), para escribirla a mano.
-3. **Upload from your computer.** Subes una skill ya hecha. Es la vía para las de nuestra [biblioteca de skills](/skills) o para cualquiera de [los catálogos de skills de marketing para ChatGPT](/blog/catalogo-skills-marketing-b2b).
-4. **Instalar una compartida.** En **Shared with me** o **Shared by {espacio}**, menú `•••`, **Install**.
+No confundas la sintaxis entre productos. `$` y `/skills` son de Codex, no de ChatGPT, y la skill que tienes instalada en uno no aparece sola en el otro: la ayuda de plugins avisa de que "Skills in ChatGPT and Codex may need to be managed separately". Cómo va allí lo tienes en [skills en Codex](/blog/skills-en-codex), y en Claude, en [skills en Claude](/blog/skills-en-claude).
 
-OpenAI escanea cada skill que subes antes de dejarla disponible, y puede marcarla como **Needs Review** o **Blocked**. Su propio aviso: "The scan should not replace your own review, policies, or judgment". Dicho de otro modo: no instales skills de fuentes que no conoces sin abrir el `SKILL.md` y leerlo.
+## ¿Cómo crear una skill en ChatGPT?
 
-## ¿Cómo hacer una skill en ChatGPT?
+Escribe `@skill-creator` en el chat y descríbele el proceso, o entra en **Skills**, **Add** y elige **Create with chat** o **Create with editor**. Lo que decide si sirve es la descripción, porque es lo que el modelo lee antes de cargarla.
 
-La vía corta es escribir en el chat `@skill-creator` y describirle el proceso. Si ya tienes el `SKILL.md` escrito, pídele que lo use tal cual, sin reescribirlo, y revisa el resultado: comprueba que no se hayan suavizado las prohibiciones, porque son justo lo que evita los errores caros, como inventarse cifras.
-
-Lo que decide si funciona es la descripción, porque es lo único que el modelo tiene delante antes de cargar la skill entera. La guía de OpenAI pide poner al principio el caso de uso y las palabras que la dispararían: "Front-load the key use case and trigger words so a host can still match the skill if descriptions are shortened". Una descripción como "ayuda con SEO" no sirve; tiene que decir qué hace y cuándo, con las palabras que usarías tú al pedirlo.
-
-Los pasos completos, los límites oficiales de `name` y `description` y el método para comprobar que se activa están en [cómo crear una skill en ChatGPT paso a paso](/blog/crear-una-skill-en-chatgpt).
+Los pasos completos, una plantilla de `SKILL.md`, los límites oficiales de `name` y `description` y cómo probar que se activa están en [cómo crear una skill en ChatGPT paso a paso](/blog/crear-una-skill-en-chatgpt).
 
 ## ¿Qué hacer si no te aparecen las skills?
 
 Por orden, de lo más probable a lo menos:
 
-- **Tu espacio de trabajo las tiene desactivadas.** En Enterprise y Edu, quien administra controla cinco permisos en **Permissions & roles**: Enable skills, Enable skill uploading, Share skills, Publish skills to workspace y Enable skills installing. Pide el que te falta por su nombre.
-- **Estás mirando en el sitio equivocado.** Barra lateral, **Plugins**, pestaña **Skills**.
-- **Las tienes en Codex pero no en ChatGPT.** La ayuda de plugins avisa: "Skills in ChatGPT and Codex may need to be managed separately". Puede que tengas que instalarla también en ChatGPT; cómo va en Codex lo tienes en [skills en Codex](/blog/skills-en-codex).
+- **Tu espacio de trabajo las tiene desactivadas.** En **Permissions & roles**, quien administra controla cinco permisos: **Enable skills**, **Enable skill uploading**, **Share skills**, **Publish skills to workspace** y **Enable skills installing**. Pide el que te falta por su nombre: sin el segundo no puedes subir y sin el último no puedes instalar.
+- **Estás mirando en el sitio equivocado.** Barra lateral, **Plugins** (o **Complementos**), pestaña **Skills** (o **Habilidades**).
+- **La tienes en Codex pero no en ChatGPT.** Hay que instalarla también en ChatGPT.
 - **Tu plan no las tiene.** La ayuda solo las garantiza en Business, Enterprise, Healthcare y Edu.
 
 Si sigues sin skills, la alternativa es **un proyecto**:
@@ -107,7 +105,7 @@ Si sigues sin skills, la alternativa es **un proyecto**:
 2. **Sube el `SKILL.md`** como archivo del proyecto.
 3. **Escribe en las instrucciones del proyecto**: "En este proyecto, sigue al pie de la letra el proceso del archivo SKILL.md, incluido el formato de salida y lo que no hay que hacer."
 
-Pierdes la activación automática y la llamada con `@`, pero el proceso se cumple igual. Como las instrucciones se aplican a todo lo que hagas dentro, conviene un proyecto por skill.
+Pierdes la activación automática y la llamada con `@`, pero el proceso se cumple. Como las instrucciones se aplican a todo lo que haces dentro, conviene un proyecto por skill.
 
 ## ¿Qué skills van mejor en ChatGPT?
 
@@ -134,19 +132,19 @@ Si lo que tienes delante no es un proceso que repites, sino un trabajo entero qu
 ## Preguntas frecuentes
 
 **¿ChatGPT tiene skills?**
-Sí, en **Plugins**, pestaña **Skills**. La ayuda de OpenAI las garantiza en Business, Enterprise, Healthcare y Edu; la página de precios las marca también en Free, Go, Plus y Pro.
+Sí, en **Plugins**, pestaña **Skills**. La ayuda de OpenAI las garantiza en Business, Enterprise, Healthcare y Edu; la página de precios incluye una fila "Skills" en la comparativa de Free, Go, Plus y Pro.
 
 **¿Dónde están las skills en ChatGPT?**
-En la barra lateral, **Plugins**, **Plugin Directory**, pestaña **Skills**. En la app de escritorio también hay una entrada **Skills** en la barra lateral.
+En la barra lateral, **Plugins**, **Plugin Directory**, pestaña **Skills**. En español: **Complementos**, **Directorio de complementos**, **Habilidades**.
+
+**¿Cómo instalar una skill en ChatGPT?**
+Si la tienes descargada, **Skills**, **Add** y **Upload from your computer**. Si te la han compartido, **Shared with me**, menú `•••` e **Install**.
+
+**¿Cómo usar una skill en ChatGPT?**
+Pide la tarea con tus palabras: ChatGPT la usa sola cuando tu petición encaja con su descripción.
 
 **¿Cómo llamar una skill en ChatGPT?**
-Escribe `@` en el chat y elige la skill. Si no la llamas, ChatGPT la usa sola cuando tu petición encaja con su descripción.
-
-**¿Una skill de ChatGPT sirve en Codex o en Claude?**
-La [guía de OpenAI](https://learn.chatgpt.com/codex/build-skills) dice que las skills se basan en el estándar abierto de agent skills. Cambia dónde se guarda y cómo se llama: `@` en ChatGPT, `$` o `/skills` en Codex. Para Claude, mira [skills en Claude](/blog/skills-en-claude).
-
-**¿Mis datos se usan para entrenar modelos?**
-La ayuda dice que "By default, data shared with a skill is not used to improve our models for ChatGPT business plans". Aun así, no subas datos personales de clientes si no los necesitas: para los diagnósticos bastan cifras agregadas.
+Escribe `@` en el chat y elige la skill. `$` y `/skills` son de Codex y no funcionan en ChatGPT.
 
 ## Toda la serie
 
@@ -161,4 +159,6 @@ La ayuda dice que "By default, data shared with a skill is not used to improve o
 
 **Cómo instalarlas**, una guía por herramienta:
 
-[Claude](/blog/skills-en-claude) · [Codex](/blog/skills-en-codex) · **ChatGPT** · [Gemini](/blog/skills-en-gemini) · [Cursor](/blog/skills-en-cursor) · [GitHub Copilot](/blog/skills-en-github-copilot) · [GLM](/blog/skills-en-glm) · [DeepSeek](/blog/skills-en-deepseek) · [Grok](/blog/skills-en-grok) · [Perplexity](/blog/skills-en-perplexity)
+[Claude](/blog/skills-en-claude) · [Codex](/blog/skills-en-codex) · **ChatGPT** · [Gemini](/blog/skills-en-gemini) · [Cursor](/blog/skills-en-cursor) · [GitHub Copilot](/blog/skills-en-github-copilot) · [Microsoft 365 Copilot](/blog/skills-en-copilot-microsoft-365) · [GLM](/blog/skills-en-glm) · [DeepSeek](/blog/skills-en-deepseek) · [Grok](/blog/skills-en-grok) · [Perplexity](/blog/skills-en-perplexity) · [Kimi](/blog/skills-en-kimi) · [Qwen](/blog/skills-en-qwen) · [Mistral](/blog/skills-en-mistral)
+
+Si todavía no has elegido asistente, compáralos en [la comparativa de asistentes de IA con skills](/blog/comparativa-asistentes-ia-con-skills).
