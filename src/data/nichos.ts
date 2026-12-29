@@ -119,8 +119,8 @@ export const NICHOS: Nicho[] = [
       'Llenamos tu agenda con pacientes que vuelven, no solo con quien busca la oferta del mes. Contenido, anuncios y seguimiento de cada consulta.',
     foto: '/nichos/clinicas-esteticas.jpg',
     alt: 'Mujer de perfil con los ojos cerrados y la mano en el pelo',
-    foto2: '',
-    alt2: '',
+    foto2: '/nichos/clinicas-esteticas-2.jpg',
+    alt2: 'Sala de tratamiento de una clínica estética con camilla, lámpara de aumento y plantas',
     dolores: [
       'Dependés de promociones para llenar la agenda.',
       'Muchos preguntan el precio por WhatsApp y nunca reservan.',
@@ -144,11 +144,10 @@ export const NICHOS: Nicho[] = [
     titulo: 'Más alumnos para tus cursos',
     entradilla:
       'Llenamos tus convocatorias con alumnos que terminan inscribiéndose: te encuentran, les contestamos al momento y los acompañamos hasta la matrícula.',
-    // Sin foto todavía: los bancos gratuitos bloquearon la descarga el 29-dic. Se muestra el diseño de reemplazo.
-    foto: '',
-    alt: '',
-    foto2: '',
-    alt2: '',
+    foto: '/nichos/academias.jpg',
+    alt: 'Profesora explicando en la pizarra a un grupo de alumnos en una academia',
+    foto2: '/nichos/academias-2.jpg',
+    alt2: 'Alumna tomando apuntes en un cuaderno junto a su portátil',
     dolores: [
       'Las matrículas se concentran en pocas semanas y el resto del año cuesta.',
       'Muchos piden información y no se inscriben.',
@@ -172,10 +171,10 @@ export const NICHOS: Nicho[] = [
     titulo: 'Más clientes para tu despacho',
     entradilla:
       'Hacemos que te encuentre quien necesita tu servicio, filtramos las consultas y te pasamos las que valen la pena. Vos te ocupás de los casos.',
-    foto: '',
-    alt: '',
-    foto2: '',
-    alt2: '',
+    foto: '/nichos/despachos.jpg',
+    alt: 'Abogada conversando con una pareja de clientes en su despacho',
+    foto2: '/nichos/despachos-2.jpg',
+    alt2: 'Escritorio de una asesoría con portátil, carpetas y una taza de café',
     dolores: [
       'Dependés del boca a boca y de que te recomienden.',
       'Te llegan consultas que no son de tu especialidad.',
