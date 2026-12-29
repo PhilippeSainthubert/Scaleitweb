@@ -123,6 +123,7 @@ const campo =
       <input type="hidden" name="origen" value={origen} />
       <input type="hidden" name="pagina_entrada" value="" data-pagina />
       <input type="hidden" name="campana" value="" data-campana />
+      <input type="hidden" name="setter" value="" data-setter />
 
       <div class="grid gap-5 sm:grid-cols-2">
         <div>
@@ -204,6 +205,13 @@ const campo =
     var cam = form.querySelector('[data-campana]');
     if (pag) pag.value = leer('si-landing') || location.pathname;
     if (cam) cam.value = leer('si-campana') || 'sin campaña';
+    // Setter que mandó la landing (?ref=), guardado 30 días por RefSetter: el lead del formulario también le queda a su nombre.
+    var set = form.querySelector('[data-setter]');
+    if (set) {
+      var ref = (params.get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+      if (!ref) { try { var g = JSON.parse(localStorage.getItem('scaleit_ref') || 'null'); if (g && g.x > Date.now()) ref = g.r; } catch (e) {} }
+      set.value = ref || 'sin setter';
+    }
 
     var v = function (nombre) {
       var el = form.querySelector('[name="' + nombre + '"]');
@@ -218,7 +226,7 @@ const campo =
             nombre: v('nombre'), empresa: v('empresa'), email: v('email'), web: v('web'),
             sector: v('sector'), presupuesto: v('presupuesto'), tipo_necesidad: v('tipo'),
             proyecto: v('proyecto'), origen: v('origen'),
-            pagina_entrada: v('pagina_entrada'), campana: v('campana'),
+            pagina_entrada: v('pagina_entrada'), campana: v('campana'), setter: v('setter'),
           };
           navigator.sendBeacon(SHEET_URL, new Blob([JSON.stringify(carga)], { type: 'text/plain' }));
         } catch (e) { /* si falla, el correo del formulario sigue llegando */ }

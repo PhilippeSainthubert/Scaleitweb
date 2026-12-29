@@ -24,6 +24,7 @@ import DondeTeEncuentran from '../components/pymes/DondeTeEncuentran.astro';
 import { NICHOS, type Nicho } from '../data/nichos';
 import { ESCENAS, EXTRA2, DONDE } from '../data/escenas';
 import { EXTRA } from '../data/nichos-extra';
+import { CIFRAS } from '../data/cifras';
 
 export const prerender = true;
 export function getStaticPaths() {
@@ -78,9 +79,6 @@ const schema = {
       avisos={esc?.avisos}
     />
 
-    {extra?.dolores?.length ? (
-      <PorQue dolores={extra.dolores} clientes={clientes} foto={{ src: n.foto2, alt: n.alt2 }} />
-    ) : null}
 
     {esc && <Escena marca={esc.marca} contacto={esc.contacto} chat={esc.chat} informe={esc.informe} cita={esc.cita} clientes={clientes} />}
 
@@ -97,6 +95,8 @@ const schema = {
     <Secciones dolores={n.dolores} tareas={n.tareas} clientes={clientes} foto={{ src: n.foto2, alt: n.alt2 }} sinDolores={!!extra?.dolores?.length} sinPasos={true} sinCanales={!!donde} marca={esc?.marca} url={esc?.url} fotoTarea={n.foto} fotoTarea2={n.foto2} anuncio={donde?.anuncio} servicio={donde?.servicio} chat={esc?.chat} informe={esc?.informe} />
 
     <Primeros14 hitos={hitos} clientes={clientes} />
+
+    {extra?.dolores?.length ? <PorQue dolores={extra.dolores} clientes={clientes} nombre={n.nombre} cifras={CIFRAS[n.slug]} /> : null}
 
     {e2 && <Calculadora clientes={clientes} consultas={e2.calc.consultas} conversion={e2.calc.conversion} valor={e2.calc.valor} />}
 

@@ -1,49 +1,91 @@
 ---
 /**
- * «Por qué no estás vendiendo»: cada dolor con su causa de fondo y cómo lo trabajamos.
- * Los datos llevan su fuente enlazada; si no hay dato, no se muestra ninguno.
+ * «Por qué no vendés más», trabajado (29-dic, Philippe: «dejala más abajo en las landings pero mucho mejor
+ * trabajada»). Arriba tres cifras grandes con su fuente; debajo cada problema enfrentado a cómo lo
+ * resolvemos y qué agente lo hace. Los datos llevan su fuente enlazada; si no hay dato, no se muestra.
  */
 interface Dolor { dolor: string; porque: string; como: string; dato?: string | null; fuente?: string | null }
-interface Props { dolores: Dolor[]; clientes: string; foto?: { src: string; alt: string } }
-const { dolores, clientes, foto } = Astro.props;
+interface Cifra { n: string; t: string; d: number }
+interface Props { dolores: Dolor[]; clientes: string; nombre?: string; cifras?: Cifra[] }
+const { dolores, clientes, nombre, cifras = [] } = Astro.props;
+
+const agente = (txt: string) => {
+  const s = txt.toLowerCase();
+  if (/reseña/.test(s)) return 'Agente de reseñas';
+  if (/vídeo|video|contenido|graba/.test(s)) return 'Agente de contenido';
+  if (/anuncio|google|campaña/.test(s) && !/whatsapp/.test(s)) return 'Agente de anuncios';
+  if (/seguimiento|volvemos a escribir|le escribimos|a los \d/.test(s)) return 'Agente de seguimiento';
+  if (/whatsapp|contest|respuesta/.test(s)) return 'Agente de respuestas';
+  if (/informe|medimos|mide/.test(s)) return 'Agente de análisis';
+  return 'Equipo de agentes';
+};
 ---
 
-<section class="py-20 sm:py-28">
+<section id="por-que" class="border-t border-line py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-4" data-revelar>
-        <div class="lg:sticky lg:top-28">
-          <p class="eyebrow">Por qué no vendés más</p>
-          <h2 class="display-lg mt-4 text-balance">Tenés un buen negocio, pero los {clientes} no llegan solos</h2>
-          <p class="mt-5 text-[16px] leading-relaxed text-ink-2">Lo que suele fallar: la gente no te encuentra, nadie le contesta a tiempo o nadie la sigue hasta que decide.</p>
-          {foto?.src && <img src={foto.src} alt={foto.alt} width="640" height="480" loading="lazy" class="mt-8 hidden aspect-[4/3] w-full rounded-2xl object-cover lg:block" />}
-        </div>
-      </div>
+    <div class="mx-auto max-w-3xl text-center" data-revelar>
+      <p class="eyebrow">Por qué no vendés más</p>
+      <h2 class="display-lg mt-4 text-balance">Lo que frena a {nombre ? nombre.toLowerCase() : 'tu negocio'}, y cómo lo resolvemos</h2>
+      <p class="lede mx-auto mt-5">Casi siempre falla lo mismo: la gente no te encuentra, nadie le contesta a tiempo o nadie la sigue hasta que decide. Estos son los números del sector.</p>
+    </div>
 
-      <ol class="space-y-4 lg:col-span-8" data-revelar-grupo>
-        {dolores.map((d, i) => (
-          <li class="rounded-2xl border border-line bg-white p-6 sm:p-7">
-            <div class="flex items-start gap-4">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#fff1ec] font-mono text-[12.5px] font-semibold text-[#d1491f]">{i + 1}</span>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-[18px] font-semibold leading-snug tracking-[-0.012em] text-ink">{d.dolor}</h3>
-                <p class="mt-2 text-[15px] leading-relaxed text-ink-2"><span class="font-medium text-ink">Por qué pasa: </span>{d.porque}</p>
-                {d.dato && (
-                  <p class="mt-3 inline-flex flex-wrap items-baseline gap-x-2 rounded-lg bg-surface px-3 py-2 text-[13px] leading-relaxed text-ink-2">
-                    <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-3">Dato</span>
-                    <span>{d.dato}</span>
-                    {d.fuente && <a href={d.fuente} target="_blank" rel="noopener nofollow" class="text-accent underline-offset-2 hover:underline">fuente</a>}
-                  </p>
-                )}
-                <div class="mt-4 flex items-start gap-3 rounded-xl bg-[#ecf8f2] p-4">
-                  <svg class="mt-0.5 h-5 w-5 shrink-0 text-positive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                  <p class="text-[15px] leading-relaxed text-ink"><span class="font-semibold">Cómo lo trabajamos: </span>{d.como}</p>
-                </div>
-              </div>
+    {cifras.length > 0 && (
+      <ul class="mt-12 grid gap-4 sm:grid-cols-3" data-revelar-grupo>
+        {cifras.map((c) => {
+          const f = dolores[c.d]?.fuente;
+          return (
+            <li class="relative overflow-hidden rounded-2xl bg-ink p-6 text-white">
+              <span class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/30 blur-2xl"></span>
+              <p class="relative text-[44px] font-semibold leading-none tracking-[-0.04em] text-[#93b1ff]">{c.n}</p>
+              <p class="relative mt-3 text-[15px] leading-snug text-white/85">{c.t}</p>
+              {f && <a href={f} target="_blank" rel="noopener nofollow" class="relative mt-4 inline-block text-[12px] text-white/50 underline-offset-2 hover:text-white hover:underline">Ver fuente</a>}
+            </li>
+          );
+        })}
+      </ul>
+    )}
+
+    <ol class="mt-12 space-y-5" data-revelar-grupo>
+      {dolores.map((d, i) => (
+        <li class="grid overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-2">
+          <div class="relative bg-[#fff8f5] p-6 sm:p-7">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#ffe3d8] font-mono text-[12px] font-semibold text-[#d1491f]">{i + 1}</span>
+              <span class="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#d1491f]">El problema</span>
             </div>
-          </li>
-        ))}
-      </ol>
+            <h3 class="mt-4 text-[19px] font-semibold leading-snug tracking-[-0.015em] text-ink">{d.dolor}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-ink-2"><span class="font-medium text-ink">Por qué pasa: </span>{d.porque}</p>
+            {d.dato && (
+              <p class="mt-4 rounded-xl border border-[#ffe3d8] bg-white px-4 py-3 text-[13px] leading-relaxed text-ink-2">
+                <span class="mr-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#d1491f]">Dato</span>
+                {d.dato}
+                {d.fuente && <a href={d.fuente} target="_blank" rel="noopener nofollow" class="ml-1.5 text-accent underline-offset-2 hover:underline">fuente</a>}
+              </p>
+            )}
+            <span class="absolute -right-4 top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-white shadow-md lg:flex" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </div>
+          <div class="bg-[#f2fbf6] p-6 sm:p-7 lg:pl-10">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#d4f3e2] text-positive">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <span class="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-positive">Cómo lo resolvemos</span>
+            </div>
+            <p class="mt-4 text-[15.5px] leading-relaxed text-ink">{d.como}</p>
+            <p class="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-[12px] font-medium text-white">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 8V5M9 13h.01M15 13h.01" stroke-linecap="round" /></svg>
+              {agente(d.como)} · lo revisa una persona
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-10 text-center" data-revelar>
+      <a href="/llamada-con-el-equipo-scale-it" data-cta class="btn btn-primary">Quiero resolver esto en mi negocio</a>
+      <p class="mt-3 text-[13px] text-ink-3">Una llamada de 30 minutos para ver cuál de estos te pasa a vos.</p>
     </div>
   </div>
 </section>
