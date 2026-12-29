@@ -26,7 +26,7 @@ const pasos: { corto: string; titulo: string; texto: string; reloj: string; chat
     texto: 'Todo empieza en una persona. Le damos al orquestador el objetivo del trimestre y el contexto que solo tenemos nosotros.',
     reloj: 'Lunes 09:00',
     chat: [
-      { q: 'philippe', t: 'Objetivo del trimestre: abrir conversación con fintechs B2B en España. Ticket alto y venta asistida.' },
+      { q: 'philippe', t: 'Objetivo del trimestre: más pacientes para una clínica dental. Que ninguna consulta se quede sin respuesta.' },
       { q: 'orq', t: 'Recibido. Leo el contexto y te propongo un plan.' },
     ],
   },
@@ -36,8 +36,8 @@ const pasos: { corto: string; titulo: string; texto: string; reloj: string; chat
     texto: 'El orquestador lo convierte en un plan por pilares y nos lo devuelve. Hasta que no lo aprobamos, no se mueve nada.',
     reloj: 'Lunes 09:06',
     chat: [
-      { q: 'orq', t: 'Leído. Captar escribe a 300 cuentas con señales de compra, Atraer publica cuatro artículos sobre pagos B2B y Operar monta el scoring en el CRM. ¿Arranco?' },
-      { q: 'patrick', t: 'Aprobado. En LinkedIn, tono directo y nada de plantillas.' },
+      { q: 'orq', t: 'Leído. Captar lanza anuncios para implantes y urgencias, Atraer graba cuatro vídeos del doctor y Operar conecta WhatsApp para contestar en minutos. ¿Arranco?' },
+      { q: 'patrick', t: 'Aprobado. En los mensajes, tono cercano y nada de plantillas.' },
     ],
   },
   {
@@ -61,8 +61,8 @@ const pasos: { corto: string; titulo: string; texto: string; reloj: string; chat
     reloj: 'Martes 08:30',
     chat: [
       { q: 'orq', t: 'Hay seis entregas esperando revisión.' },
-      { q: 'patrick', t: 'El asunto del correo 3 suena a plantilla. Rehacelo.' },
-      { q: 'orq', t: 'Devuelto a Outbound con tu comentario.' },
+      { q: 'patrick', t: 'El anuncio 3 promete un resultado, y en sanidad no se puede. Rehacelo.' },
+      { q: 'orq', t: 'Devuelto a Paid con tu comentario.' },
     ],
   },
   {
@@ -72,7 +72,7 @@ const pasos: { corto: string; titulo: string; texto: string; reloj: string; chat
     reloj: 'Martes 11:05',
     chat: [
       { q: 'philippe', t: 'El resto, aprobado.' },
-      { q: 'orq', t: 'Enviado al cliente. Y regla nueva para Outbound: asuntos cortos y sin fórmulas.' },
+      { q: 'orq', t: 'Enviado al cliente. Y regla nueva para Paid: en clínicas, nunca prometer resultados.' },
     ],
   },
 ];
@@ -85,16 +85,16 @@ const pilares = [
   { id: 'operar', nombre: 'Operar', animal: 'hormiga', color: '#7c3aed' },
 ];
 const agentes = [
-  { nombre: 'Outbound', animal: 'lobo', color: '#e5484d', pilar: 0, tareas: 2, avance: '120 de 300 cuentas investigadas', ritmo: 5.2 },
-  { nombre: 'LinkedIn', animal: 'cuervo', color: '#f2994a', pilar: 0, tareas: 1, avance: '40 perfiles con señal de compra', ritmo: 9.5 },
+  { nombre: 'Outbound', animal: 'lobo', color: '#e5484d', pilar: 0, tareas: 2, avance: '80 contactos antiguos para reactivar', ritmo: 5.2 },
+  { nombre: 'LinkedIn', animal: 'cuervo', color: '#f2994a', pilar: 0, tareas: 1, avance: '40 mensajes listos para enviar', ritmo: 9.5 },
   { nombre: 'Paid', animal: 'tiburon', color: '#ec4899', pilar: 0, tareas: 2, avance: '3 anuncios en borrador', ritmo: 4.4 },
-  { nombre: 'Influencers', animal: 'pavoreal', color: '#f5a524', pilar: 0, tareas: 1, avance: '12 creadores fintech preseleccionados', ritmo: 10.5 },
+  { nombre: 'Influencers', animal: 'pavoreal', color: '#f5a524', pilar: 0, tareas: 1, avance: '12 creadores locales preseleccionados', ritmo: 10.5 },
   { nombre: 'SEO', animal: 'arana', color: '#14b8a6', pilar: 1, tareas: 1, avance: 'Artículo 2 de 4 en borrador', ritmo: 3.8 },
-  { nombre: 'Contenido', animal: 'castor', color: '#22c55e', pilar: 1, tareas: 2, avance: '4 posts de LinkedIn en tu voz', ritmo: 5.8 },
+  { nombre: 'Contenido', animal: 'castor', color: '#22c55e', pilar: 1, tareas: 2, avance: '4 guiones de vídeo del doctor', ritmo: 5.8 },
   { nombre: 'AEO', animal: 'buho', color: '#0ea5e9', pilar: 1, tareas: 1, avance: '18 respuestas de IA auditadas', ritmo: 9 },
-  { nombre: 'CRM', animal: 'elefante', color: '#6366f1', pilar: 2, tareas: 2, avance: 'Scoring v1 con 900 cuentas', ritmo: 4.9 },
+  { nombre: 'CRM', animal: 'elefante', color: '#6366f1', pilar: 2, tareas: 2, avance: '900 contactos ordenados en el CRM', ritmo: 4.9 },
   { nombre: 'Datos', animal: 'libelula', color: '#8b5cf6', pilar: 2, tareas: 1, avance: 'Panel de atribución conectado', ritmo: 11 },
-  { nombre: 'Automatización', animal: 'escarabajo', color: '#a16207', pilar: 2, tareas: 1, avance: 'Flujo de alta de leads en pruebas', ritmo: 6.2 },
+  { nombre: 'Automatización', animal: 'escarabajo', color: '#a16207', pilar: 2, tareas: 1, avance: 'Recordatorios de cita en pruebas', ritmo: 6.2 },
 ];
 
 // Un avatar: un círculo de color con la constelación del animal en blanco.

@@ -8,7 +8,11 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Formulario from '../components/Formulario.astro';
-import Portada from '../components/pymes/Portada.astro';
+import PageHero from '../components/PageHero.astro';
+import Stack from '../components/Stack.astro';
+import Organigrama from '../components/Organigrama.astro';
+import TaskTracker from '../components/TaskTracker.astro';
+import Muestras from '../components/Muestras.astro';
 import Secciones from '../components/pymes/Secciones.astro';
 import Sectores from '../components/pymes/Sectores.astro';
 import RefSetter from '../components/pymes/RefSetter.astro';
@@ -44,12 +48,26 @@ const fotos = ['inmobiliarias', 'dentistas', 'clinicas-capilares', 'clinicas-est
   <Navbar />
 
   <main>
-    <Portada
-      eyebrow="Marketing y ventas para pymes"
+    <PageHero
+      portada
+      eyebrow="Agentes de IA · supervisión humana"
       titulo="Te ayudamos a conseguir más clientes"
-      entradilla="Encontramos a la gente que puede comprarte, le hablamos por los canales donde ya está y le damos seguimiento hasta que compra. Vos te ocupás de atender y vender."
-      fotos={fotos}
-    />
+      entradilla="Con un equipo de agentes de IA que crea tu contenido, sube tus anuncios, contesta cada consulta en minutos y mide qué vende. Nosotros revisamos todo antes de que salga. Vos te ocupás de atender y vender."
+      figuras={['pulpo', 'halcon', 'abeja', 'hormiga']}
+    >
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a href="/llamada-con-el-equipo-scale-it" data-cta class="btn btn-primary">
+          Quiero más clientes
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m0 0-6-6m6 6-6 6" />
+          </svg>
+        </a>
+        <a href="#como-funciona" class="btn btn-ghost">Ver los agentes trabajando</a>
+      </div>
+      <p class="mt-5 text-[13.5px] text-ink-3">Una llamada de 30 minutos, sin compromiso.</p>
+    </PageHero>
+
+    <Stack />
 
     <Secciones
       dolores={[
@@ -59,9 +77,15 @@ const fotos = ['inmobiliarias', 'dentistas', 'clinicas-capilares', 'clinicas-est
         'No sabés qué funciona y qué no.',
       ]}
       tareas={TAREAS_GENERALES}
-    />
-
-    <Agentes />
+      foto={fotos[1]}
+      fotoTarea="/nichos/clinicas-esteticas.jpg"
+      fotoTarea2="/nichos/academias.jpg"
+    >
+      <Organigrama />
+      <TaskTracker />
+      <Agentes soloCurva />
+      <Muestras />
+    </Secciones>
 
     <Sectores />
 

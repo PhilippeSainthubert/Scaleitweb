@@ -94,7 +94,7 @@ const schema = {
 
     {e2 && <Comparativa clientes={clientes} marca={esc.marca} mal={e2.mal} bien={e2.bien} norma={e2.norma} />}
 
-    <Secciones dolores={n.dolores} tareas={n.tareas} clientes={clientes} foto={{ src: n.foto2, alt: n.alt2 }} sinDolores={!!extra?.dolores?.length} sinPasos={true} sinCanales={!!donde} />
+    <Secciones dolores={n.dolores} tareas={n.tareas} clientes={clientes} foto={{ src: n.foto2, alt: n.alt2 }} sinDolores={!!extra?.dolores?.length} sinPasos={true} sinCanales={!!donde} marca={esc?.marca} url={esc?.url} fotoTarea={n.foto} fotoTarea2={n.foto2} anuncio={donde?.anuncio} servicio={donde?.servicio} chat={esc?.chat} informe={esc?.informe} />
 
     <Primeros14 hitos={hitos} clientes={clientes} />
 

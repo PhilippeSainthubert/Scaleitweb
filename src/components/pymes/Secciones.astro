@@ -6,6 +6,7 @@
  */
 import type { Tarea } from '../../data/nichos';
 import { CANALES, PASOS } from '../../data/nichos';
+import QueHacemos from './QueHacemos.astro';
 
 interface Props {
   dolores: string[];
@@ -19,8 +20,17 @@ interface Props {
   sinPasos?: boolean;
   /** En las landings de nicho los canales van en DondeTeEncuentran, con mockups. */
   sinCanales?: boolean;
+  /** Para las maquetas de «Qué hacemos». */
+  marca?: string;
+  url?: string;
+  fotoTarea?: string;
+  fotoTarea2?: string;
+  anuncio?: string;
+  servicio?: string;
+  chat?: { de: 'cliente' | 'nos'; texto: string; hora: string }[];
+  informe?: { canal: string; contactos: number; citas: number }[];
 }
-const { dolores, tareas, clientes = 'clientes', foto, sinDolores = false, sinPasos = false, sinCanales = false } = Astro.props;
+const { dolores, tareas, clientes = 'clientes', foto, sinDolores = false, sinPasos = false, sinCanales = false, marca, url, fotoTarea, fotoTarea2, anuncio, servicio, chat, informe } = Astro.props;
 ---
 
 <!-- ¿Te pasa esto? -->
@@ -47,34 +57,10 @@ const { dolores, tareas, clientes = 'clientes', foto, sinDolores = false, sinPas
 )}
 
 <!-- Qué hacemos -->
-<section id="que-hacemos" class="border-t border-line bg-surface py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-6">
-    <div class="max-w-2xl" data-revelar>
-      <p class="eyebrow">Qué hacemos</p>
-      <h2 class="display-lg mt-4 text-balance">Te ayudamos a vender más, de punta a punta</h2>
-      <p class="lede mt-5">No te dejamos una lista de tareas: lo hacemos nosotros. Vos seguís con tu negocio y ves cómo llegan más {clientes}.</p>
-    </div>
-    <ol class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-revelar-grupo>
-      {tareas.map((t, i) => (
-        <li class="card flex flex-col p-7">
-          <span class="font-mono text-[12px] text-accent">0{i + 1}</span>
-          <h3 class="mt-3 text-[19px] font-semibold tracking-[-0.015em] text-ink">{t.titulo}</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-ink-2">{t.texto}</p>
-          <p class="mt-5 rounded-xl bg-surface-2 px-4 py-3 text-[14px] leading-relaxed text-ink-2">
-            <span class="font-semibold text-ink">Ejemplo: </span>{t.ejemplo}
-          </p>
-        </li>
-      ))}
-      <li class="flex flex-col justify-between rounded-[12px] bg-ink p-7 text-white">
-        <div>
-          <h3 class="text-[19px] font-semibold tracking-[-0.015em] text-white">¿Por dónde empezamos en tu caso?</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-white/75">En 30 minutos te decimos qué haríamos primero y cuánto costaría.</p>
-        </div>
-        <a href="/llamada-con-el-equipo-scale-it" data-cta class="btn mt-6 self-start bg-white text-ink hover:bg-surface-2">Reservar la llamada</a>
-      </li>
-    </ol>
-  </div>
-</section>
+<QueHacemos tareas={tareas} clientes={clientes} marca={marca} url={url} foto={fotoTarea} foto2={fotoTarea2} anuncio={anuncio} servicio={servicio} chat={chat} informe={informe} />
+
+<!-- Lo que cada página quiera poner después de «Qué hacemos» (en la portada: los agentes por dentro) -->
+<slot />
 
 <!-- Canales -->
 {!sinCanales && (

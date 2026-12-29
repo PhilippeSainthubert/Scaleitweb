@@ -1,0 +1,270 @@
+---
+/**
+ * «Qué hacemos» ilustrado (29-dic, Philippe: «a esta parte le falta mucho»).
+ * Cinco pasos en filas alternadas: a un lado una maqueta del trabajo real (reel, web, anuncios, chat, informe)
+ * y al otro qué hacemos, qué agente lo hace, qué recibís y un ejemplo del sector.
+ * El orden de las tareas es siempre: contenido, web, anuncios, contestar y seguir, analizar.
+ */
+import type { Tarea } from '../../data/nichos';
+
+interface Msg { de: 'cliente' | 'nos'; texto: string; hora: string }
+interface Canal { canal: string; contactos: number; citas: number }
+interface Props {
+  tareas: Tarea[];
+  clientes?: string;
+  marca?: string;
+  url?: string;
+  foto?: string;
+  foto2?: string;
+  /** Texto del anuncio y servicio estrella (de DONDE en escenas.ts). */
+  anuncio?: string;
+  servicio?: string;
+  chat?: Msg[];
+  informe?: Canal[];
+}
+const {
+  tareas,
+  clientes = 'clientes',
+  marca = 'Tu negocio',
+  url = 'tunegocio.com',
+  foto = '/nichos/academias.jpg',
+  foto2 = '/nichos/inmobiliarias.jpg',
+  anuncio = 'Pedí información hoy · Te contestamos en minutos',
+  servicio = 'Pedí tu cita online',
+  chat = [
+    { de: 'cliente', texto: 'Hola, vi el anuncio. ¿Cuánto cuesta y cuándo puedo empezar?', hora: '22:41' },
+    { de: 'nos', texto: '¡Hola! Depende de lo que necesites, te cuento las opciones. ¿Te viene bien el jueves a las 17:00 para verlo?', hora: '22:42' },
+  ],
+  informe = [
+    { canal: 'Google', contactos: 38, citas: 14 },
+    { canal: 'Instagram', contactos: 29, citas: 8 },
+    { canal: 'Contactos antiguos', contactos: 15, citas: 6 },
+  ],
+} = Astro.props;
+
+const nombre = marca.replace(/^Tu\s+/i, '');
+const inicial = nombre.charAt(0).toUpperCase();
+const dominio = url.split('/')[0];
+const totalContactos = informe.reduce((a, c) => a + c.contactos, 0);
+const totalCitas = informe.reduce((a, c) => a + c.citas, 0);
+const ventas = Math.round(totalCitas * 0.55);
+const maxC = Math.max(...informe.map((c) => c.contactos));
+
+const EXTRA = [
+  {
+    agente: 'Agente de contenido',
+    recibis: ['Guiones y piezas listas cada semana', 'Vídeos verticales para Reels y TikTok', 'Textos para redes, web y portales'],
+  },
+  {
+    agente: 'Agente de páginas web',
+    recibis: ['Una página por servicio o promoción', 'Botón de WhatsApp y formulario corto', 'Preparada para aparecer en Google y en ChatGPT'],
+  },
+  {
+    agente: 'Agente de anuncios',
+    recibis: ['Campañas en Google, Instagram y Facebook', 'Versiones nuevas cada semana', `El presupuesto va a lo que trae ${clientes}`],
+  },
+  {
+    agente: 'Agentes de respuestas y seguimiento',
+    recibis: ['Respuesta en minutos, también de noche', 'Seguimiento hasta que reserva', 'Recordatorios para que no falte a la cita'],
+  },
+  {
+    agente: 'Agente de análisis',
+    recibis: ['Un informe simple cada lunes', 'Qué canal trae ventas y cuál no', 'Qué cambiamos la semana siguiente'],
+  },
+];
+---
+
+<section id="que-hacemos" class="border-t border-line bg-surface py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <p class="eyebrow">Qué hacemos</p>
+      <h2 class="display-lg mt-4 text-balance">Te ayudamos a vender más, de punta a punta</h2>
+      <p class="lede mx-auto mt-5">No te dejamos una lista de tareas: lo hacemos nosotros, con agentes de IA y personas que revisan todo. Vos seguís con tu negocio y ves cómo llegan más {clientes}.</p>
+    </div>
+
+    <!-- Índice de los 5 pasos -->
+    <ol class="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2" data-revelar>
+      {tareas.map((t, i) => (
+        <li><a href={`#paso-${i + 1}`} class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[13.5px] text-ink-2 shadow-sm hover:border-accent/40 hover:text-ink"><span class="font-mono text-[11.5px] text-accent">0{i + 1}</span>{t.titulo}</a></li>
+      ))}
+    </ol>
+
+    <div class="mt-16 space-y-20 sm:space-y-24">
+      {tareas.map((t, i) => {
+        const x = EXTRA[i] || EXTRA[0];
+        const derecha = i % 2 === 1;
+        return (
+          <article id={`paso-${i + 1}`} class="grid scroll-mt-28 items-center gap-10 lg:grid-cols-12 lg:gap-14" data-revelar>
+            <!-- Texto -->
+            <div class:list={['lg:col-span-5', derecha ? 'lg:order-2' : '']}>
+              <p class="font-mono text-[12.5px] text-accent">Paso 0{i + 1}</p>
+              <h3 class="display-md mt-3 text-balance">{t.titulo}</h3>
+              <p class="mt-4 text-[16.5px] leading-relaxed text-ink-2">{t.texto}</p>
+              <p class="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-[12.5px] font-medium text-white">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 8V5M9 13h.01M15 13h.01" stroke-linecap="round" /></svg>
+                {x.agente} · lo revisa una persona
+              </p>
+              <p class="mt-6 text-[13px] font-semibold uppercase tracking-[0.1em] text-ink-3">Qué recibís</p>
+              <ul class="mt-3 space-y-2">
+                {x.recibis.map((r) => (
+                  <li class="flex gap-2.5 text-[15px] text-ink-2">
+                    <svg class="mt-[5px] h-3.5 w-3.5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-6 rounded-xl border border-line bg-white px-4 py-3 text-[14.5px] leading-relaxed text-ink-2"><span class="font-semibold text-ink">Ejemplo: </span>{t.ejemplo}</p>
+            </div>
+
+            <!-- Maqueta -->
+            <div class:list={['lg:col-span-7', derecha ? 'lg:order-1' : '']} aria-hidden="true">
+              <div class="relative rounded-3xl bg-gradient-to-br from-surface-2 via-white to-surface-2 p-5 ring-1 ring-line sm:p-8">
+                <span class="absolute right-4 top-4 rounded-full bg-white px-2.5 py-0.5 text-[11px] text-ink-3 ring-1 ring-line">Ejemplo</span>
+
+                {i === 0 && (
+                  <div class="flex items-center justify-center gap-5 sm:gap-7">
+                    <div class="relative aspect-[9/16] w-36 shrink-0 overflow-hidden rounded-[22px] bg-ink shadow-xl ring-4 ring-ink sm:w-44">
+                      <img src={foto} alt="" loading="lazy" class="h-full w-full object-cover opacity-90" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
+                      <span class="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0a1628"><path d="M8 5v14l11-7z" /></svg></span>
+                      <p class="absolute left-3 top-3 text-[10.5px] font-semibold text-white">Reel · 0:32</p>
+                      <p class="absolute inset-x-3 bottom-3 text-[11px] leading-snug text-white line-clamp-3">{t.ejemplo}</p>
+                    </div>
+                    <ul class="w-full max-w-[250px] space-y-3">
+                      {[
+                        { tipo: 'Guion de vídeo', est: 'Para aprobar', c: 'bg-[#fff4e0] text-[#b26b00]' },
+                        { tipo: 'Carrusel de 5 fotos', est: 'Aprobado', c: 'bg-surface-2 text-accent' },
+                        { tipo: 'Texto para la web', est: 'Publicado', c: 'bg-[#e6f6ee] text-positive' },
+                      ].map((p) => (
+                        <li class="rounded-xl bg-white p-3.5 shadow-sm ring-1 ring-line">
+                          <div class="flex items-center justify-between gap-2">
+                            <p class="text-[13px] font-semibold text-ink">{p.tipo}</p>
+                            <span class:list={['rounded-full px-2 py-0.5 text-[10.5px] font-medium', p.c]}>{p.est}</span>
+                          </div>
+                          <div class="mt-2.5 space-y-1.5"><div class="h-1.5 w-full rounded bg-line"></div><div class="h-1.5 w-3/4 rounded bg-line"></div></div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {i === 1 && (
+                  <div class="overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-line">
+                    <div class="flex items-center gap-2 border-b border-line bg-surface px-4 py-2.5">
+                      <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span>
+                      <span class="ml-3 truncate rounded-md bg-white px-3 py-1 text-[11.5px] text-ink-3 ring-1 ring-line">{url}</span>
+                    </div>
+                    <div class="grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
+                      <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">{marca}</p>
+                        <p class="mt-2 text-[21px] font-semibold leading-tight tracking-[-0.02em] text-ink">{servicio}</p>
+                        <p class="mt-2 text-[12.5px] leading-snug text-ink-2">Cómo es, cuánto cuesta y cuándo podés empezar. Pedí cita y te contestamos en minutos.</p>
+                        <div class="mt-3 space-y-1.5"><div class="h-1.5 w-full rounded bg-line"></div><div class="h-1.5 w-5/6 rounded bg-line"></div></div>
+                        <div class="mt-4 space-y-2">
+                          <div class="rounded-lg px-3 py-2 text-[12px] text-ink-3 ring-1 ring-line">Nombre</div>
+                          <div class="rounded-lg px-3 py-2 text-[12px] text-ink-3 ring-1 ring-line">Teléfono</div>
+                        </div>
+                        <div class="mt-3 flex gap-2">
+                          <span class="rounded-lg bg-ink px-3 py-2 text-[12px] font-semibold text-white">Pedir cita</span>
+                          <span class="rounded-lg bg-[#25d366] px-3 py-2 text-[12px] font-semibold text-white">WhatsApp</span>
+                        </div>
+                      </div>
+                      <img src={foto2} alt="" loading="lazy" class="hidden h-full min-h-[200px] w-full rounded-xl object-cover sm:block" />
+                    </div>
+                  </div>
+                )}
+
+                {i === 2 && (
+                  <div class="relative mx-auto grid max-w-lg gap-4 sm:grid-cols-[1fr_1.05fr] sm:items-start">
+                    <div class="overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-line">
+                      <div class="flex items-center gap-2 px-3 py-2.5">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-[10px] font-semibold text-white">{inicial}</span>
+                        <div><p class="text-[11.5px] font-semibold leading-none text-ink">{marca}</p><p class="text-[10px] text-ink-3">Publicidad</p></div>
+                      </div>
+                      <img src={foto2} alt="" loading="lazy" class="aspect-square w-full object-cover" />
+                      <div class="flex items-center justify-between bg-surface px-3 py-2 text-[11.5px] font-semibold text-ink">Enviar mensaje <span>›</span></div>
+                      <p class="px-3 py-2.5 text-[11.5px] leading-snug text-ink-2"><span class="font-semibold text-ink">{marca.toLowerCase().replace(/\s+/g, '')}</span> {anuncio}</p>
+                    </div>
+                    <div class="space-y-3 sm:mt-10">
+                      <div class="rounded-2xl bg-white p-4 shadow-lg ring-1 ring-line">
+                        <p class="text-[10.5px] font-semibold text-ink">Patrocinado</p>
+                        <p class="text-[11px] text-ink-3">{dominio}</p>
+                        <p class="mt-1 text-[14px] leading-snug text-[#1a0dab]">{anuncio}</p>
+                        <p class="mt-1 text-[11.5px] leading-snug text-ink-2">Respuesta en minutos por WhatsApp.</p>
+                      </div>
+                      <div class="rounded-2xl bg-ink p-4 text-white shadow-lg">
+                        <p class="text-[11px] text-white/60">Esta semana</p>
+                        <p class="mt-1 text-[13.5px] font-semibold">La versión B trae más consultas</p>
+                        <p class="mt-1 text-[11.5px] leading-snug text-white/70">El agente le pasó más presupuesto y pausó la versión A.</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {i === 3 && (
+                  <div class="mx-auto max-w-md overflow-hidden rounded-2xl bg-[#efeae2] shadow-xl ring-1 ring-line">
+                    <div class="flex items-center gap-2.5 bg-[#075e54] px-4 py-3 text-white">
+                      <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-[12px] font-semibold">{inicial}</span>
+                      <div><p class="text-[13px] font-semibold leading-tight">{marca}</p><p class="text-[10.5px] text-white/70">en línea</p></div>
+                    </div>
+                    <div class="space-y-2 p-4">
+                      {chat.slice(0, 2).map((m) => (
+                        <div class:list={['max-w-[85%] rounded-lg px-3 py-2 text-[12.5px] leading-snug text-ink shadow-sm', m.de === 'nos' ? 'ml-auto bg-[#d9fdd3]' : 'bg-white']}>
+                          {m.texto}
+                          <span class="ml-2 text-[10px] text-ink-3">{m.hora}{m.de === 'nos' ? ' ✓✓' : ''}</span>
+                        </div>
+                      ))}
+                      <div class="mt-3 flex flex-wrap gap-2">
+                        <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-positive shadow-sm">Respondido en 1 min</span>
+                        <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-ink-2 shadow-sm">Si no contesta: seguimiento mañana 10:00</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {i === 4 && (
+                  <div class="mx-auto max-w-lg rounded-2xl bg-white p-5 shadow-xl ring-1 ring-line sm:p-6">
+                    <div class="flex items-center justify-between">
+                      <p class="text-[14px] font-semibold text-ink">Informe del lunes</p>
+                      <p class="text-[11.5px] text-ink-3">Últimos 30 días</p>
+                    </div>
+                    <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                      {[
+                        { n: totalContactos, l: 'Consultas' },
+                        { n: totalCitas, l: 'Citas' },
+                        { n: ventas, l: 'Ventas' },
+                      ].map((k, j) => (
+                        <div class:list={['rounded-xl px-2 py-3', j === 2 ? 'bg-[#e6f6ee]' : 'bg-surface']}>
+                          <p class:list={['text-[22px] font-semibold tracking-[-0.02em]', j === 2 ? 'text-positive' : 'text-ink']}>{k.n}</p>
+                          <p class="text-[11px] text-ink-3">{k.l}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p class="mt-5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-ink-3">De dónde vienen</p>
+                    <ul class="mt-2.5 space-y-2.5">
+                      {informe.slice(0, 4).map((c) => (
+                        <li>
+                          <div class="flex justify-between text-[12px] text-ink-2"><span>{c.canal}</span><span><span class="font-semibold text-ink">{c.citas}</span> citas</span></div>
+                          <div class="mt-1 h-2 rounded-full bg-surface"><div class="h-2 rounded-full bg-accent" style={`width:${Math.round((c.contactos / maxC) * 100)}%`}></div></div>
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="mt-4 rounded-lg bg-surface-2 px-3 py-2 text-[12px] leading-snug text-ink-2"><span class="font-semibold text-ink">Qué cambiamos:</span> más presupuesto al canal con más citas y fuera lo que solo trae curiosos.</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="mt-20 flex flex-col items-start justify-between gap-6 rounded-2xl bg-ink p-8 text-white sm:flex-row sm:items-center sm:p-10" data-revelar>
+      <div>
+        <h3 class="text-[22px] font-semibold tracking-[-0.02em]">¿Por dónde empezamos en tu caso?</h3>
+        <p class="mt-2 text-[15.5px] text-white/75">En 30 minutos te decimos qué haríamos primero y cuánto costaría.</p>
+      </div>
+      <a href="/llamada-con-el-equipo-scale-it" data-cta class="btn shrink-0 bg-white text-ink hover:bg-surface-2">Reservar la llamada</a>
+    </div>
+  </div>
+</section>

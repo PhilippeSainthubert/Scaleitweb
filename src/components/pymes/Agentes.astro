@@ -9,8 +9,10 @@ interface Props {
   clientes?: string;
   /** «una clínica dental», «una inmobiliaria»… para los textos del panel. */
   negocio?: string;
+  /** En la portada el panel lo cubren el organigrama y la consola: solo va la curva. */
+  soloCurva?: boolean;
 }
-const { clientes = 'clientes', negocio = 'tu negocio' } = Astro.props;
+const { clientes = 'clientes', negocio = 'tu negocio', soloCurva = false } = Astro.props;
 
 const AGENTES = [
   { nombre: 'Agente de respuestas', hace: 'Contesta cada consulta en minutos, de día y de noche, con el tono de tu negocio.', ahora: 'Contestando 3 consultas', color: 'bg-positive' },
@@ -27,8 +29,9 @@ const VENTAJAS = [
 ];
 ---
 
-<section id="agentes" class="border-t border-line bg-surface py-20 sm:py-28">
+<section id="agentes-ia" class="border-t border-line bg-surface py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-6">
+    {!soloCurva && (
     <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-5" data-revelar>
         <p class="eyebrow">Agentes de IA</p>
@@ -82,8 +85,10 @@ const VENTAJAS = [
       </div>
     </div>
 
+    )}
+
     <!-- Curva de aprendizaje -->
-    <div class="mt-20 grid items-center gap-10 rounded-2xl border border-line bg-white p-7 sm:p-10 lg:grid-cols-12" data-revelar>
+    <div class:list={[soloCurva ? '' : 'mt-20', 'grid items-center gap-10 rounded-2xl border border-line bg-white p-7 sm:p-10 lg:grid-cols-12']} data-revelar>
       <div class="lg:col-span-6">
         <p class="eyebrow">La curva de aprendizaje</p>
         <h3 class="display-md mt-4 text-balance">No empezás de cero</h3>

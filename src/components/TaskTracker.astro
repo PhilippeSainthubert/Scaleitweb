@@ -23,20 +23,20 @@ const agentes: Record<string, string> = {
 // Tareas reales del tipo de trabajo que hacemos. El revisor depende del área:
 // lo de outbound lo mira Patrick, el resto Philippe.
 const tareas = [
-  { t: 'Secuencia outbound: 200 cuentas', a: 'lobo' },
-  { t: 'Landing B2B: borrador de copy', a: 'castor' },
-  { t: 'Optimización de pujas en LinkedIn Ads', a: 'tiburon' },
-  { t: 'Dashboard de atribución en GA4', a: 'libelula' },
-  { t: 'Scoring de leads en el CRM', a: 'elefante' },
-  { t: 'Cualificación automática de leads', a: 'escarabajo' },
-  { t: 'Brief para un creador del sector', a: 'pavoreal' },
-  { t: 'Auditoría técnica: 412 URLs', a: 'arana' },
-  { t: 'Respuestas para buscadores con IA', a: 'buho' },
-  { t: 'Señales de compra: 38 cuentas nuevas', a: 'cuervo' },
+  { t: 'Reactivar 200 contactos antiguos', a: 'lobo' },
+  { t: 'Página de implantes: borrador', a: 'castor' },
+  { t: 'Pujas de Google Ads para urgencias', a: 'tiburon' },
+  { t: 'Qué canal trae más citas', a: 'libelula' },
+  { t: 'Ordenar consultas por urgencia', a: 'elefante' },
+  { t: 'Contestar consultas de la noche', a: 'escarabajo' },
+  { t: 'Brief para un creador local', a: 'pavoreal' },
+  { t: 'Ficha de Google Maps al día', a: 'arana' },
+  { t: 'Que ChatGPT recomiende la clínica', a: 'buho' },
+  { t: 'Seguimiento de 38 presupuestos', a: 'cuervo' },
   { t: 'Duplicados fuera del CRM', a: 'elefante' },
-  { t: 'Informe semanal de pipeline', a: 'libelula' },
-  { t: 'Variantes de anuncio para Meta', a: 'tiburon' },
-  { t: 'Artículo del cluster de agentes', a: 'castor' },
+  { t: 'Informe del lunes', a: 'libelula' },
+  { t: 'Variantes de anuncio para Instagram', a: 'tiburon' },
+  { t: 'Guion: cómo es un implante', a: 'castor' },
 ];
 const revisor = (a: string) => (a === 'lobo' || a === 'cuervo' ? 'patrick' : 'philippe');
 
