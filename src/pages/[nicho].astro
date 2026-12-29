@@ -19,6 +19,7 @@ import Creadores from '../components/pymes/Creadores.astro';
 import Calculadora from '../components/pymes/Calculadora.astro';
 import Comparativa from '../components/pymes/Comparativa.astro';
 import Primeros14 from '../components/pymes/Primeros14.astro';
+import Agentes from '../components/pymes/Agentes.astro';
 import DondeTeEncuentran from '../components/pymes/DondeTeEncuentran.astro';
 import { NICHOS, type Nicho } from '../data/nichos';
 import { ESCENAS, EXTRA2, DONDE } from '../data/escenas';
@@ -82,6 +83,8 @@ const schema = {
     ) : null}
 
     {esc && <Escena marca={esc.marca} contacto={esc.contacto} chat={esc.chat} informe={esc.informe} cita={esc.cita} clientes={clientes} />}
+
+    <Agentes clientes={clientes} negocio={esc ? esc.marca.toLowerCase() : 'tu negocio'} />
 
     {extra?.campanas?.length ? <Campanas campanas={extra.campanas} marca={esc.marca} url={esc.url} fotos={fotosNicho} nombre={n.nombre} /> : null}
 

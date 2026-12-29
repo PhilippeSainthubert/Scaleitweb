@@ -1,0 +1,126 @@
+---
+/**
+ * «Agentes de IA + lo que ya aprendimos» (29-dic, Philippe: los agentes de IA tienen que estar en todas las
+ * landings: hacen el trabajo más eficiente, más rápido y más detallado; y la curva de aprendizaje mejora
+ * por los agentes y por el know-how que traemos de todos los clientes con los que trabajamos).
+ * Va en la portada y en cada landing de nicho. El panel y la curva son ilustrativos y lo dicen.
+ */
+interface Props {
+  clientes?: string;
+  /** «una clínica dental», «una inmobiliaria»… para los textos del panel. */
+  negocio?: string;
+}
+const { clientes = 'clientes', negocio = 'tu negocio' } = Astro.props;
+
+const AGENTES = [
+  { nombre: 'Agente de respuestas', hace: 'Contesta cada consulta en minutos, de día y de noche, con el tono de tu negocio.', ahora: 'Contestando 3 consultas', color: 'bg-positive' },
+  { nombre: 'Agente de seguimiento', hace: 'Vuelve a escribir a quien no reservó, en el momento justo y sin sonar a robot.', ahora: '12 seguimientos para hoy', color: 'bg-accent' },
+  { nombre: 'Agente de anuncios', hace: `Prueba versiones, apaga lo que no trae ${clientes} y le da más presupuesto a lo que sí.`, ahora: 'Probando 4 versiones', color: 'bg-accent' },
+  { nombre: 'Agente de contenido', hace: 'Prepara guiones, textos y piezas para que solo tengas que aprobarlos.', ahora: '3 guiones para revisar', color: 'bg-[#f59e0b]' },
+  { nombre: 'Agente de análisis', hace: 'Une cada consulta con la venta y arma el informe de cada lunes.', ahora: 'Informe del lunes listo', color: 'bg-positive' },
+];
+
+const VENTAJAS = [
+  { t: 'Más rápido', d: 'Lo que a un equipo le lleva semanas, los agentes lo hacen en horas. Arrancamos en días, no en meses.' },
+  { t: 'Más detallado', d: 'Ninguna consulta se queda sin respuesta y ningún anuncio sin revisar: los agentes miran cada contacto y cada número, todos los días.' },
+  { t: 'Más eficiente', d: 'Como el trabajo repetitivo lo hacen los agentes, te cuesta menos que contratar a alguien. Las personas revisamos y decidimos.' },
+];
+---
+
+<section id="agentes" class="border-t border-line bg-surface py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-5" data-revelar>
+        <p class="eyebrow">Agentes de IA</p>
+        <h2 class="display-lg mt-4 text-balance">Un equipo de agentes trabajando para {negocio}, todos los días</h2>
+        <p class="lede mt-5">
+          Cada parte del trabajo la hace un agente de inteligencia artificial: contestar, seguir, probar anuncios, preparar contenido y medir. Las personas de Scale It revisamos todo lo que sale con tu nombre antes de que salga.
+        </p>
+        <ul class="mt-8 space-y-4">
+          {VENTAJAS.map((v) => (
+            <li class="flex gap-3">
+              <span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+              </span>
+              <p class="text-[15px] leading-relaxed text-ink-2"><span class="font-semibold text-ink">{v.t}.</span> {v.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Panel de agentes (ilustrativo) -->
+      <div class="lg:col-span-7" data-revelar>
+        <div class="overflow-hidden rounded-2xl bg-ink text-white shadow-lg ring-1 ring-black/5">
+          <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-positive opacity-60"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-positive"></span></span>
+              <p class="text-[13.5px] font-semibold">Tus agentes, ahora</p>
+            </div>
+            <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-white/70">Ejemplo</span>
+          </div>
+          <ul class="divide-y divide-white/10">
+            {AGENTES.map((a) => (
+              <li class="flex items-start gap-4 px-5 py-4">
+                <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10">
+                  <svg class="h-4.5 w-4.5 text-[#93b1ff]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 8V5M9 13h.01M15 13h.01M9.5 16h5" stroke-linecap="round" /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <p class="text-[14.5px] font-semibold">{a.nombre}</p>
+                    <span class="flex items-center gap-1.5 text-[12px] text-white/60"><span class:list={['h-1.5 w-1.5 rounded-full', a.color]}></span>{a.ahora}</span>
+                  </div>
+                  <p class="mt-1 text-[13.5px] leading-relaxed text-white/70">{a.hace}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div class="flex items-center gap-3 border-t border-white/10 bg-white/5 px-5 py-3.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[11px] font-bold text-ink">SI</span>
+            <p class="text-[13px] text-white/75">Una persona de Scale It revisa lo que preparan los agentes antes de que salga con tu nombre.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curva de aprendizaje -->
+    <div class="mt-20 grid items-center gap-10 rounded-2xl border border-line bg-white p-7 sm:p-10 lg:grid-cols-12" data-revelar>
+      <div class="lg:col-span-6">
+        <p class="eyebrow">La curva de aprendizaje</p>
+        <h3 class="display-md mt-4 text-balance">No empezás de cero</h3>
+        <div class="mt-6 space-y-5">
+          <div>
+            <p class="text-[15.5px] font-semibold text-ink">Lo que ya aprendimos con otros clientes</p>
+            <p class="mt-1.5 text-[15px] leading-relaxed text-ink-2">Traemos el know-how de todos los negocios con los que trabajamos: qué anuncios traen consultas que terminan en venta, qué mensaje hace que alguien reserve, a qué hora contestar y cuándo volver a escribir. Lo aplicamos desde el primer día.</p>
+          </div>
+          <div>
+            <p class="text-[15.5px] font-semibold text-ink">Y los agentes aprenden cada semana</p>
+            <p class="mt-1.5 text-[15px] leading-relaxed text-ink-2">Cada consulta, cada respuesta y cada venta les enseña algo de tus {clientes}. Lo que en otra agencia tarda meses en ajustarse, acá se ajusta semana a semana.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="lg:col-span-6">
+        <svg viewBox="0 0 520 300" class="w-full" role="img" aria-label="Curva de aprendizaje ilustrativa: empezando de cero, los resultados llegan tarde; con lo aprendido y los agentes, se empieza más arriba y se mejora más rápido.">
+          <defs>
+            <linearGradient id="curva-relleno" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f5cff" stop-opacity=".18" /><stop offset="1" stop-color="#2f5cff" stop-opacity="0" /></linearGradient>
+          </defs>
+          <line x1="40" y1="260" x2="500" y2="260" stroke="#e4e9f2" />
+          <line x1="40" y1="20" x2="40" y2="260" stroke="#e4e9f2" />
+          {[1, 4, 8, 12].map((s) => {
+            const x = 40 + ((s - 1) / 11) * 460;
+            return <text x={x} y="284" font-size="14" fill="#7385a0" text-anchor={s === 1 ? 'start' : s === 12 ? 'end' : 'middle'}>Semana {s}</text>;
+          })}
+          <text x="28" y="140" font-size="14" fill="#7385a0" text-anchor="middle" transform="rotate(-90 28 140)">Resultados</text>
+          <path d="M40 252 C 160 250, 250 235, 320 190 S 450 95, 500 80" fill="none" stroke="#9aa8bf" stroke-width="2.5" stroke-dasharray="6 6" />
+          <path d="M40 190 C 110 150, 170 105, 250 78 S 420 45, 500 38 L 500 260 L 40 260 Z" fill="url(#curva-relleno)" />
+          <path d="M40 190 C 110 150, 170 105, 250 78 S 420 45, 500 38" fill="none" stroke="#2f5cff" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="40" cy="190" r="5" fill="#2f5cff" />
+          <rect x="62" y="204" width="150" height="30" rx="15" fill="#2f5cff" />
+          <text x="137" y="224" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">Con Scale It</text>
+          <rect x="318" y="222" width="170" height="30" rx="15" fill="#eef1f6" />
+          <text x="403" y="242" font-size="14" fill="#42536b" text-anchor="middle">Empezando de cero</text>
+        </svg>
+        <figcaption class="mt-2 text-center text-[12.5px] text-ink-3">Ilustrativo: se arranca más arriba gracias a lo aprendido y se mejora más rápido gracias a los agentes.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

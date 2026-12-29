@@ -12,6 +12,7 @@ import Portada from '../components/pymes/Portada.astro';
 import Secciones from '../components/pymes/Secciones.astro';
 import Sectores from '../components/pymes/Sectores.astro';
 import RefSetter from '../components/pymes/RefSetter.astro';
+import Agentes from '../components/pymes/Agentes.astro';
 import { NICHOS, TAREAS_GENERALES } from '../data/nichos';
 
 const servicioSchema = {
@@ -59,6 +60,8 @@ const fotos = ['inmobiliarias', 'dentistas', 'clinicas-capilares', 'clinicas-est
       ]}
       tareas={TAREAS_GENERALES}
     />
+
+    <Agentes />
 
     <Sectores />
 
