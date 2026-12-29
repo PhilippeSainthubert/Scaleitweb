@@ -1,0 +1,104 @@
+---
+/**
+ * «Dónde te encuentran tus clientes» (idea de UpDent: el collage de cómo te encuentra el paciente).
+ * Cuatro mockups claros: el anuncio de Google, la ficha de Google Maps, la respuesta de ChatGPT
+ * y el anuncio de Instagram. Reemplaza en las landings de nicho la fila de botones de canales.
+ */
+interface Props {
+  marca: string;
+  url: string;
+  busqueda: string;
+  pregunta: string;
+  anuncio: string;
+  servicio: string;
+  foto?: string;
+  clientes: string;
+}
+const { marca, url, busqueda, pregunta, anuncio, servicio, foto, clientes } = Astro.props;
+const nombre = marca.replace(/^Tu\s+/i, '');
+const inicial = nombre.charAt(0).toUpperCase();
+---
+
+<section class="border-t border-line py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="mx-auto max-w-2xl text-center" data-revelar>
+      <p class="eyebrow">Los canales</p>
+      <h2 class="display-lg mt-4 text-balance">Estamos donde tus {clientes} te buscan</h2>
+      <p class="lede mx-auto mt-5">Google cuando ya saben lo que quieren, Maps cuando buscan cerca, Instagram mientras miran el móvil y, cada vez más, ChatGPT cuando piden una recomendación.</p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2" data-revelar-grupo aria-hidden="true">
+      <!-- Google -->
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-3">Google</p>
+        <div class="mt-3 rounded-xl bg-white p-4 shadow-sm">
+          <div class="flex items-center gap-2 rounded-full border border-line px-3 py-2 text-[13px] text-ink-2">
+            <svg class="h-4 w-4 text-ink-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            {busqueda}
+          </div>
+          <p class="mt-4 text-[11.5px] font-semibold text-ink">Patrocinado</p>
+          <p class="text-[12px] text-ink-3">{url}</p>
+          <p class="mt-1 text-[16px] leading-snug text-[#1a0dab]">{anuncio}</p>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-ink-2">Respuesta en minutos por WhatsApp · Reservá online</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11.5px] text-[#1a0dab]"><span>Precios</span><span>·</span><span>Opiniones</span><span>·</span><span>Cómo llegar</span></div>
+        </div>
+      </div>
+
+      <!-- Maps -->
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-3">Google Maps</p>
+        <div class="mt-3 overflow-hidden rounded-xl bg-white shadow-sm">
+          <div class="relative h-24 bg-[#e8eef6]">
+            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 400 96" preserveAspectRatio="none"><path d="M0 70 C80 60 120 20 200 30 S330 80 400 50" stroke="#fff" stroke-width="10" fill="none" /><path d="M140 0 L170 96" stroke="#fff" stroke-width="7" /><path d="M0 30 L400 20" stroke="#f9e7b5" stroke-width="6" /></svg>
+            <span class="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-full items-center justify-center rounded-full rounded-bl-none bg-[#ea4335] text-[12px] font-semibold text-white shadow-md" style="transform:translate(-50%,-80%) rotate(-45deg)"><span style="transform:rotate(45deg)">{inicial}</span></span>
+          </div>
+          <div class="p-4">
+            <p class="text-[15px] font-semibold text-ink">{nombre.charAt(0).toUpperCase() + nombre.slice(1)}</p>
+            <p class="mt-0.5 text-[12.5px] text-ink-2"><span class="font-semibold text-ink">4,9</span> <span class="text-[#fbbc04]">★★★★★</span> (127) · {servicio}</p>
+            <p class="mt-0.5 text-[12px] text-positive">Abierto · Contesta en minutos</p>
+            <div class="mt-3 flex gap-2">
+              {['Cómo llegar', 'Llamar', 'WhatsApp'].map((b, i) => (
+                <span class:list={['rounded-full px-3 py-1 text-[11.5px] font-medium', i === 0 ? 'bg-[#1a73e8] text-white' : 'border border-line text-[#1a73e8]']}>{b}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ChatGPT -->
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-3">ChatGPT</p>
+        <div class="mt-3 space-y-3 rounded-xl bg-white p-4 shadow-sm">
+          <p class="ml-auto w-fit max-w-[85%] rounded-2xl bg-surface px-3.5 py-2 text-[13px] text-ink">{pregunta}</p>
+          <div class="flex gap-2.5">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white">AI</span>
+            <div class="text-[13px] leading-relaxed text-ink-2">
+              <p>Algunas opciones bien valoradas cerca de vos:</p>
+              <p class="mt-1.5"><span class="font-semibold text-ink">1. {nombre.charAt(0).toUpperCase() + nombre.slice(1)}</span>: 4,9 en Google, responden rápido por WhatsApp y explican los precios en su web.</p>
+              <p class="mt-1 text-ink-3">2. …</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instagram -->
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-3">Instagram</p>
+        <div class="mt-3 flex gap-4 rounded-xl bg-white p-4 shadow-sm">
+          {foto ? <img src={foto} alt="" loading="lazy" class="h-32 w-28 shrink-0 rounded-lg object-cover" /> : <div class="h-32 w-28 shrink-0 rounded-lg bg-gradient-to-br from-accent-soft to-accent" />}
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-[10px] font-semibold text-white">{inicial}</span>
+              <span class="truncate text-[12.5px] font-semibold text-ink">{marca}</span>
+            </div>
+            <p class="mt-0.5 text-[10.5px] text-ink-3">Publicidad</p>
+            <p class="mt-2 text-[13px] leading-relaxed text-ink">{servicio}: te contamos cómo es, cuánto tarda y cuánto cuesta, sin letra pequeña.</p>
+            <span class="mt-3 inline-block rounded-md bg-[#0095f6] px-3 py-1 text-[11.5px] font-semibold text-white">Enviar mensaje</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-6 text-center text-[13px] text-ink-3">Piezas de ejemplo. También trabajamos Facebook, TikTok, LinkedIn y email cuando tu cliente está ahí.</p>
+  </div>
+</section>

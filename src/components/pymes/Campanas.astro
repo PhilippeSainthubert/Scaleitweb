@@ -1,0 +1,35 @@
+---
+/**
+ * «Campañas que haríamos para vos»: cada tipo de campaña con su pieza dibujada como un mockup real
+ * (anuncio de Google o Instagram, WhatsApp, email, reseña, vídeo de creador, evento o recurso gratis).
+ */
+import Mockup, { type TipoMockup } from './Mockup.astro';
+interface Campana { tipo: TipoMockup; nombre: string; canal: string; para: string; como: string; ejemplo: string; mide: string }
+interface Props { campanas: Campana[]; marca: string; url: string; fotos: string[]; nombre: string }
+const { campanas, marca, url, fotos, nombre } = Astro.props;
+---
+
+<section id="campanas" class="border-t border-line py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-2xl" data-revelar>
+      <p class="eyebrow">Campañas</p>
+      <h2 class="display-lg mt-4 text-balance">Campañas que haríamos para {nombre.toLowerCase()}</h2>
+      <p class="lede mt-5">No todas a la vez: empezamos por la que más rápido trae resultados en tu caso y sumamos las demás.</p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-revelar-grupo>
+      {campanas.map((c, i) => (
+        <article class="flex flex-col rounded-2xl border border-line bg-white p-5">
+          <Mockup tipo={c.tipo} ejemplo={c.ejemplo} marca={marca} url={url} foto={fotos[i % fotos.length]} />
+          <div class="mt-5 flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-surface-2 px-2.5 py-0.5 text-[11.5px] font-medium text-accent-deep">{c.canal}</span>
+          </div>
+          <h3 class="mt-2 text-[18px] font-semibold leading-snug tracking-[-0.012em] text-ink">{c.nombre}</h3>
+          <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{c.para}</p>
+          <p class="mt-2 text-[14px] leading-relaxed text-ink-2"><span class="font-medium text-ink">Cómo: </span>{c.como}</p>
+          <p class="mt-auto pt-4 text-[13px] text-ink-3"><span class="font-medium text-ink-2">Medimos: </span>{c.mide}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

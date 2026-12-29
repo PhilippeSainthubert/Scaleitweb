@@ -1,0 +1,277 @@
+{
+  "inmobiliarias": {
+    "dolores": [
+      {
+        "dolor": "Me escriben por el portal, contesto cuando puedo y cuando llamo ya compró con otro.",
+        "porque": "El comprador escribe a varias inmobiliarias la misma noche y se queda con la que contesta primero. Si el contacto entra fuera de horario y nadie lo atiende, se enfría. Y casi nadie vuelve a escribir después del primer contacto.",
+        "como": "Conectamos el portal, la web y los anuncios a un solo WhatsApp. Cada interesado recibe respuesta al momento, a cualquier hora, con fotos, precio y dos preguntas clave: si compra con hipoteca y cuándo se quiere mudar. Si no contesta, le volvemos a escribir a los 2, 7 y 30 días. Vos atendés a los que ya pidieron visita.",
+        "dato": "En un estudio de cliente misterioso a 10 inmobiliarias de Lima (2025), la mitad de los interesados que escribieron por la web esperó casi dos días para recibir respuesta, y solo 2 de cada 10 recibieron algún seguimiento.",
+        "fuente": "https://gestion.pe/economia/empresas/mas-interesados-menos-compradores-el-problema-oculto-del-boom-inmobiliario-en-lima-noticia/"
+      },
+      {
+        "dolor": "No tengo pisos para vender. Compradores tengo, lo que me falta es producto.",
+        "porque": "Hay poca oferta y los propietarios de tu zona no conocen tu agencia. Captar depende de carteles, puerta fría y conocidos, y eso no alcanza.",
+        "como": "Armamos una campaña para propietarios: anuncios en Google, Instagram y Facebook para quien busca vender su piso en tu barrio o saber cuánto vale su casa, con una valoración gratis como gancho. Le escribimos por WhatsApp ese mismo día y agendamos la visita de valoración.",
+        "dato": "En la Encuesta de Sensibilidad Inmobiliaria de idealista (enero de 2026), la principal preocupación de las agencias fue la dificultad para captar viviendas por la escasez de oferta.",
+        "fuente": "https://www.eldebate.com/economia/20260130/confianza-sector-inmobiliario-cae-minimos-dos-anos-ante-escasez-oferta-menores-ventas_379929.html"
+      },
+      {
+        "dolor": "El propietario cree que lo puede vender solo y no quiere pagar comisión.",
+        "porque": "No ve qué hacés vos que él no pueda hacer subiendo fotos a un portal. Tu trabajo (precio correcto, filtro de compradores, papeles) no se ve desde afuera.",
+        "como": "Mostramos tu trabajo en vídeos cortos: cómo fijás el precio, cómo filtrás visitas, qué papeles pedís y ventas cerradas, con permiso del cliente. Los promocionamos a propietarios de tu zona y se los mandamos por WhatsApp antes de la reunión de valoración.",
+        "dato": "Según Fotocasa (2025), el 62 % de los españoles contrató o piensa contratar a un profesional para vender o alquilar; entre los vendedores, el motivo principal es acelerar la venta.",
+        "fuente": "https://www.moncloa.com/2025/03/13/la-gran-actividad-inmobiliaria-provoca-que-el-62-los-espanoles-prevea-contratar-ayuda-de-un-profesional-inmobiliario-para-vender-o-alquilar-una-vivienda-este-ano-segun-fotocasa-3187480/"
+      },
+      {
+        "dolor": "Pago portales todos los meses y mi anuncio es uno más entre cien.",
+        "porque": "En el portal todos los pisos se ven igual y el interesado compara solo por precio. El contacto llega sin contexto y sin ninguna confianza en vos.",
+        "como": "Sumamos canales propios: vídeo recorrido de cada inmueble en Instagram y TikTok, anuncios a gente de la zona que está buscando y una ficha en tu web con vídeo y botón de WhatsApp. Medimos cuántas visitas y ventas trae cada canal, así sabés qué portal te rinde y cuál podés recortar.",
+        "dato": null,
+        "fuente": null
+      },
+      {
+        "dolor": "Vienen a ver el piso, les encanta y después desaparecen.",
+        "porque": "Muchos se frenan con la hipoteca y los gastos: no saben cuánto les prestan, cuánto ahorro necesitan ni cuánto van a pagar por mes. Nadie se lo explica a tiempo.",
+        "como": "Después de cada visita mandamos por WhatsApp un resumen con la cuota aproximada y los gastos de compra, y ofrecemos una llamada con un asesor de hipotecas. A quien no avanza le seguimos escribiendo con pisos parecidos a lo que buscaba.",
+        "dato": "En el mismo estudio de Lima, el 33 % de los interesados abandonó el proceso por falta de claridad en las opciones de financiación.",
+        "fuente": "https://gestion.pe/economia/empresas/mas-interesados-menos-compradores-el-problema-oculto-del-boom-inmobiliario-en-lima-noticia/"
+      }
+    ],
+    "campanas": [
+      {
+        "tipo": "google",
+        "nombre": "Valoración gratis para propietarios",
+        "canal": "Google y WhatsApp",
+        "para": "Conseguir pisos para vender, llegando al propietario justo cuando está pensando en vender.",
+        "como": "Anuncios para búsquedas como vender piso en tu barrio o cuánto vale mi piso. Llevan a una página corta con tres datos (dirección, metros y teléfono) y al propietario le escribimos en el momento para agendar la valoración.",
+        "ejemplo": "¿Cuánto vale tu piso? Te lo decimos gratis, con ventas reales de tu calle",
+        "mide": "Pedidos de valoración, valoraciones hechas, encargos firmados y coste por encargo."
+      },
+      {
+        "tipo": "video",
+        "nombre": "Recorrido en vídeo de cada inmueble",
+        "canal": "Reels, TikTok e Instagram",
+        "para": "Que el interesado vea el piso antes de pedir visita y llegue más decidido, y que tu cara se vuelva conocida en el barrio.",
+        "como": "Vídeo vertical de 30 a 60 segundos grabado con el móvil: precio, metros y barrio en pantalla, recorrido de la puerta a la terraza y el agente invitando a escribir por WhatsApp. Lo promocionamos a gente de la zona interesada en vivienda.",
+        "ejemplo": "Tres habitaciones, terraza y luz todo el día. Mirá la cocina y decime si no te mudarías mañana",
+        "mide": "Mensajes que trae cada vídeo, visitas agendadas y seguidores de la zona."
+      },
+      {
+        "tipo": "whatsapp",
+        "nombre": "Despertar contactos viejos",
+        "canal": "WhatsApp y email",
+        "para": "Recuperar compradores y propietarios que ya te escribieron y quedaron en nada: son contactos que ya pagaste.",
+        "como": "Juntamos los contactos del portal, del correo y del móvil del último año y medio. A los compradores, pisos nuevos parecidos a lo que buscaban; a los propietarios que valoraron y no firmaron, cómo se movieron los precios en su calle.",
+        "ejemplo": "Hola Laura, hace unos meses buscabas un piso de 3 habitaciones en tu barrio. Entró uno que todavía no está en los portales. ¿Te paso el vídeo?",
+        "mide": "Respuestas, visitas y valoraciones agendadas, y operaciones que salieron de la lista vieja."
+      },
+      {
+        "tipo": "creador",
+        "nombre": "Colaboración con un creador local",
+        "canal": "Instagram y TikTok",
+        "para": "Ganar la confianza de gente que todavía no te conoce, con la voz de alguien a quien ya siguen.",
+        "como": "Elegimos un creador de tu ciudad (de vivienda, finanzas personales o del barrio). Graba con tu agente un vídeo útil, como los gastos que nadie te cuenta al comprar, lo publican los dos y lo promocionamos en la zona.",
+        "ejemplo": "Fui a ver pisos con un agente y le pregunté todo lo que da vergüenza preguntar",
+        "mide": "Alcance en la ciudad, mensajes que mencionan el vídeo, visitas y valoraciones."
+      },
+      {
+        "tipo": "recurso",
+        "nombre": "Calculadora de cuota y gastos",
+        "canal": "Web, Google, Instagram y WhatsApp",
+        "para": "Atraer compradores que todavía no saben cuánto pueden pagar y ayudarlos antes de que se caigan por la hipoteca.",
+        "como": "Una calculadora sencilla: precio, ahorro y sueldo. Devuelve la cuota estimada y los gastos de compra, ofrece una llamada con un asesor y manda por WhatsApp pisos que encajan en ese presupuesto.",
+        "ejemplo": "Antes de enamorarte de un piso, calculá cuánto vas a pagar por mes",
+        "mide": "Calculadoras completadas, llamadas con el asesor, visitas y reservas."
+      }
+    ],
+    "creadores": [
+      {
+        "nombre": "Guillermo Revilla",
+        "usuario": "@guille_revilla",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@guille_revilla",
+        "pais": "España",
+        "seguidores": "53 mil en TikTok",
+        "contenido": "Recorridos por pisos en venta en barrios de Madrid, con distribución y metros, y curiosidades de cada barrio. Es consultor inmobiliario.",
+        "por_que": "Muestra el piso tal cual y el barrio alrededor, y la gente lo sigue aunque hoy no esté comprando.",
+        "campana": "Recorrido en vídeo de un inmueble o de una promoción, grabado junto al agente y publicado en las dos cuentas."
+      },
+      {
+        "nombre": "Sergio Gutiérrez",
+        "usuario": "@sergioexcellencecircle",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@sergioexcellencecircle",
+        "pais": "España",
+        "seguidores": "110 mil en TikTok",
+        "contenido": "Consejos para comprar e invertir en vivienda, como qué revisar antes de comprar un piso.",
+        "por_que": "Responde dudas concretas que todo comprador teme pasar por alto.",
+        "campana": "Un vídeo tipo lista de control del comprador con un agente de la inmobiliaria, cerrando con una guía gratuita de la agencia."
+      },
+      {
+        "nombre": "Eva Nieto",
+        "usuario": "@ateneva.inmobilia",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@ateneva.inmobilia",
+        "pais": "España",
+        "seguidores": "28 mil en TikTok",
+        "contenido": "Explica impuestos, trámites, hipotecas y la compra de la primera vivienda. Es la cara de su inmobiliaria familiar.",
+        "por_que": "Una agencia pequeña que creció contestando en vídeo lo que sus clientes le preguntaban una y otra vez.",
+        "campana": "Modelo para que el dueño de la agencia haga contenido educativo, o colaboración con una agente local así en ciudades medianas."
+      },
+      {
+        "nombre": "Marcela Genta",
+        "usuario": "@marcela_genta",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@marcela_genta",
+        "pais": "Argentina",
+        "seguidores": "201 mil en TikTok",
+        "contenido": "Muestra departamentos y casas en venta con visitas guiadas por ella misma. La cuenta es de su inmobiliaria.",
+        "por_que": "La dueña pone la cara: quien la ve en los vídeos ya la conoce cuando pide la tasación.",
+        "campana": "Recorridos con el agente al frente y una llamada final a pedir tasación: el modelo para una agencia de barrio."
+      }
+    ]
+  },
+  "dentistas": {
+    "dolores": [
+      {
+        "dolor": "Doy el presupuesto, el paciente dice que lo va a pensar y no vuelve.",
+        "porque": "El paciente se va con un papel lleno de números, sin entender bien el tratamiento ni cómo pagarlo. En la clínica nadie tiene tiempo de llamarlo después, y el presupuesto se olvida.",
+        "como": "Cada presupuesto dispara un WhatsApp ese mismo día con un vídeo corto del doctor explicando el tratamiento y las formas de pago. Si no responde, le escribimos a los 3, 10 y 30 días con respuestas a las dudas de siempre: dolor, tiempos y financiación. Vos ves qué presupuestos siguen abiertos.",
+        "dato": "En España, el 9,8 % de la población dejó de ir al dentista por motivos económicos en 2023, según los indicadores del Sistema Nacional de Salud.",
+        "fuente": "https://theobjective.com/economia/2025-11-07/cinco-millones-personas-espana-no-van-dentista/"
+      },
+      {
+        "dolor": "Tengo huecos en la agenda por pacientes que no vienen ni avisan.",
+        "porque": "La cita se dio hace semanas, el paciente se olvida o le da miedo, y cancelar le da vergüenza. El hueco ya no se llena.",
+        "como": "Recordatorios por WhatsApp 48 horas y 3 horas antes, con botón para confirmar o cambiar la cita. Si alguien cancela, avisamos a una lista de espera para cubrir el hueco ese mismo día.",
+        "dato": "Entre el 12 % y el 19 % de las citas en clínicas privadas no se atienden, con un coste de hasta 7.500 euros al mes por centro (El Independiente, 2025; clínicas privadas en general).",
+        "fuente": "https://www.elindependiente.com/sociedad/2025/09/29/las-ausencias-a-citas-medicas-cuestan-hasta-7-500-euros-al-mes-a-las-clinicas-privadas/"
+      },
+      {
+        "dolor": "Los pacientes vienen una vez y no vuelven a la revisión.",
+        "porque": "Nadie les recuerda la revisión y la boca solo aparece cuando duele. Si no los llamás vos, cuando vuelvan a necesitar algo pueden terminar en la cadena de la esquina.",
+        "como": "Cada paciente que pasa 6 o 12 meses sin venir recibe un WhatsApp con su nombre y una hora sugerida. Y cada mes mandamos un consejo corto del doctor, para que la clínica siga presente.",
+        "dato": "Según el Libro Blanco de la Salud Oral en España, solo el 51 % de la población había ido al dentista en los 12 meses anteriores.",
+        "fuente": "https://www.redaccionmedica.com/profesionales/20220719/el-plan-de-salud-bucodental-del-gobierno-solo-cuenta-con-dentistas/188000_0.html"
+      },
+      {
+        "dolor": "Las cadenas y las aseguradoras me ganan con precios que no puedo igualar.",
+        "porque": "Bajar precios no es salida para una clínica pequeña. El paciente no sabe qué diferencia hay entre tu clínica y una cadena, y nadie se lo muestra.",
+        "como": "Contamos lo que te diferencia con caras reales: el mismo doctor de principio a fin, el trato y cómo es cada tratamiento explicado por quien lo hace. Anuncios en Google, Instagram y Facebook para tu barrio en los tratamientos de más valor, como implantes y ortodoncia invisible, con la financiación explicada claro.",
+        "dato": "Un estudio citado por Alimarket calculó que la preferencia por la clínica tradicional bajó del 82 % al 68 % desde 2014, por la presión de cadenas, franquicias y aseguradoras.",
+        "fuente": "https://www.alimarket.es/sanidad/noticia/316604/un-tercio-de-las-clinicas-odontologicas-tradicionales-del-pais-cerrara-en-los-proximos-anos"
+      },
+      {
+        "dolor": "Vivo del boca a boca y en Google casi no tengo reseñas.",
+        "porque": "La gente sigue eligiendo por recomendación, pero antes de llamar mira internet. Los pacientes contentos casi nunca dejan una reseña si nadie se lo pide.",
+        "como": "Después de cada visita sale un WhatsApp con el enlace directo para dejar la reseña en Google. Respondemos todas las reseñas. Así la recomendación de tus pacientes también se ve en internet.",
+        "dato": "El 84 % de los pacientes revisa reseñas al buscar especialista, pero solo el 5 % de las citas termina en una reseña publicada (Doctoralia, datos de México, 2026).",
+        "fuente": "https://expansion.mx/tecnologia/2026/07/29/doctoralia-resenas-pacientes-elegir-medico-confiables"
+      }
+    ],
+    "campanas": [
+      {
+        "tipo": "google",
+        "nombre": "Urgencias e implantes en Google",
+        "canal": "Google",
+        "para": "Aparecer cuando alguien de tu zona busca dentista con una necesidad concreta.",
+        "como": "Anuncios para búsquedas como dentista de urgencia en tu barrio o precio de implantes en tu ciudad, con llamada directa y botón de WhatsApp. Cada tratamiento tiene su página con precio orientativo, fotos de la clínica y la cara del doctor.",
+        "ejemplo": "¿Te duele una muela? Te vemos hoy. Escribinos por WhatsApp y te damos hora",
+        "mide": "Llamadas y mensajes por anuncio, primeras visitas, tratamientos aceptados y coste por paciente nuevo."
+      },
+      {
+        "tipo": "video",
+        "nombre": "El doctor lo explica",
+        "canal": "Reels, TikTok e Instagram",
+        "para": "Quitar el miedo y las dudas antes de que el paciente llegue, y que ya conozca la cara del doctor.",
+        "como": "Vídeos de 30 a 45 segundos del doctor respondiendo una duda real: si duele un implante, alineadores o brackets, por qué sangran las encías. Se graban en la clínica con el móvil y los mejores se promocionan en el barrio.",
+        "ejemplo": "¿Implante o puente? Te lo explico en 40 segundos con una maqueta",
+        "mide": "Mensajes que trae cada vídeo, primeras visitas que lo vieron y seguidores de la zona."
+      },
+      {
+        "tipo": "whatsapp",
+        "nombre": "Presupuestos y revisiones pendientes",
+        "canal": "WhatsApp y email",
+        "para": "Recuperar pacientes que ya pasaron por la clínica: presupuestos sin aceptar y revisiones vencidas.",
+        "como": "Sacamos de tu programa de gestión dos listas: presupuestos abiertos y pacientes que no vienen hace más de un año. Cada uno recibe un mensaje con su nombre, lo que tenía pendiente y una forma fácil de pedir hora.",
+        "ejemplo": "Hola Marta, tu presupuesto de ortodoncia sigue guardado. Si lo que te frenaba era el pago, lo podemos dividir en cuotas. ¿Querés que te llamemos?",
+        "mide": "Respuestas, citas agendadas, presupuestos aceptados y facturación recuperada."
+      },
+      {
+        "tipo": "resenas",
+        "nombre": "Una reseña por cada visita",
+        "canal": "Google",
+        "para": "Que la recomendación de tus pacientes se vea en Google y te elija quien compara clínicas.",
+        "como": "Un rato después de la cita sale un mensaje de agradecimiento con el enlace directo para reseñar. Si algo salió mal, el aviso llega a la clínica para resolverlo antes. Contestamos cada reseña en nombre del doctor.",
+        "ejemplo": "Me atendieron el mismo día de la urgencia y me explicaron todo sin prisa.",
+        "mide": "Reseñas nuevas por mes, nota media, posición en Google Maps y llamadas desde la ficha."
+      },
+      {
+        "tipo": "creador",
+        "nombre": "Un creador pregunta, el doctor explica",
+        "canal": "Instagram y TikTok",
+        "para": "Llegar a gente de tu ciudad a través de alguien a quien ya siguen.",
+        "como": "Un creador local pregunta lo que su audiencia quiere saber (cuánto molestan los alineadores, si el blanqueamiento daña) y el doctor responde. Con contrato, marcado como publicidad y sin testimonio de paciente ni promesas de resultado.",
+        "ejemplo": "Le pregunté a una dentista cuánto molestan de verdad los alineadores",
+        "mide": "Alcance en la ciudad, mensajes que nombran al creador y primeras visitas."
+      }
+    ],
+    "creadores": [
+      {
+        "nombre": "Dr. Simón Pardiñas",
+        "usuario": "@dr.pardinaslopez",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@dr.pardinaslopez",
+        "pais": "España",
+        "seguidores": "330 mil en TikTok",
+        "contenido": "Divulgación con animaciones 3D sobre tratamientos y modas virales. También tiene un canal de YouTube con más de un millón de suscriptores.",
+        "por_que": "Explica con imágenes claras lo que el paciente no entiende en el sillón.",
+        "campana": "Modelo de formato: el doctor de la clínica explicando un tratamiento con apoyo visual, una maqueta o una animación."
+      },
+      {
+        "nombre": "Dra. Almudena Herraiz",
+        "usuario": "@almuherraizortodoncia",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@almuherraizortodoncia",
+        "pais": "España",
+        "seguidores": "148 mil en TikTok",
+        "contenido": "Ortodoncista: el día a día de la clínica, reacciones a vídeos de pacientes y explicación de tratamientos, sobre todo alineadores.",
+        "por_que": "Contó en prensa que muchos pacientes llegan a su consulta después de ver un vídeo de un tratamiento.",
+        "campana": "Modelo para la clínica: la ortodoncista en cámara contando cómo es cada tratamiento y respondiendo dudas."
+      },
+      {
+        "nombre": "Patricia Cabo",
+        "usuario": "@odontologiapatty",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@odontologiapatty",
+        "pais": "España",
+        "seguidores": "112 mil en TikTok",
+        "contenido": "Consejos simples de higiene: cómo saber si tenés placa, cepillado y hábitos diarios.",
+        "por_que": "Trucos de pocos segundos que la gente prueba en casa y comparte.",
+        "campana": "Una serie de consejos de higiene grabada por el equipo de la clínica, con un cierre que invita a la revisión."
+      },
+      {
+        "nombre": "Dra. Marijose Mayés",
+        "usuario": "@mayesoficial",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@mayesoficial",
+        "pais": "México",
+        "seguidores": "473 mil en TikTok",
+        "contenido": "Diseño de sonrisa, carillas, prótesis e implantes, mostrando el proceso.",
+        "por_que": "Contó en prensa que las redes le trajeron pacientes de otras ciudades y de Estados Unidos.",
+        "campana": "Modelo para tratamientos de alto valor en Latinoamérica: el proceso explicado de principio a fin por el doctor, promocionado en la ciudad de la clínica."
+      },
+      {
+        "nombre": "Dra. Valentina Pumpin",
+        "usuario": "@dra.pumpin",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@dra.pumpin",
+        "pais": "Chile",
+        "seguidores": "1,4 M en TikTok",
+        "contenido": "Humor sobre modas dentales, como las carillas exageradas. Es odontopediatra.",
+        "por_que": "Usa el humor para hablar de lo que preocupa a la gente, y sus vídeos se comparten muchísimo.",
+        "campana": "Referencia de tono para llegar a público joven o a padres: humor breve sobre una moda y, al final, el consejo del profesional."
+      }
+    ]
+  }
+}

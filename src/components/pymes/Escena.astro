@@ -1,0 +1,112 @@
+---
+/**
+ * «Así trabajamos un contacto»: el producto funcionando para el nicho.
+ * A la izquierda, la conversación de WhatsApp desde que llega la consulta hasta la cita.
+ * A la derecha, el informe semanal que recibe el dueño. Las cifras son un ejemplo y lo dice.
+ */
+interface Mensaje { de: 'cliente' | 'nos'; texto: string; hora: string }
+interface Fila { canal: string; contactos: number; citas: number }
+interface Props {
+  marca: string;
+  contacto: string;
+  chat: Mensaje[];
+  informe: Fila[];
+  cita: string;
+  clientes: string;
+}
+const { marca, contacto, chat, informe, cita, clientes } = Astro.props;
+const total = informe.reduce((a, f) => ({ contactos: a.contactos + f.contactos, citas: a.citas + f.citas }), { contactos: 0, citas: 0 });
+const max = Math.max(...informe.map((f) => f.contactos));
+---
+
+<section class="border-t border-line bg-surface py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-2xl" data-revelar>
+      <p class="eyebrow">Así se ve funcionando</p>
+      <h2 class="display-lg mt-4 text-balance">De la primera pregunta a la cita, sin que se te escape nadie</h2>
+      <p class="lede mt-5">Cada consulta se contesta en minutos, a cualquier hora. Y cada lunes ves de dónde vinieron tus {clientes} y cuántos reservaron.</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-12">
+      <!-- WhatsApp -->
+      <div class="lg:col-span-5" data-revelar>
+        <div class="mx-auto max-w-[380px] overflow-hidden rounded-[28px] border-[6px] border-ink bg-[#efeae2] shadow-lg">
+          <div class="flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-[14px] font-semibold">{marca.replace(/^Tu\s+/i, '').charAt(0).toUpperCase()}</span>
+            <div>
+              <p class="text-[14px] font-semibold leading-tight">{marca}</p>
+              <p class="text-[11.5px] text-white/75">en línea</p>
+            </div>
+          </div>
+          <div class="space-y-2 px-3 py-4">
+            <p class="mx-auto w-fit rounded-md bg-white/80 px-2 py-0.5 text-[10.5px] text-ink-3">Hoy</p>
+            {chat.map((m) => (
+              <div class:list={['flex', m.de === 'nos' ? 'justify-end' : 'justify-start']}>
+                <p class:list={[
+                  'max-w-[82%] rounded-lg px-3 py-2 text-[13px] leading-relaxed text-ink shadow-sm',
+                  m.de === 'nos' ? 'rounded-tr-sm bg-[#d9fdd3]' : 'rounded-tl-sm bg-white',
+                ]}>
+                  {m.texto}
+                  <span class="ml-2 whitespace-nowrap align-bottom text-[10px] text-ink-3">{m.hora}{m.de === 'nos' ? ' ✓✓' : ''}</span>
+                </p>
+              </div>
+            ))}
+            <div class="flex justify-center pt-1">
+              <span class="rounded-full bg-white px-3 py-1 text-[11.5px] font-medium text-positive shadow-sm">✓ Cita reservada · {cita}</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 text-center text-[13px] text-ink-3">Conversación de ejemplo con {contacto}.</p>
+      </div>
+
+      <!-- Informe semanal -->
+      <div class="lg:col-span-7" data-revelar>
+        <div class="h-full rounded-2xl border border-line bg-white p-6 shadow-md sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[12px] font-medium uppercase tracking-[0.12em] text-ink-3">Informe del lunes</p>
+              <p class="mt-1 text-[20px] font-semibold tracking-[-0.015em] text-ink">Tu semana en números</p>
+            </div>
+            <span class="rounded-full bg-surface-2 px-3 py-1 text-[11.5px] font-medium text-accent-deep">Ejemplo</span>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 gap-3">
+            <div class="rounded-xl bg-surface p-4">
+              <p class="text-[12px] text-ink-3">Contactos</p>
+              <p class="mt-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink">{total.contactos}</p>
+            </div>
+            <div class="rounded-xl bg-surface p-4">
+              <p class="text-[12px] text-ink-3">Citas</p>
+              <p class="mt-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink">{total.citas}</p>
+            </div>
+            <div class="rounded-xl bg-surface p-4">
+              <p class="text-[12px] text-ink-3">Respuesta media</p>
+              <p class="mt-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink">2 min</p>
+            </div>
+          </div>
+
+          <div class="mt-7 space-y-4">
+            {informe.map((f) => (
+              <div>
+                <div class="flex items-baseline justify-between text-[13.5px]">
+                  <span class="font-medium text-ink">{f.canal}</span>
+                  <span class="text-ink-3">{f.contactos} contactos · <span class="font-semibold text-ink">{f.citas} citas</span></span>
+                </div>
+                <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-surface">
+                  <div class="relative h-full rounded-full bg-accent-soft" style={`width:${Math.round((f.contactos / max) * 100)}%`}>
+                    <div class="absolute inset-y-0 left-0 rounded-full bg-accent" style={`width:${Math.round((f.citas / f.contactos) * 100)}%`}></div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-7 rounded-xl border border-line bg-surface-2/60 p-4 text-[13.5px] leading-relaxed text-ink-2">
+            <span class="font-semibold text-ink">Qué cambiamos esta semana: </span>
+            subimos el presupuesto del canal que más citas trajo y pausamos el anuncio que solo traía curiosos.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

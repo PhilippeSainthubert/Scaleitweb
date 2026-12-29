@@ -1,0 +1,30 @@
+---
+/**
+ * «Tus primeras dos semanas»: el proceso con tiempos (patrón de las agencias de referencia).
+ * Reemplaza en las landings de nicho los tres pasos genéricos.
+ */
+interface Hito { dia: string; titulo: string; texto: string }
+interface Props { hitos: Hito[]; clientes: string }
+const { hitos, clientes } = Astro.props;
+---
+
+<section class="border-t border-line py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-2xl" data-revelar>
+      <p class="eyebrow">Cómo empezamos</p>
+      <h2 class="display-lg mt-4 text-balance">Tus primeras dos semanas, día por día</h2>
+      <p class="lede mt-5">Sin meses de preparación. En dos semanas ya están entrando consultas y ves cuántas terminan en {clientes}.</p>
+    </div>
+
+    <ol class="relative mt-14 grid gap-8 md:grid-cols-4 md:gap-5" data-revelar-grupo>
+      <span class="absolute left-0 right-0 top-[22px] hidden h-px bg-line-2 md:block" aria-hidden="true"></span>
+      {hitos.map((h, i) => (
+        <li class="relative">
+          <span class:list={['relative z-10 inline-flex h-11 items-center rounded-full px-4 font-mono text-[12.5px] font-semibold', i === hitos.length - 1 ? 'bg-positive text-white' : 'bg-ink text-white']}>{h.dia}</span>
+          <h3 class="mt-5 text-[17px] font-semibold leading-snug tracking-[-0.012em] text-ink">{h.titulo}</h3>
+          <p class="mt-2 text-[14.5px] leading-relaxed text-ink-2">{h.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

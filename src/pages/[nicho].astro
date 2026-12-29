@@ -12,7 +12,17 @@ import Portada from '../components/pymes/Portada.astro';
 import Secciones from '../components/pymes/Secciones.astro';
 import Sectores from '../components/pymes/Sectores.astro';
 import RefSetter from '../components/pymes/RefSetter.astro';
+import PorQue from '../components/pymes/PorQue.astro';
+import Escena from '../components/pymes/Escena.astro';
+import Campanas from '../components/pymes/Campanas.astro';
+import Creadores from '../components/pymes/Creadores.astro';
+import Calculadora from '../components/pymes/Calculadora.astro';
+import Comparativa from '../components/pymes/Comparativa.astro';
+import Primeros14 from '../components/pymes/Primeros14.astro';
+import DondeTeEncuentran from '../components/pymes/DondeTeEncuentran.astro';
 import { NICHOS, type Nicho } from '../data/nichos';
+import { ESCENAS, EXTRA2, DONDE } from '../data/escenas';
+import { EXTRA } from '../data/nichos-extra';
 
 export const prerender = true;
 export function getStaticPaths() {
@@ -29,6 +39,17 @@ const CLIENTES: Record<string, string> = {
   despachos: 'clientes',
 };
 const clientes = CLIENTES[n.slug] || 'clientes';
+const esc = ESCENAS[n.slug];
+const extra = EXTRA[n.slug];
+const e2 = EXTRA2[n.slug];
+const donde = DONDE[n.slug];
+const hitos = [
+  { dia: 'Día 1', titulo: 'Llamada de 30 minutos', texto: 'Nos contás tu negocio y elegimos por dónde empezar: lo que más rápido trae resultados en tu caso.' },
+  { dia: 'Día 3', titulo: 'Plan y piezas listas', texto: e2?.dia3 || 'Anuncios, mensajes y página, para que los apruebes.' },
+  { dia: 'Día 7', titulo: 'Salimos', texto: 'Los anuncios en marcha y cada consulta contestada en minutos, también de noche y los fines de semana.' },
+  { dia: 'Día 14', titulo: 'Primer informe', texto: `Cuántas consultas entraron, cuántas terminaron en ${clientes} y qué cambiamos para la semana siguiente.` },
+];
+const fotosNicho = [n.foto, n.foto2].filter(Boolean);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -53,9 +74,28 @@ const schema = {
       entradilla={n.entradilla}
       fotos={[{ src: n.foto, alt: n.alt }]}
       cta={`Quiero más ${clientes}`}
+      avisos={esc?.avisos}
     />
 
-    <Secciones dolores={n.dolores} tareas={n.tareas} clientes={clientes} foto={{ src: n.foto2, alt: n.alt2 }} />
+    {extra?.dolores?.length ? (
+      <PorQue dolores={extra.dolores} clientes={clientes} foto={{ src: n.foto2, alt: n.alt2 }} />
+    ) : null}
+
+    {esc && <Escena marca={esc.marca} contacto={esc.contacto} chat={esc.chat} informe={esc.informe} cita={esc.cita} clientes={clientes} />}
+
+    {extra?.campanas?.length ? <Campanas campanas={extra.campanas} marca={esc.marca} url={esc.url} fotos={fotosNicho} nombre={n.nombre} /> : null}
+
+    {donde && esc && <DondeTeEncuentran marca={esc.marca} url={esc.url} busqueda={donde.busqueda} pregunta={donde.pregunta} anuncio={donde.anuncio} servicio={donde.servicio} foto={n.foto2} clientes={clientes} />}
+
+    {extra?.creadores?.length ? <Creadores creadores={extra.creadores} nombre={n.nombre} /> : null}
+
+    {e2 && <Comparativa clientes={clientes} marca={esc.marca} mal={e2.mal} bien={e2.bien} norma={e2.norma} />}
+
+    <Secciones dolores={n.dolores} tareas={n.tareas} clientes={clientes} foto={{ src: n.foto2, alt: n.alt2 }} sinDolores={!!extra?.dolores?.length} sinPasos={true} sinCanales={!!donde} />
+
+    <Primeros14 hitos={hitos} clientes={clientes} />
+
+    {e2 && <Calculadora clientes={clientes} consultas={e2.calc.consultas} conversion={e2.calc.conversion} valor={e2.calc.valor} />}
 
     <Sectores actual={n.slug} titulo="También trabajamos con" />
 

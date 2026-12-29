@@ -1,0 +1,288 @@
+{
+  "clinicas-capilares": {
+    "dolores": [
+      {
+        "dolor": "Me piden precio por WhatsApp, les paso un número y se van a operar a Turquía.",
+        "porque": "El paciente compara un número contra otro. Como nadie le explicó qué incluye cada precio (quién opera, cuántas revisiones, a quién reclamar si algo sale mal), gana el más barato.",
+        "como": "Dejamos de mandar el precio suelto. Cada consulta recibe en minutos lo que incluye la operación: quién opera, el seguimiento de 12 meses en tu ciudad y el presupuesto cerrado por escrito, con una valoración con el médico. Sumamos contenido que compara España y Turquía con datos y sin atacar a nadie. La conversación pasa del precio a la seguridad.",
+        "dato": "Un injerto en una clínica privada española suele costar entre 6.000 y 12.000 euros; en Estambul, de 2.000 a 6.000 con alojamiento y traslados (Diario de Avisos, 2026).",
+        "fuente": "https://diariodeavisos.elespanol.com/canariasenred/trasplante-capilar-en-turquia-que-deben-esperar-los-pacientes-espanoles/"
+      },
+      {
+        "dolor": "Vienen a la valoración, dicen que lo van a pensar y desaparecen.",
+        "porque": "Es una decisión cara y lenta, y el resultado tarda meses en verse. Si nadie acompaña a la persona en ese tiempo, se enfría o deja el tratamiento antes de ver resultados.",
+        "como": "Cada interesado queda anotado con su etapa: consultó, vino a la valoración, recibió presupuesto o empezó el tratamiento. Durante semanas recibe por WhatsApp y email respuestas a sus dudas, un vídeo corto del médico y el aviso de su revisión. Cada semana ves cuántos siguen en cada etapa.",
+        "dato": "De quienes usaron un producto para el pelo, solo el 34 % siguió el tratamiento todo el tiempo recomendado; el 31 % lo dejó porque los resultados eran lentos (Observatorio Iraltone, encuesta a 1.500 personas en España, 2026).",
+        "fuente": "https://www.que.es/2026/10/26/caida-pelo-espana-especialista/"
+      },
+      {
+        "dolor": "La gente llega tarde, cuando ya perdió mucho pelo, o directamente no llega.",
+        "porque": "Casi todos notan la caída, pero pocos consultan. Muchos creen que no es grave y otros no saben si les toca el dermatólogo, la peluquería o la farmacia.",
+        "como": "Hacemos contenido que responde lo que la gente busca antes de consultar: cuándo preocuparse, a quién ir, qué se puede hacer a cada edad. Y sumamos un diagnóstico online con fotos para que el primer paso sea fácil. Así llegan antes, cuando hay más opciones.",
+        "dato": "El 76 % de los españoles tuvo caída de pelo alguna vez, pero solo el 30 % consultó a un profesional. De los que no consultaron, el 30 % no sabe a quién acudir (Observatorio Iraltone, 2026).",
+        "fuente": "https://www.que.es/2026/10/26/caida-pelo-espana-especialista/"
+      },
+      {
+        "dolor": "La gente desconfía: escuchó historias de injertos que salieron mal.",
+        "porque": "Abundan los centros donde operan personas sin título y los casos que hay que reparar después. El paciente no sabe distinguir una clínica seria de una que no lo es.",
+        "como": "Mostramos lo que se puede comprobar: el nombre y la titulación del médico que opera, la autorización sanitaria del centro, el proceso paso a paso y reseñas reales. El médico explica en cámara qué preguntar antes de operarse en cualquier lado. La confianza se arma con información.",
+        "dato": "El 59 % de los cirujanos de la sociedad internacional del sector (ISHRS) dice que en su ciudad operan clínicas clandestinas de injerto, frente al 51 % en 2021 (ISHRS, 2025).",
+        "fuente": "https://ishrs.org/2025-practice-census-results/"
+      },
+      {
+        "dolor": "No sé qué puedo publicar sin meterme en un lío: fotos, resultados, tratamientos.",
+        "porque": "La publicidad sanitaria tiene reglas: no se pueden prometer resultados, los testimonios están limitados, los medicamentos con receta no se anuncian al público y cada foto de un paciente necesita su consentimiento expreso.",
+        "como": "Revisamos cada pieza antes de publicarla. Las fotos de pacientes solo se usan con consentimiento firmado para publicidad y sin prometer que a todos les va a ir igual. Los anuncios hablan de la valoración, del médico y del proceso, nunca de un medicamento. Publicás más y con menos miedo.",
+        "dato": "La Agencia Española de Protección de Datos multó con 10.000 euros a un centro estético por publicar en redes fotos de antes y después de una paciente sin su consentimiento.",
+        "fuente": "https://www.economistjurist.es/actualidad-juridica/jurisprudencia/sancion-de-10-000-euros-al-propietario-de-un-centro-estetico-por-publicar-imagenes-de-una-clienta-sin-su-consentimiento/"
+      }
+    ],
+    "campanas": [
+      {
+        "tipo": "google",
+        "nombre": "Búsquedas con intención",
+        "canal": "Google",
+        "para": "Aparecer justo cuando alguien busca operarse o tratarse en tu ciudad, cuando ya tiene la decisión casi tomada.",
+        "como": "Grupos de anuncios por intención (injerto en tu ciudad, precio del injerto, Turquía o España, caída en mujeres), cada uno con su página que responde esa duda y un botón de WhatsApp para pedir valoración.",
+        "ejemplo": "Injerto capilar en Valencia: te valora el mismo médico que te opera",
+        "mide": "Coste por valoración agendada, cuántos asisten y operaciones cerradas por cada búsqueda."
+      },
+      {
+        "tipo": "video",
+        "nombre": "El médico responde las dudas",
+        "canal": "Reels, TikTok y YouTube",
+        "para": "Responder antes de la consulta lo que frena a la gente: si duele, cuánto cuesta, cuánto tarda en verse, Turquía o España.",
+        "como": "Una serie semanal de vídeos de 30 a 60 segundos con el médico en cámara, una pregunta por vídeo, sacadas de los WhatsApp que llegan. Cada vídeo se convierte en un artículo para Google.",
+        "ejemplo": "Si tenés 24 años y se te empieza a caer el pelo, operarte ya puede ser un error",
+        "mide": "Mensajes desde redes, valoraciones que vienen del contenido y cuánto del vídeo mira la gente."
+      },
+      {
+        "tipo": "recurso",
+        "nombre": "Diagnóstico capilar online",
+        "canal": "Web, WhatsApp e Instagram",
+        "para": "Hacer fácil el primer paso a quien todavía no se anima a ir a una clínica.",
+        "como": "Cinco preguntas y tres fotos, con aviso claro de privacidad. Un médico las mira y devuelve una explicación corta por WhatsApp o en una videollamada de 15 minutos. Si hace falta, se propone una valoración presencial.",
+        "ejemplo": "Mandanos 3 fotos y un médico te explica qué puede estar pasando",
+        "mide": "Formularios completos, cuántos pasan a valoración y tiempo de respuesta."
+      },
+      {
+        "tipo": "creador",
+        "nombre": "Un creador pregunta, el médico explica",
+        "canal": "Instagram y TikTok",
+        "para": "Llegar a hombres jóvenes desconfiados a través de alguien a quien ya escuchan.",
+        "como": "Un directo o una serie de preguntas difíciles al cirujano, siempre marcada como publicidad. El creador pregunta y el médico responde, sin testimonio de paciente, para cumplir las reglas sanitarias.",
+        "ejemplo": "Le hice al cirujano las 7 preguntas que nadie hace antes de un injerto",
+        "mide": "Mensajes y diagnósticos que llegan con el enlace del creador y valoraciones agendadas."
+      },
+      {
+        "tipo": "whatsapp",
+        "nombre": "Recuperar valoraciones dormidas",
+        "canal": "WhatsApp y email",
+        "para": "Recuperar a quienes se valoraron hace meses y no se operaron: ya te conocen y ya pagaste por conseguirlos.",
+        "como": "Tomamos las valoraciones de los últimos 6 a 24 meses y mandamos un mensaje personal ofreciendo una revisión de control. A quienes responden los llama alguien del equipo. Por tandas, para atender a todos.",
+        "ejemplo": "Hola Martín, hace un año viniste a valorarte con el Dr. Ruiz. ¿Querés que miremos cómo avanzó tu caída? Hay revisiones esta semana y la próxima.",
+        "mide": "Cuántos responden, revisiones agendadas y tratamientos retomados."
+      }
+    ],
+    "creadores": [
+      {
+        "nombre": "Dra. Claudia Bernárdez",
+        "usuario": "@drabernardez.derma",
+        "plataforma": "Instagram",
+        "url": "https://www.instagram.com/drabernardez.derma/",
+        "pais": "España",
+        "seguidores": "70 mil en Instagram",
+        "contenido": "Dermatóloga tricóloga. Explica la caída del pelo, el cuidado del cuero cabelludo y los tratamientos. Autora de un libro sobre el cuidado del cabello.",
+        "por_que": "Explica con calma y con ciencia, y eso le baja la ansiedad a quien está perdiendo pelo.",
+        "campana": "Modelo para el médico de la clínica: una serie de mitos y verdades del pelo en cámara, o un directo de preguntas sobre la caída en mujeres."
+      },
+      {
+        "nombre": "Dr. Sergio Vañó",
+        "usuario": "@sergiovanog",
+        "plataforma": "Instagram",
+        "url": "https://www.instagram.com/sergiovanog/",
+        "pais": "España",
+        "seguidores": "60 mil en Instagram",
+        "contenido": "Dermatólogo y tricólogo, referente en alopecia. Divulga con evidencia y desmiente mitos.",
+        "por_que": "Tiene autoridad médica y la usa para explicar con palabras simples.",
+        "campana": "Referencia de tono para el contenido del médico de la clínica, o invitado a una charla abierta sobre caída del pelo organizada por la clínica."
+      },
+      {
+        "nombre": "Dr. Ramon Grimalt",
+        "usuario": "@drramongrimalt",
+        "plataforma": "Instagram",
+        "url": "https://www.instagram.com/drramongrimalt/",
+        "pais": "España",
+        "seguidores": "113 mil en Instagram",
+        "contenido": "Dermatólogo y profesor universitario. Habla de alopecia y cosmética con un tono directo.",
+        "por_que": "Dice sin vueltas qué sirve y qué no, y la gente confía en quien no le vende humo.",
+        "campana": "Modelo para un formato en el que el médico de la clínica dice qué productos para la caída sirven y cuáles no. Atrae a quien ya probó de todo y está listo para consultar."
+      },
+      {
+        "nombre": "Dr. Gabriel Aedo",
+        "usuario": "@dermaedo",
+        "plataforma": "Instagram",
+        "url": "https://www.instagram.com/dermaedo/",
+        "pais": "Chile",
+        "seguidores": "1,5 M en Instagram",
+        "contenido": "Dermatólogo y tricólogo. Consejos cortos sobre piel y pelo, y respuestas a lo que se hace viral.",
+        "por_que": "Toma lo que está de moda y lo explica en segundos, así que sus vídeos se comparten mucho.",
+        "campana": "Para una clínica de Latinoamérica: un vídeo marcado como publicidad que responde un viral sobre caída del pelo, con el enlace al diagnóstico online de la clínica."
+      }
+    ]
+  },
+  "clinicas-esteticas": {
+    "dolores": [
+      {
+        "dolor": "Me comparan por precio con el centro de belleza que lo hace más barato.",
+        "porque": "Mucha gente no sabe que un tratamiento de medicina estética tiene que hacerlo un médico. Ve el mismo nombre a mitad de precio y elige por el número, sobre todo la gente joven.",
+        "como": "Contamos lo que la gente no sabe: quién puede tratarla, qué tiene que mostrar el centro y qué preguntar antes. En vídeos cortos con la médica, en Google y en la respuesta de WhatsApp. Quien entiende la diferencia deja de comparar solo por precio.",
+        "dato": "Según un informe de la Sociedad Española de Medicina Estética con Sigma Dos, el 44 % de quienes se hacen estos tratamientos no sabe que debe hacerlos un médico colegiado.",
+        "fuente": "https://www.vozpopuli.com/sanitatem/el-intrusismo-se-dispara-en-medicina-estetica-cerca-de-la-mitad-de-los-pacientes-no-sabe-quien-debe-tratarlos.html"
+      },
+      {
+        "dolor": "Lo que más vendo no lo puedo anunciar, y no sé cómo hacer publicidad sin meterme en problemas.",
+        "porque": "Los medicamentos con receta no se pueden anunciar al público, ni con descuentos ni con otro nombre. Tampoco se pueden prometer resultados, y las fotos de pacientes necesitan su consentimiento.",
+        "como": "Anunciamos lo que sí se puede: la consulta de valoración, el médico y el diagnóstico de la piel. El contenido habla de envejecimiento, manchas o calidad de piel sin nombrar medicamentos. Cada pieza se revisa antes de salir. Así podés anunciar todo el año sin miedo a una multa.",
+        "dato": "El Tribunal Superior de Justicia de Madrid confirmó una multa de 90.000 euros a una clínica estética que promocionaba un medicamento con receta en su web y en Facebook, con descuentos.",
+        "fuente": "https://economistjurist.es/breaking/multada-una-clinica-estetica-con-90-000-euros-por-publicitar-medicamentos-sujetos-a-prescripcion-medica"
+      },
+      {
+        "dolor": "Agendan la primera visita y no vienen. Ese hueco ya no lo recupero.",
+        "porque": "La cita se pidió por impulso, desde un anuncio o un vídeo, y nadie la confirmó ni le recordó a la persona por qué la había pedido.",
+        "como": "Cada cita recibe una confirmación por WhatsApp al agendarse, otra 48 horas antes y otra la mañana de la visita, con la dirección. Reprogramar es fácil con un mensaje y los huecos que se liberan se ofrecen a una lista de espera. Cada semana ves cuántos faltaron y de qué canal venían.",
+        "dato": "Entre el 12 % y el 19 % de las citas en clínicas privadas no se atienden, con un coste estimado de 2.500 a 7.500 euros al mes por centro (The Objective, 2025).",
+        "fuente": "https://theobjective.com/actualidad/2025-09-29/ausencias-citas-medicas-clinicas-privadas/"
+      },
+      {
+        "dolor": "Trabajo muy bien, pero en internet no se nota: tengo pocas reseñas.",
+        "porque": "Antes de pedir cita, la gente busca al médico en Google y lee opiniones. Los pacientes contentos no dejan reseña si nadie se lo pide en el momento justo.",
+        "como": "Después de cada visita sale un WhatsApp que pregunta cómo le fue y, si está contenta, le deja el enlace directo a la reseña de Google. Sin premios a cambio. Respondemos cada reseña, también las malas, y ordenamos la ficha de Google con fotos reales del centro y del equipo.",
+        "dato": "El 84 % de los pacientes revisa reseñas de otros pacientes al buscar especialista (Doctoralia, datos de México, 2026).",
+        "fuente": "https://expansion.mx/tecnologia/2026/07/29/doctoralia-resenas-pacientes-elegir-medico-confiables"
+      },
+      {
+        "dolor": "Vienen una vez y no vuelven, aunque el tratamiento necesita repetirse.",
+        "porque": "Muchos tratamientos se repiten cada pocos meses, pero nadie le avisa a la paciente cuándo le toca. Si no le escribís vos, se va con quien le escriba primero.",
+        "como": "Cada paciente queda anotada con su tratamiento y la fecha en que conviene revisarlo. Unas semanas antes recibe un WhatsApp personal para agendar su control. A quien no viene hace más de un año le llega un mensaje para volver a valorarse.",
+        "dato": null,
+        "fuente": null
+      }
+    ],
+    "campanas": [
+      {
+        "tipo": "google",
+        "nombre": "Búsquedas con intención",
+        "canal": "Google",
+        "para": "Aparecer cuando alguien de tu zona busca un médico estético o una solución concreta: manchas, ojeras o calidad de piel.",
+        "como": "Grupos de anuncios por problema y por zona, cada uno con su página y un botón de WhatsApp. Sin nombrar medicamentos con receta.",
+        "ejemplo": "Médicos estéticos colegiados en Málaga: primera valoración con diagnóstico de tu piel",
+        "mide": "Coste por cita agendada, cuántas asisten y cuánto gasta cada paciente que vino por Google."
+      },
+      {
+        "tipo": "video",
+        "nombre": "La médica responde",
+        "canal": "Reels y TikTok",
+        "para": "Generar confianza antes de la primera visita y diferenciarte del centro sin médico.",
+        "como": "Dos vídeos por semana con la médica en cámara: mitos, qué preguntar antes de tratarte, cómo se ve un resultado natural. Sin antes y después ni promesas. Los que funcionan se promocionan en tu zona.",
+        "ejemplo": "¿Por qué hay caras que se notan hechas y otras no? Lo que miro antes de tocar nada",
+        "mide": "Mensajes recibidos, citas que vienen de redes y cuánto del vídeo mira la gente."
+      },
+      {
+        "tipo": "resenas",
+        "nombre": "Reseñas después de cada visita",
+        "canal": "Google",
+        "para": "Que quien te busca vea muchas opiniones recientes y reales.",
+        "como": "Un mensaje 24 horas después de la visita: pregunta cómo le fue y deja el enlace directo. Si algo salió mal, primero lo atiende el equipo. Sin premios a cambio.",
+        "ejemplo": "La doctora me explicó todo sin prisa y el resultado es muy natural. Volveré.",
+        "mide": "Reseñas nuevas por mes, nota media y llamadas desde la ficha de Google."
+      },
+      {
+        "tipo": "creador",
+        "nombre": "Creadora de cuidado de la piel",
+        "canal": "Instagram y TikTok",
+        "para": "Llegar a gente de tu ciudad que ya sigue a alguien que le habla de piel.",
+        "como": "Contenido educativo junto a la médica, marcado como publicidad: la creadora pregunta lo que su audiencia quiere saber. Sin medicamentos con receta, sin antes y después y sin testimonio de paciente.",
+        "ejemplo": "Le pregunté a una médica estética cómo saber si quien te va a tratar es médico",
+        "mide": "Mensajes y citas que llegan con el enlace de la creadora."
+      },
+      {
+        "tipo": "whatsapp",
+        "nombre": "Recordatorio y vuelta",
+        "canal": "WhatsApp y email",
+        "para": "Que la paciente que ya vino vuelva cuando le toca y no se vaya a otro centro.",
+        "como": "Cada tratamiento tiene su plazo de revisión. Unas semanas antes sale un mensaje personal para agendar el control. A quien no viene hace más de 12 meses se le ofrece una nueva valoración.",
+        "ejemplo": "Hola Ana, pasaron 5 meses desde tu última visita con el Dr. Gómez. ¿Te reservamos un control? Hay lugar el martes y el jueves.",
+        "mide": "Cuántas responden, controles agendados y pacientes que vuelven en el año."
+      }
+    ],
+    "creadores": [
+      {
+        "nombre": "Dra. Leire Barrutia",
+        "usuario": "@dermisphere",
+        "plataforma": "Instagram",
+        "url": "https://www.instagram.com/dermisphere/",
+        "pais": "España",
+        "seguidores": "476 mil en Instagram",
+        "contenido": "Dermatóloga especializada en estética. Rutinas de piel y modas desmentidas.",
+        "por_que": "Traduce la dermatología a rutinas fáciles y la gente siente que le habla una médica que la entiende.",
+        "campana": "Modelo para una serie de rutinas y mitos con la médica de la clínica. Para una colaboración pagada conviene una creadora local de tamaño medio con un estilo parecido."
+      },
+      {
+        "nombre": "Dra. Ana Molina",
+        "usuario": "@dr.anamolina",
+        "plataforma": "Instagram",
+        "url": "https://www.instagram.com/dr.anamolina/",
+        "pais": "España",
+        "seguidores": "432 mil en Instagram",
+        "contenido": "Dermatóloga. Sale en tele y radio y tiene un podcast sobre piel.",
+        "por_que": "Su presencia en medios le da una credibilidad que se nota también en redes.",
+        "campana": "Modelo de formato: un vídeo largo o podcast mensual en el que la médica de la clínica responde preguntas, cortado después en piezas para redes."
+      },
+      {
+        "nombre": "Dra. María Marcos",
+        "usuario": "@dra.mariamarcos",
+        "plataforma": "Instagram",
+        "url": "https://www.instagram.com/dra.mariamarcos/",
+        "pais": "España",
+        "seguidores": "235 mil en Instagram",
+        "contenido": "Dermatóloga clínica y estética, especializada en manchas.",
+        "por_que": "Se concentró en un solo problema y es la referencia de quien lo sufre.",
+        "campana": "Modelo para que la clínica elija un problema estrella y haga una serie sobre él, como manchas en verano, con anuncios en la zona que llevan a una valoración."
+      },
+      {
+        "nombre": "Dr. Jorge Mercado",
+        "usuario": "@drjorgemercado",
+        "plataforma": "Instagram",
+        "url": "https://www.instagram.com/drjorgemercado/",
+        "pais": "España",
+        "seguidores": "68 mil en Instagram",
+        "contenido": "Médico estético. Defiende los resultados que no se notan y habla de envejecimiento.",
+        "por_que": "Responde al miedo número uno de la paciente, que se le note, con un mensaje claro y repetido.",
+        "campana": "Modelo para una campaña de resultado natural: vídeos en los que la médica de la clínica explica qué hace y qué no hace, sin antes y después ni promesas."
+      },
+      {
+        "nombre": "Dra. Marta Garay",
+        "usuario": "@dra.martagaray",
+        "plataforma": "Instagram",
+        "url": "https://www.instagram.com/dra.martagaray/",
+        "pais": "España",
+        "seguidores": "30 mil en Instagram",
+        "contenido": "Médica estética y nutricionista. Tratamientos poco invasivos y cuidado de la piel completo.",
+        "por_que": "Mezcla nutrición y estética, y atrae a quien quiere verse bien sin cambiar su cara.",
+        "campana": "Tamaño ideal para una colaboración: un directo sobre piel y alimentación con la médica de la clínica, marcado como publicidad."
+      },
+      {
+        "nombre": "Dra. Brenda Tello",
+        "usuario": "@brentello_derma",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@brentello_derma",
+        "pais": "México",
+        "seguidores": "1,5 M en TikTok",
+        "contenido": "Dermatóloga. Enseña a cuidar piel, pelo y uñas y analiza modas virales que pueden hacer daño.",
+        "por_que": "Reacciona rápido a lo que se hace viral y lo explica en lenguaje de todos los días.",
+        "campana": "Para una clínica de México: un vídeo marcado como publicidad que responde un viral de cuidado de la piel, con el enlace a la valoración de la clínica."
+      }
+    ]
+  }
+}

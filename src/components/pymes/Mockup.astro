@@ -1,0 +1,127 @@
+---
+/**
+ * Mockups de producto para las landings por nicho (29-dic, Philippe: «falta ilustrar muchísimo, se nota que es básico»).
+ * Fondo claro, piezas que parecen reales: un anuncio de Google, uno de Instagram, un WhatsApp, un email,
+ * una reseña, un vídeo de creador o una invitación a un evento. Cada campaña elige su tipo.
+ */
+export type TipoMockup = 'google' | 'instagram' | 'whatsapp' | 'email' | 'resenas' | 'creador' | 'video' | 'evento' | 'recurso';
+interface Props {
+  tipo: TipoMockup;
+  ejemplo: string;
+  marca: string;
+  url: string;
+  foto?: string;
+}
+const { tipo, ejemplo, marca, url, foto } = Astro.props;
+const inicial = marca.replace(/^Tu\s+/i, '').charAt(0).toUpperCase();
+---
+
+<div class="mockup relative overflow-hidden rounded-xl border border-line bg-surface p-4" aria-hidden="true">
+  {tipo === 'google' && (
+    <div class="rounded-lg bg-white p-4 shadow-sm">
+      <div class="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-[12px] text-ink-3">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <span class="truncate">{marca.replace(/^Tu\s+/i, '').toLowerCase()} cerca de mí</span>
+      </div>
+      <p class="mt-3 text-[11px] font-semibold text-ink">Patrocinado</p>
+      <p class="text-[11.5px] text-ink-3">{url}</p>
+      <p class="mt-1 text-[15px] leading-snug text-[#1a0dab]">{ejemplo}</p>
+      <p class="mt-1 text-[12px] leading-relaxed text-ink-2">Respuesta en minutos por WhatsApp. Pedí tu cita online.</p>
+    </div>
+  )}
+
+  {tipo === 'instagram' && (
+    <div class="mx-auto max-w-[260px] overflow-hidden rounded-lg bg-white shadow-sm">
+      <div class="flex items-center gap-2 px-3 py-2">
+        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-[11px] font-semibold text-white">{inicial}</span>
+        <span class="text-[12px] font-semibold text-ink">{marca}</span>
+        <span class="ml-auto text-[10.5px] text-ink-3">Publicidad</span>
+      </div>
+      {foto ? <img src={foto} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover" /> : <div class="aspect-[4/3] w-full bg-gradient-to-br from-accent-soft to-accent" />}
+      <div class="flex items-center justify-between bg-surface-2 px-3 py-2 text-[12px] font-semibold text-accent-deep">
+        Más información <span aria-hidden="true">›</span>
+      </div>
+      <p class="px-3 py-2 text-[12px] leading-relaxed text-ink"><span class="font-semibold">{marca}</span> {ejemplo}</p>
+    </div>
+  )}
+
+  {tipo === 'whatsapp' && (
+    <div class="mx-auto max-w-[280px] rounded-lg bg-[#efeae2] p-3 shadow-sm">
+      <div class="mb-2 flex items-center gap-2 border-b border-black/5 pb-2">
+        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#25d366] text-[11px] font-semibold text-white">{inicial}</span>
+        <span class="text-[12px] font-semibold text-ink">{marca}</span>
+        <span class="ml-auto text-[10.5px] text-[#25a35a]">en línea</span>
+      </div>
+      <p class="ml-auto w-fit max-w-[90%] rounded-lg rounded-tr-sm bg-[#d9fdd3] px-3 py-2 text-[12.5px] leading-relaxed text-ink shadow-sm">
+        {ejemplo}
+        <span class="ml-2 align-bottom text-[10px] text-ink-3">10:02 ✓✓</span>
+      </p>
+    </div>
+  )}
+
+  {tipo === 'email' && (
+    <div class="rounded-lg bg-white shadow-sm">
+      <div class="flex items-center gap-2 border-b border-line px-4 py-2.5">
+        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-[12px] font-semibold text-white">{inicial}</span>
+        <div class="min-w-0">
+          <p class="text-[12px] font-semibold text-ink">{marca}</p>
+          <p class="truncate text-[11px] text-ink-3">para mí</p>
+        </div>
+        <span class="ml-auto text-[10.5px] text-ink-3">09:30</span>
+      </div>
+      <p class="px-4 pt-3 text-[13.5px] font-semibold leading-snug text-ink">{ejemplo}</p>
+      <div class="space-y-1.5 px-4 pb-4 pt-2">
+        <span class="block h-1.5 w-full rounded bg-line"></span>
+        <span class="block h-1.5 w-4/5 rounded bg-line"></span>
+        <span class="mt-3 inline-block rounded-full bg-ink px-3 py-1 text-[11px] font-medium text-white">Reservar</span>
+      </div>
+    </div>
+  )}
+
+  {tipo === 'resenas' && (
+    <div class="rounded-lg bg-white p-4 shadow-sm">
+      <div class="flex items-center gap-2">
+        <span class="text-[26px] font-semibold leading-none text-ink">4,9</span>
+        <span class="text-[15px] tracking-[2px] text-[#fbbc04]">★★★★★</span>
+      </div>
+      <p class="mt-0.5 text-[11px] text-ink-3">Reseñas de Google · ejemplo</p>
+      <div class="mt-3 rounded-lg bg-surface p-3">
+        <p class="text-[11px] tracking-[1.5px] text-[#fbbc04]">★★★★★</p>
+        <p class="mt-1 text-[12.5px] leading-relaxed text-ink">{ejemplo}</p>
+      </div>
+    </div>
+  )}
+
+  {(tipo === 'creador' || tipo === 'video') && (
+    <div class="relative mx-auto aspect-[9/13] max-w-[200px] overflow-hidden rounded-xl bg-ink shadow-sm">
+      {foto && <img src={foto} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-80" />}
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+      <span class="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink">
+        <svg class="ml-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+      <div class="absolute inset-x-0 bottom-0 p-3">
+        <p class="text-[11px] font-semibold text-white">{tipo === 'video' ? `Reel de ${marca.replace(/^Tu\s+/i, 'tu ')}` : `@creador · con ${marca.replace(/^Tu\s+/i, 'tu ')}`}</p>
+        <p class="mt-1 text-[12px] leading-snug text-white/90">{ejemplo}</p>
+      </div>
+    </div>
+  )}
+
+  {(tipo === 'evento' || tipo === 'recurso') && (
+    <div class="rounded-lg bg-white p-4 shadow-sm">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-lg bg-surface-2 text-accent-deep">
+          {tipo === 'evento' ? (
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+          ) : (
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h4" /></svg>
+          )}
+        </span>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">{tipo === 'evento' ? 'Invitación' : 'Gratis'}</p>
+          <p class="text-[13.5px] font-semibold leading-snug text-ink">{ejemplo}</p>
+        </div>
+      </div>
+      <span class="mt-4 inline-block rounded-full bg-ink px-3 py-1 text-[11px] font-medium text-white">{tipo === 'evento' ? 'Reservar mi lugar' : 'Descargar'}</span>
+    </div>
+  )}
+</div>

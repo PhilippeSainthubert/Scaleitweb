@@ -1,0 +1,86 @@
+---
+/**
+ * «¿Cuántos clientes se te escapan?» (idea de las agencias de referencia: la cuenta de coste por cliente final).
+ * La persona pone sus números; los valores de partida son solo un punto de inicio y se dice.
+ */
+interface Props {
+  clientes: string;
+  consultas: number;
+  conversion: number;
+  valor: number;
+  moneda?: string;
+}
+const { clientes, consultas, conversion, valor, moneda = '€' } = Astro.props;
+---
+
+<section class="border-t border-line py-20 sm:py-28">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12 lg:items-center">
+    <div class="lg:col-span-5" data-revelar>
+      <p class="eyebrow">Hacé la cuenta</p>
+      <h2 class="display-lg mt-4 text-balance">¿Cuántos {clientes} se te escapan cada mes?</h2>
+      <p class="lede mt-5">Poné tus números. La mayoría de los negocios pierde clientes entre la primera consulta y la cita, casi siempre porque nadie contestó a tiempo o nadie volvió a escribir.</p>
+      <p class="mt-4 text-[13px] text-ink-3">Los valores de partida son solo un ejemplo. Cambialos por los tuyos.</p>
+    </div>
+
+    <div class="lg:col-span-7" data-revelar>
+      <div class="calc rounded-2xl border border-line bg-white p-6 shadow-md sm:p-8" data-moneda={moneda}>
+        <div class="grid gap-6 sm:grid-cols-3">
+          <label class="block">
+            <span class="text-[13px] font-medium text-ink">Consultas por mes</span>
+            <input type="number" min="1" step="1" value={consultas} data-k="consultas" class="mt-2 w-full rounded-lg border border-line-2 px-3 py-2.5 text-[16px] font-semibold text-ink focus:border-accent focus:outline-none" />
+          </label>
+          <label class="block">
+            <span class="text-[13px] font-medium text-ink">% que hoy termina en {clientes === 'compradores' ? 'venta' : 'cita'}</span>
+            <input type="number" min="1" max="100" step="1" value={conversion} data-k="conversion" class="mt-2 w-full rounded-lg border border-line-2 px-3 py-2.5 text-[16px] font-semibold text-ink focus:border-accent focus:outline-none" />
+          </label>
+          <label class="block">
+            <span class="text-[13px] font-medium text-ink">Lo que deja un cliente ({moneda})</span>
+            <input type="number" min="1" step="10" value={valor} data-k="valor" class="mt-2 w-full rounded-lg border border-line-2 px-3 py-2.5 text-[16px] font-semibold text-ink focus:border-accent focus:outline-none" />
+          </label>
+        </div>
+
+        <div class="mt-6">
+          <div class="flex items-baseline justify-between text-[13px]">
+            <span class="font-medium text-ink">Si mejorás cuántos reservan en</span>
+            <span class="font-semibold text-accent"><span data-o="mejora">10</span> puntos</span>
+          </div>
+          <input type="range" min="5" max="30" step="5" value="10" data-k="mejora" class="mt-3 w-full accent-[#2f5cff]" />
+        </div>
+
+        <div class="mt-7 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-xl bg-surface p-4">
+            <p class="text-[12px] text-ink-3">Hoy</p>
+            <p class="mt-1 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-ink"><span data-o="hoy">0</span> {clientes}</p>
+          </div>
+          <div class="rounded-xl bg-surface p-4">
+            <p class="text-[12px] text-ink-3">Con la mejora</p>
+            <p class="mt-1 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-ink"><span data-o="despues">0</span> {clientes}</p>
+          </div>
+          <div class="rounded-xl bg-[#ecf8f2] p-4">
+            <p class="text-[12px] text-positive">Más por mes</p>
+            <p class="mt-1 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-positive" data-o="extra">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const fmt = (n: number, m: string) => `${Math.round(n).toLocaleString('es-ES')} ${m}`;
+  document.querySelectorAll<HTMLElement>('.calc').forEach((c) => {
+    const m = c.dataset.moneda || '€';
+    const v = (k: string) => Number((c.querySelector(`[data-k="${k}"]`) as HTMLInputElement).value) || 0;
+    const o = (k: string, t: string) => { const el = c.querySelector(`[data-o="${k}"]`); if (el) el.textContent = t; };
+    const calc = () => {
+      const q = v('consultas'), conv = Math.min(100, v('conversion')), val = v('valor'), mej = v('mejora');
+      const hoy = (q * conv) / 100, despues = (q * Math.min(100, conv + mej)) / 100;
+      o('mejora', String(mej));
+      o('hoy', String(Math.round(hoy)));
+      o('despues', String(Math.round(despues)));
+      o('extra', fmt((despues - hoy) * val, m));
+    };
+    c.querySelectorAll('input').forEach((i) => i.addEventListener('input', calc));
+    calc();
+  });
+</script>

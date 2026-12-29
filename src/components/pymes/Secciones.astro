@@ -13,11 +13,18 @@ interface Props {
   /** Cómo se llama el cliente final en este negocio: clientes, pacientes, compradores, alumnos. */
   clientes?: string;
   foto?: { src: string; alt: string };
+  /** En las landings de nicho los dolores van en su propia sección (PorQue), con causa y solución. */
+  sinDolores?: boolean;
+  /** En las landings de nicho los pasos van en su propia sección (Primeros14), con días. */
+  sinPasos?: boolean;
+  /** En las landings de nicho los canales van en DondeTeEncuentran, con mockups. */
+  sinCanales?: boolean;
 }
-const { dolores, tareas, clientes = 'clientes', foto } = Astro.props;
+const { dolores, tareas, clientes = 'clientes', foto, sinDolores = false, sinPasos = false, sinCanales = false } = Astro.props;
 ---
 
 <!-- ¿Te pasa esto? -->
+{!sinDolores && (
 <section class="py-20 sm:py-28">
   <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-12 lg:gap-10">
     <div class="lg:col-span-5" data-revelar>
@@ -37,6 +44,7 @@ const { dolores, tareas, clientes = 'clientes', foto } = Astro.props;
     </ul>
   </div>
 </section>
+)}
 
 <!-- Qué hacemos -->
 <section id="que-hacemos" class="border-t border-line bg-surface py-20 sm:py-28">
@@ -69,6 +77,7 @@ const { dolores, tareas, clientes = 'clientes', foto } = Astro.props;
 </section>
 
 <!-- Canales -->
+{!sinCanales && (
 <section class="border-t border-line py-20 sm:py-24">
   <div class="mx-auto max-w-6xl px-6 text-center" data-revelar>
     <p class="eyebrow">Los canales</p>
@@ -83,8 +92,10 @@ const { dolores, tareas, clientes = 'clientes', foto } = Astro.props;
     </p>
   </div>
 </section>
+)}
 
 <!-- Cómo empezamos -->
+{!sinPasos && (
 <section class="border-t border-line bg-surface py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-6">
     <div class="max-w-2xl" data-revelar>
@@ -102,6 +113,7 @@ const { dolores, tareas, clientes = 'clientes', foto } = Astro.props;
     </ol>
   </div>
 </section>
+)}
 
 <!-- Quiénes somos -->
 <section class="border-t border-line py-20 sm:py-28">

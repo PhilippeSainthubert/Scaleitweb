@@ -1,0 +1,59 @@
+---
+/**
+ * «Creadores que ya funcionan en tu sector»: ejemplos públicos y verificados de divulgadores del nicho,
+ * con el tipo de campaña que haríamos con alguien así. No trabajan con Scale It y se dice claro.
+ * Sin fotos de ellos: solo nombre, usuario y enlace a su perfil.
+ */
+interface Creador { nombre: string; usuario: string; plataforma: string; url: string; pais: string; seguidores?: string | null; contenido: string; por_que: string; campana: string }
+interface Props { creadores: Creador[]; nombre: string }
+const { creadores, nombre } = Astro.props;
+const COLORES: Record<string, string> = {
+  Instagram: 'from-[#f58529] via-[#dd2a7b] to-[#8134af]',
+  TikTok: 'from-[#111] via-[#25f4ee] to-[#fe2c55]',
+  YouTube: 'from-[#ff0000] to-[#b20710]',
+  LinkedIn: 'from-[#0a66c2] to-[#004182]',
+};
+const color = (p: string) => COLORES[Object.keys(COLORES).find((k) => p.toLowerCase().includes(k.toLowerCase())) || ''] || 'from-accent to-accent-deep';
+const iniciales = (n: string) => n.replace(/^(Dra?\.|Dr\.)\s*/i, '').split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+---
+
+<section id="creadores" class="border-t border-line bg-surface py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7" data-revelar>
+        <p class="eyebrow">Creadores de contenido</p>
+        <h2 class="display-lg mt-4 text-balance">Lo que ya funciona en tu sector</h2>
+        <p class="lede mt-5">Estos creadores explican {nombre.toLowerCase() === 'inmobiliarias y promotoras' ? 'el mercado inmobiliario' : 'temas de tu sector'} y la gente les cree. Así trabajaríamos con creadores como ellos para que hablen de tu negocio en tu ciudad.</p>
+      </div>
+      <p class="text-[13px] leading-relaxed text-ink-3 lg:col-span-5" data-revelar>Son ejemplos públicos para que veas qué tipo de contenido funciona. No trabajan con Scale It ni recomiendan nuestros servicios.</p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-revelar-grupo>
+      {creadores.map((c) => (
+        <article class="flex flex-col rounded-2xl border border-line bg-white p-6">
+          <div class="flex items-center gap-3">
+            <span class:list={['flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br p-[2px]', color(c.plataforma)]}>
+              <span class="flex h-full w-full items-center justify-center rounded-full bg-white text-[14px] font-semibold text-ink">{iniciales(c.nombre)}</span>
+            </span>
+            <div class="min-w-0">
+              <p class="truncate text-[15.5px] font-semibold text-ink">{c.nombre}</p>
+              <a href={c.url} target="_blank" rel="noopener nofollow" class="truncate text-[13px] text-accent underline-offset-2 hover:underline">{c.usuario}</a>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2 text-[11.5px]">
+            <span class="rounded-full border border-line px-2.5 py-0.5 text-ink-2">{c.plataforma}</span>
+            <span class="rounded-full border border-line px-2.5 py-0.5 text-ink-2">{c.pais}</span>
+            {c.seguidores && <span class="rounded-full border border-line px-2.5 py-0.5 text-ink-2">{c.seguidores}</span>}
+          </div>
+          <p class="mt-4 text-[14.5px] leading-relaxed text-ink-2">{c.contenido}</p>
+          <p class="mt-2 text-[14px] leading-relaxed text-ink-2"><span class="font-medium text-ink">Por qué funciona: </span>{c.por_que}</p>
+          <div class="mt-auto pt-5">
+            <div class="rounded-xl bg-surface-2/70 p-4 text-[13.5px] leading-relaxed text-ink">
+              <span class="font-semibold">Campaña que haríamos: </span>{c.campana}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

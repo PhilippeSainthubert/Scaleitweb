@@ -1,0 +1,73 @@
+---
+/**
+ * Dos ideas de las agencias de referencia en una sección:
+ * 1) el anuncio que no conviene frente al que sí (en sectores regulados, además, el que cumple las normas);
+ * 2) el informe típico de una agencia (clics) frente al nuestro (consultas, citas y ventas).
+ */
+interface Anuncio { titulo: string; texto: string }
+interface Props {
+  clientes: string;
+  marca: string;
+  mal: Anuncio & { porque: string };
+  bien: Anuncio & { porque: string };
+  norma?: string;
+}
+const { clientes, marca, mal, bien, norma } = Astro.props;
+---
+
+<section class="border-t border-line bg-surface py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-2xl" data-revelar>
+      <p class="eyebrow">La diferencia está en los detalles</p>
+      <h2 class="display-lg mt-4 text-balance">El mismo presupuesto, otro resultado</h2>
+      {norma && <p class="lede mt-5">{norma}</p>}
+    </div>
+
+    <!-- Anuncio malo frente a bueno -->
+    <div class="mt-12 grid gap-5 md:grid-cols-2" data-revelar-grupo>
+      {[{ a: mal, ok: false }, { a: bien, ok: true }].map(({ a, ok }) => (
+        <div class:list={['rounded-2xl border bg-white p-6', ok ? 'border-[#bfe6d2]' : 'border-[#f5c9bb]']}>
+          <div class="flex items-center gap-2">
+            <span class:list={['flex h-6 w-6 items-center justify-center rounded-full text-[13px] font-bold text-white', ok ? 'bg-positive' : 'bg-[#d1491f]']}>{ok ? '✓' : '✕'}</span>
+            <span class:list={['text-[13px] font-semibold', ok ? 'text-positive' : 'text-[#d1491f]']}>{ok ? 'Lo que hacemos' : 'Lo que vemos todos los días'}</span>
+          </div>
+          <div class:list={['relative mt-4 rounded-xl border border-line p-4', ok ? 'bg-white' : 'bg-surface']}>
+            <div class="flex items-center gap-2">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-[10px] font-semibold text-white">{marca.replace(/^Tu\s+/i, '').charAt(0).toUpperCase()}</span>
+              <span class="text-[12px] font-semibold text-ink">{marca}</span>
+              <span class="ml-auto text-[10.5px] text-ink-3">Publicidad</span>
+            </div>
+            <p class:list={['mt-3 text-[17px] font-semibold leading-snug tracking-[-0.01em]', ok ? 'text-ink' : 'text-ink-2 line-through decoration-[#d1491f]/60 decoration-2']}>{a.titulo}</p>
+            <p class="mt-1.5 text-[13.5px] leading-relaxed text-ink-2">{a.texto}</p>
+          </div>
+          <p class="mt-4 text-[14px] leading-relaxed text-ink-2">{a.porque}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Informe típico frente al nuestro -->
+    <div class="mt-6 grid gap-5 md:grid-cols-2" data-revelar-grupo>
+      <div class="rounded-2xl border border-line bg-white p-6">
+        <p class="text-[13px] font-semibold text-ink-3">El informe típico de una agencia</p>
+        <div class="mt-4 space-y-2.5">
+          {[['Impresiones', '48.210'], ['Clics', '1.304'], ['Me gusta', '612'], ['Alcance', '21.900']].map(([k, val]) => (
+            <div class="flex items-center justify-between rounded-lg bg-surface px-4 py-2.5 text-[14px]"><span class="text-ink-2">{k}</span><span class="font-semibold text-ink-2">{val}</span></div>
+          ))}
+        </div>
+        <p class="mt-4 text-[14px] leading-relaxed text-ink-2">Muchos números y ninguna respuesta a lo único que importa: ¿cuántos {clientes} nuevos tuviste?</p>
+      </div>
+      <div class="rounded-2xl border border-[#bfe6d2] bg-white p-6">
+        <p class="text-[13px] font-semibold text-positive">El informe que te mandamos cada lunes</p>
+        <div class="mt-4 space-y-2.5">
+          {[['Consultas', '93', 'w-full'], ['Contestadas en menos de 5 min', '91', 'w-[97%]'], ['Citas reservadas', '34', 'w-[37%]'], [clientes === 'compradores' ? 'Ventas' : 'Ventas cerradas', '19', 'w-[20%]']].map(([k, val, w]) => (
+            <div class="rounded-lg bg-surface px-4 py-2.5 text-[14px]">
+              <div class="flex items-center justify-between"><span class="text-ink">{k}</span><span class="font-semibold text-ink">{val}</span></div>
+              <div class="mt-1.5 h-1.5 rounded-full bg-white"><div class:list={['h-1.5 rounded-full bg-positive', w]}></div></div>
+            </div>
+          ))}
+        </div>
+        <p class="mt-4 text-[14px] leading-relaxed text-ink-2">De cada consulta sabés de dónde vino, si se contestó y si terminó en venta. Cifras de ejemplo.</p>
+      </div>
+    </div>
+  </div>
+</section>

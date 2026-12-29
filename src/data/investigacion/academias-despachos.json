@@ -1,0 +1,288 @@
+{
+  "academias": {
+    "dolores": [
+      {
+        "dolor": "Cada vez me escribe menos gente y la publicidad me sale más cara.",
+        "porque": "La gente ya no busca academia de inglés y listo: hace preguntas concretas, compara programas y también le pregunta a la IA. Los anuncios genéricos compiten con todos y cada clic cuesta más. Mientras tanto, crecen los que llegan buscando el nombre del centro, y eso solo pasa si te conocen.",
+        "como": "Dejamos de pagar por búsquedas genéricas. Armamos anuncios y páginas para búsquedas concretas, como preparar el B2 en 3 meses en Valencia o academia de Policía Nacional en Sevilla. Escribimos las respuestas a lo que tus alumnos le preguntan a Google y a ChatGPT. Y trabajamos tu nombre con reseñas, tu perfil de Google y vídeos, para que te busquen a vos directamente.",
+        "dato": "En las XI Jornadas de Emagister (noviembre de 2026): las búsquedas de formación en Google bajaron un 13 %, y los contactos que llegan buscando el nombre del centro pasaron del 12,5 % en 2023 al 20 % en 2026.",
+        "fuente": "https://ecosistemastartup.com/?p=133819"
+      },
+      {
+        "dolor": "Me piden información y después no contestan más.",
+        "porque": "El interesado escribe en caliente y la respuesta llega horas después, con un PDF de precios igual para todos. Muchos centros no atienden por WhatsApp y casi ninguno manda un segundo mensaje. Ese interesado se anota en el primero que le contestó bien.",
+        "como": "Contestamos en minutos por WhatsApp con tres preguntas simples: qué quiere lograr, qué nivel tiene y en qué horario puede. Le ofrecemos una clase de prueba o un test de nivel, con recordatorio el día antes. Si no se anota, recibe 3 o 4 mensajes útiles en dos semanas. Vos ves a cada interesado y en qué paso está.",
+        "dato": "En un análisis de 45 centros de formación en España, el 67,4 % no usa WhatsApp para responder y solo el 24,4 % tiene un seguimiento planificado de los interesados.",
+        "fuente": "https://www.cyberclick.es/informe-brecha-de-conversion-en-centros-educativos-2026"
+      },
+      {
+        "dolor": "En septiembre se llena y en verano se vacía. Los meses flojos me matan.",
+        "porque": "Las matrículas se juntan al empezar el curso y cuando salen las convocatorias. Las familias pagan clases unos nueve meses al año y el resto del tiempo no hay nada que ofrecerles. Casi nadie vende intensivos ni reserva plaza con tiempo.",
+        "como": "Armamos un calendario anual de campañas: preinscripción con plaza guardada en mayo y junio, intensivos de verano, refuerzo de enero y una campaña cada vez que sale una convocatoria. Les escribimos primero a los alumnos y familias de años anteriores. Así los meses flojos tienen su propia oferta.",
+        "dato": "El 47 % de los hogares con escolares paga clases particulares: en el curso 2023/24 gastaron 2.782 millones de euros y pagaron casi 9 meses de media (EsadeEcPol con datos del INE).",
+        "fuente": "https://www.esade.edu/ecpol/wp-content/uploads/2026/06/Shadow_III_Brief.pdf"
+      },
+      {
+        "dolor": "Un profe por Zoom o un curso online de 20 euros se me lleva los alumnos.",
+        "porque": "Si desde afuera tu academia se ve igual que cualquier curso online, el alumno compara solo el precio. Lo que vos tenés y ellos no (grupos chicos, seguimiento, simulacros, clases presenciales, resultados) nadie lo cuenta.",
+        "como": "Grabamos vídeos cortos con tus profes explicando cómo trabajan. Mostramos resultados reales, como aprobados o niveles alcanzados, siempre con permiso del alumno. Armamos una página que compara qué incluye tu curso frente a uno online. Y ofrecemos una clase de prueba para que sienta la diferencia antes de pagar.",
+        "dato": "La asociación de centros de idiomas de la Comunidad Valenciana, con más de 55 centros, pidió medidas contra los cursos online dados por personas sin titulación ni garantías.",
+        "fuente": "https://alicanteplaza.es/alicanteplaza/loscentrosdeidiomasvalencianosreclamanmedidascontraelintrusismodigital"
+      },
+      {
+        "dolor": "Vivo del boca a boca y no sé cómo hacer que crezca.",
+        "porque": "El boca a boca no se acelera si no lo pedís. Los padres y los opositores comparan antes de llamar, y si tenés pocas reseñas en Google, el centro que tiene más te gana aunque enseñe peor.",
+        "como": "Pedimos la reseña por WhatsApp en los mejores momentos: cuando alguien aprueba, cuando sube de nivel y al cerrar el trimestre, con el enlace directo. Respondemos todas las reseñas. Y armamos un plan para que cada alumno traiga a un amigo, con un beneficio claro para los dos.",
+        "dato": "El 89 % de los consumidores en España consulta reseñas online antes de comprar (Skeepers, 2025; compras en general).",
+        "fuente": "https://www.esdiario.com/economia/250310/154547/90-ciento-espanoles-leen-resenas-online-comprar.html"
+      }
+    ],
+    "campanas": [
+      {
+        "tipo": "google",
+        "nombre": "Búsquedas con intención",
+        "canal": "Google",
+        "para": "Aparecer justo cuando alguien busca academia en tu ciudad y para su objetivo concreto.",
+        "como": "Un grupo de anuncios por curso y ciudad, cada uno con su página: qué incluye, horarios, precio orientativo y un botón de WhatsApp para pedir clase de prueba.",
+        "ejemplo": "Oposiciones a Policía Nacional en Sevilla: grupos de 12 y simulacro cada semana",
+        "mide": "Coste por interesado, cuántos agendan la clase de prueba y matrículas por cada euro invertido."
+      },
+      {
+        "tipo": "recurso",
+        "nombre": "Test de nivel o simulacro gratis",
+        "canal": "Instagram, web y WhatsApp",
+        "para": "Darle al interesado algo útil antes de pedirle que pague, y saber su nivel para ofrecerle el grupo justo.",
+        "como": "Un test de 10 minutos (idiomas) o un simulacro corto del examen (oposiciones, selectividad). El resultado llega por WhatsApp con una recomendación de grupo y una invitación a la clase de prueba.",
+        "ejemplo": "¿Tenés nivel para el B2? Hacé el test en 10 minutos",
+        "mide": "Tests completados, cuántos piden la clase de prueba y matrículas."
+      },
+      {
+        "tipo": "creador",
+        "nombre": "Vídeos cortos con tus profes y con creadores",
+        "canal": "TikTok, Reels y Shorts",
+        "para": "Que te conozcan antes de necesitarte y que el alumno confíe en tus profes antes de la primera clase.",
+        "como": "Tres vídeos por semana: el error típico del examen, un truco para recordar algo y una pregunta real resuelta en un minuto. Una vez por trimestre, un vídeo con un creador del tema y el enlace al test de nivel.",
+        "ejemplo": "El error que te baja medio punto en el writing del B2",
+        "mide": "Reproducciones en tu zona, mensajes recibidos y matrículas que vienen de los vídeos."
+      },
+      {
+        "tipo": "whatsapp",
+        "nombre": "Vuelta de antiguos alumnos",
+        "canal": "WhatsApp y email",
+        "para": "Llenar grupos con gente que ya te conoce: es la venta más barata que tenés.",
+        "como": "Ordenamos la lista de alumnos y familias de años anteriores y les escribimos antes de abrir la matrícula general, con plaza reservada y fecha límite. Mensajes personales, sin cadenas masivas.",
+        "ejemplo": "Hola Laura, el año pasado Lucas hizo refuerzo de mates con nosotros. Abrimos los grupos de septiembre y le guardamos plaza hasta el 15 de julio. ¿Te la reservo?",
+        "mide": "Respuestas, plazas reservadas y matrículas de antiguos alumnos."
+      },
+      {
+        "tipo": "evento",
+        "nombre": "Campaña de temporada con clase abierta",
+        "canal": "Instagram, email y WhatsApp",
+        "para": "Aprovechar los picos del año: la convocatoria, la vuelta al cole, enero y el verano.",
+        "como": "Cuando sale la convocatoria o arranca la temporada, hacemos una clase abierta gratis, presencial u online, con inscripción previa. Los anotados reciben recordatorios y, al terminar, una oferta con plazo corto.",
+        "ejemplo": "Salió la convocatoria: el jueves te mostramos cómo organizar los próximos nueve meses",
+        "mide": "Inscriptos, asistentes y cuántos se matriculan la semana siguiente."
+      }
+    ],
+    "creadores": [
+      {
+        "nombre": "María G. Durán",
+        "usuario": "@mariaspeaksenglish",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@mariaspeaksenglish",
+        "pais": "España",
+        "seguidores": "1,1 M en TikTok",
+        "contenido": "Trucos cortos de inglés para el día a día y preparación del B2 y el C1.",
+        "por_que": "Le habla a la vergüenza de hablar inglés con frases que se pueden usar al día siguiente.",
+        "campana": "Para una academia de idiomas: un vídeo en conjunto con las 3 frases que más se piden en el speaking del B2, con el enlace al test de nivel de la academia."
+      },
+      {
+        "nombre": "Paula Mateos",
+        "usuario": "@PaulaMateos",
+        "plataforma": "YouTube",
+        "url": "https://www.youtube.com/@PaulaMateos",
+        "pais": "España",
+        "seguidores": "43 mil en YouTube",
+        "contenido": "Técnicas de estudio para oposiciones. Es funcionaria y sacó la primera plaza en su oposición.",
+        "por_que": "El opositor le cree a quien ya aprobó, y ella cuenta cómo lo hizo.",
+        "campana": "Para una academia de oposiciones: un directo sobre cómo organizar el temario cuando sale la convocatoria, con inscripción a una clase de prueba."
+      },
+      {
+        "nombre": "María Llagunes",
+        "usuario": "@maria.llagunes",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@maria.llagunes",
+        "pais": "España",
+        "seguidores": "32 mil en TikTok",
+        "contenido": "Su método para estudiar oposiciones: leyes escritas a mano, esquemas, colores y repaso de memoria.",
+        "por_que": "Muestra un método concreto que cualquier opositor puede copiar esa misma tarde.",
+        "campana": "Para una academia de oposiciones: una serie sobre un día de estudio con alumnos reales de la academia y un simulacro gratis al final."
+      },
+      {
+        "nombre": "Julio José Moyano",
+        "usuario": "@jj.matematicas",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@jj.matematicas",
+        "pais": "España",
+        "seguidores": "66 mil en TikTok",
+        "contenido": "Matemáticas con ejemplos de la vida diaria, como la letra del DNI, y temas útiles para selectividad.",
+        "por_que": "Hace que las mates se entiendan con cosas que el alumno ya conoce.",
+        "campana": "Para una academia de refuerzo: ejercicios de selectividad resueltos en 60 segundos durante mayo, con el enlace al intensivo de junio."
+      },
+      {
+        "nombre": "Andrés en Inglés",
+        "usuario": "@andreseningles",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@andreseningles",
+        "pais": "Colombia",
+        "seguidores": "2,5 M en TikTok",
+        "contenido": "Inglés práctico explicado en español. Ofrece un test de nivel gratis como primer paso.",
+        "por_que": "Convierte a quien mira un vídeo en alguien que hace el test y deja sus datos.",
+        "campana": "La misma fórmula para una academia: vídeos cortos que terminan en un test de nivel gratis y una clase de prueba por WhatsApp."
+      }
+    ]
+  },
+  "despachos": {
+    "dolores": [
+      {
+        "dolor": "Casi todos mis clientes llegan por recomendación y no sé cómo conseguir más.",
+        "porque": "La recomendación depende de cuánta gente te conoce, y eso no crece solo. Cuando alguien no tiene a quién preguntar, busca en Google o en redes y encuentra a otro. En extranjería, además, la gente desconfía de lo que ve en redes porque circulan perfiles falsos de abogados.",
+        "como": "Hacemos que te encuentren cuando no hay recomendación: perfil de Google con reseñas, una página por servicio y ciudad, y vídeos que responden las dudas más comunes con tu cara y tu número de colegiado. Y ordenamos la recomendación: al cerrar cada caso, un mensaje que pide reseña.",
+        "dato": "Según un informe de Clio citado por la Abogacía Española, cuando necesitan un abogado el 62 % de los clientes pide recomendación a amigos o familiares.",
+        "fuente": "https://www.abogacia.es/publicaciones/blogs/blog-comunicacion-y-marketing-juridicos/cinco-razones-por-las-que-tu-despacho-no-esta-recibiendo-recomendaciones/"
+      },
+      {
+        "dolor": "Me escriben, contesto al día siguiente y ya contrataron a otro.",
+        "porque": "El abogado está en el juzgado o con un cliente y nadie atiende el WhatsApp, el correo ni el formulario. El que tiene un problema urgente le escribe a tres despachos y se queda con el primero que responde.",
+        "como": "Contestamos en minutos por WhatsApp con preguntas de filtro: tema, urgencia y ciudad. Si el caso encaja, agendamos la primera consulta en tu calendario y mandamos un recordatorio. Recibís el caso ya ordenado y no perdés tiempo con lo que no es para tu despacho.",
+        "dato": "En una prueba con falsos clientes hecha en Estados Unidos en 2024, el 67 % de los despachos no respondió los correos y el 48 % no atendió ni devolvió las llamadas.",
+        "fuente": "https://abovethelaw.com/2024/10/law-firms-failing-at-the-single-most-basic-lawyering-task/"
+      },
+      {
+        "dolor": "La consulta gratis se me llena de gente que no contrata.",
+        "porque": "Gratis atrae a curiosos y a quien quiere una opinión para ir a otro lado. Nadie filtra antes, y después de la consulta no hay un siguiente paso claro: ni presupuesto por escrito, ni plazo, ni seguimiento.",
+        "como": "Ponemos un filtro previo por WhatsApp. Proponemos una primera consulta corta con un precio que se descuenta de los honorarios si contrata. Mandás el presupuesto por escrito en 24 horas y nosotros hacemos el seguimiento a los 3 y a los 7 días.",
+        "dato": null,
+        "fuente": null
+      },
+      {
+        "dolor": "No sé qué puedo publicar sin meterme en un lío con el Colegio.",
+        "porque": "La publicidad de la abogacía tiene reglas: no se pueden prometer resultados ni porcentajes de éxito, ni incitar al pleito. Para citar a un cliente hace falta su autorización escrita. Y el responsable sos vos, aunque la pieza la haga una agencia.",
+        "como": "Hacemos contenido que explica derechos y trámites (plazos, papeles, qué pasa si...) sin prometer nada. Cada pieza pasa por una lista de control antes de salir. Tu Colegio va en la firma y pedimos la autorización escrita antes de mencionar un caso.",
+        "dato": "Estatuto General de la Abogacía (RD 135/2021), art. 20.2, y Código Deontológico, arts. 6 y 7.",
+        "fuente": "https://www.economistjurist.es/tribuna-joven-jurista/el-derecho-se-convierte-en-contenido-limites-deontologicos-de-la-abogacia-en-redes/"
+      },
+      {
+        "dolor": "Las gestorías online cobran la mitad y se me van los autónomos.",
+        "porque": "Si el cliente solo ve una cuota, compara precio. Lo que vos das y la online no (un asesor que lo conoce, respuesta rápida, impuestos que no paga de más) no está escrito en ningún lado.",
+        "como": "Mostramos con claridad qué incluye tu cuota, usamos la respuesta rápida por WhatsApp como diferencia visible y publicamos contenido sobre errores que salen caros. La campaña de la renta es la puerta de entrada: hacés la declaración y después ofrecés la cuota mensual.",
+        "dato": "Una asesoría online para autónomos suele costar entre 25 y 50 € al mes, y una tradicional arranca en 80 € al mes (Infoautónomos, 2026).",
+        "fuente": "https://www.infoautonomos.com/blog/cuanto-cuesta-asesoria-autonomos/"
+      }
+    ],
+    "campanas": [
+      {
+        "tipo": "google",
+        "nombre": "Búsquedas con intención",
+        "canal": "Google",
+        "para": "Aparecer cuando alguien busca un abogado o una gestoría para un problema concreto en tu ciudad.",
+        "como": "Un grupo de anuncios por servicio y ciudad (divorcio, despido, arraigo, autónomos), cada uno con su página y un botón de WhatsApp. Sin promesas de resultado y con el Colegio indicado.",
+        "ejemplo": "Abogada de familia en Málaga: te explicamos plazos y costes en la primera llamada",
+        "mide": "Coste por consulta agendada, cuántas consultas contratan y honorarios por cada euro invertido."
+      },
+      {
+        "tipo": "video",
+        "nombre": "Vídeos que responden dudas",
+        "canal": "TikTok, Reels y YouTube",
+        "para": "Que te conozcan y confíen en vos antes de tener el problema, y que te busquen por tu nombre cuando lo tengan.",
+        "como": "Dos o tres vídeos por semana con la duda más frecuente de tus clientes, respondida en un minuto. Al final, cómo pedir consulta. Sin prometer resultados y con tu Colegio en el perfil.",
+        "ejemplo": "Te despidieron por WhatsApp: esto es lo que tenés que hacer en los próximos 20 días hábiles",
+        "mide": "Mensajes recibidos, consultas que vienen de los vídeos y búsquedas de tu nombre en Google."
+      },
+      {
+        "tipo": "email",
+        "nombre": "Temporada de la renta",
+        "canal": "Email, WhatsApp, Google e Instagram",
+        "para": "Aprovechar el momento del año en que más gente necesita una asesoría y convertirlo en clientes de todo el año.",
+        "como": "Entre marzo y junio, anuncios y mensajes para quien tiene una renta complicada (alquileres, dos pagadores, autónomos). Al entregar la declaración, ofrecemos la cuota mensual con el primer trimestre incluido.",
+        "ejemplo": "¿Alquilaste un piso o cobraste de dos pagadores? Revisá tu renta antes del 30 de junio",
+        "mide": "Declaraciones hechas, cuántos pasan a cuota mensual y cuántos siguen a los seis meses."
+      },
+      {
+        "tipo": "whatsapp",
+        "nombre": "Avisos a clientes de siempre",
+        "canal": "WhatsApp y email",
+        "para": "Volver a trabajar con quien ya confió en vos, y que te recomiende.",
+        "como": "Les escribimos a los clientes antiguos cuando algo les afecta: cambio de ley, vencimiento de un permiso, nuevo plazo de Hacienda. Un aviso útil, nunca una incitación al pleito.",
+        "ejemplo": "Hola Marta, cambió el reglamento de extranjería. Si tu permiso vence este año, respondé RENOVAR y te decimos qué papeles vas a necesitar.",
+        "mide": "Respuestas, casos nuevos y recomendaciones que llegan de clientes antiguos."
+      },
+      {
+        "tipo": "resenas",
+        "nombre": "Reseñas al cerrar cada caso",
+        "canal": "Google",
+        "para": "Que quien te busca por primera vez vea que otros confiaron en vos.",
+        "como": "Al cerrar un caso o entregar una declaración, un mensaje corto de agradecimiento con el enlace directo para dejar la reseña. Respondemos cada reseña sin revelar datos del caso.",
+        "ejemplo": "Me explicaron todo con paciencia y en dos días tenía los papeles listos.",
+        "mide": "Reseñas por mes, puntuación media y llamadas o mensajes que llegan desde Google."
+      }
+    ],
+    "creadores": [
+      {
+        "nombre": "Xavi Abat",
+        "usuario": "@xavi_abat",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@xavi_abat",
+        "pais": "España",
+        "seguidores": "2,1 M en TikTok",
+        "contenido": "Consejos legales cortos sobre problemas del día a día. Abogado en ejercicio desde 1999.",
+        "por_que": "Responde en un minuto la duda que la gente tiene ese día, con palabras de la calle.",
+        "campana": "Para un despacho: una serie de la pregunta del día respondida por el propio abogado en ese formato. Si es una colaboración pagada, marcada como publicidad."
+      },
+      {
+        "nombre": "José Ramón López",
+        "usuario": "@tu_blog_fiscal",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@tu_blog_fiscal",
+        "pais": "España",
+        "seguidores": "830 mil en TikTok",
+        "contenido": "Asesor fiscal. Explica la renta, el IRPF y cómo no pagar de más.",
+        "por_que": "Aparece justo cuando la gente tiene la duda y la responde con números.",
+        "campana": "Para una asesoría: vídeos entre marzo y junio sobre dudas de la renta, con el enlace a una revisión de la declaración y después a la cuota mensual."
+      },
+      {
+        "nombre": "Vicente Marín",
+        "usuario": "@parainmigrantes",
+        "plataforma": "YouTube",
+        "url": "https://www.youtube.com/@parainmigrantes",
+        "pais": "España",
+        "seguidores": "345 mil en YouTube",
+        "contenido": "Extranjería y nacionalidad española paso a paso. Abogado con más de 25 años de experiencia.",
+        "por_que": "Explica trámites que generan angustia y saca un vídeo cada vez que cambia una norma.",
+        "campana": "Para un despacho de extranjería: un directo mensual de preguntas y respuestas, más una lista de papeles para el arraigo que se manda por WhatsApp a quien la pide."
+      },
+      {
+        "nombre": "Carolina Fernández",
+        "usuario": "@abogadalaboralempresa",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@abogadalaboralempresa",
+        "pais": "Perú",
+        "seguidores": "420 mil en TikTok",
+        "contenido": "Derecho laboral para trabajadores y empresas: obligaciones, errores comunes y asesorías online.",
+        "por_que": "Cuenta un derecho concreto que la gente no sabía que tenía.",
+        "campana": "Para un despacho laboral: una serie sobre tus derechos si te despiden, con un botón para pedir la primera consulta."
+      },
+      {
+        "nombre": "Andrés Mastrapasqua",
+        "usuario": "@andresmastrapasqua",
+        "plataforma": "TikTok",
+        "url": "https://www.tiktok.com/@andresmastrapasqua",
+        "pais": "Argentina",
+        "seguidores": "274 mil en TikTok",
+        "contenido": "Derecho del consumidor: cómo reclamar multas, bancos y servicios, a veces con humor y personajes.",
+        "por_que": "Con humor y un caso cotidiano, enseña a reclamar en un minuto.",
+        "campana": "Para un despacho: sketches cortos que muestran un problema típico del cliente y cómo se resuelve, con el enlace a la consulta."
+      }
+    ]
+  }
+}
