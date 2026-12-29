@@ -1,6 +1,6 @@
 ---
 /**
- * Landing de reserva para quien quiere ser setter: la llamada de 15 minutos con Philippe.
+ * Landing de reserva para quien quiere ser setter: la llamada con Philippe (el calendario de GHL es de 30 min).
  *
  * 29-dic (Philippe): los candidatos recibían el link crudo de api.leadconnectorhq.com, que da menos
  * confianza que nuestro dominio. Esta página enmarca el calendario de setters de GHL («Llamada
@@ -34,8 +34,8 @@ const pasos = [
 ---
 
 <Layout
-  title="Llamada para setters de Scale It | Reservá 15 minutos"
-  description="Reservá una llamada de 15 minutos para sumarte como setter de Scale It: cómo funciona el programa, a qué empresas ir y cuánto cobrás."
+  title="Llamada para setters de Scale It | Reservá tu llamada"
+  description="Reservá una llamada corta para sumarte como setter de Scale It: cómo funciona el programa, a qué empresas ir y cuánto cobrás."
 >
   <Navbar />
 
@@ -45,14 +45,14 @@ const pasos = [
       eyebrow="Setters"
       figuras={['pulpo']}
       titulo="Llamada para sumarte como setter"
-      entradilla="Quince minutos por videollamada para contarte cómo trabajamos y resolver tus dudas. Elegí el día y la hora que te vengan bien."
+      entradilla="Una videollamada corta para contarte cómo trabajamos y resolver tus dudas. Elegí el día y la hora que te vengan bien."
     />
 
     <section class="border-t border-line py-20 sm:py-28">
       <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-12 lg:gap-10">
         <div class="lg:col-span-5" data-revelar-grupo>
           <p class="eyebrow">Qué vemos en la llamada</p>
-          <h2 class="display-md mt-4 text-balance">15 minutos y salís con tu link</h2>
+          <h2 class="display-md mt-4 text-balance">Una llamada y salís con tu link</h2>
           <ol class="mt-8 space-y-6">
             {pasos.map((p, i) => (
               <li class="flex gap-4">
