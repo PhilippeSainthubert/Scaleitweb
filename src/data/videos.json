@@ -381,5 +381,58 @@
     "titulo": "La guía completa"
    }
   ]
+ },
+ "mejores-herramientas-informes-marketing-ia": {
+  "id": "n_4WkXkFJ3E",
+  "titulo": "Herramientas de informes de Google Ads con IA: precios y cuál elegir",
+  "descripcion": "¿Qué herramienta de informes de Google Ads con IA elegir? Con pocas cuentas, Data Studio (el antiguo Looker Studio) es gratis y tiene conector nativo de Google Ads; si gestionas clientes, lo que decide es qué unidad te cobran: por cliente (AgencyAnalytics), por fuente (Swydo), por panel (DashThis) o por cuenta conectada (Whatagraph). En el vídeo comparo ocho herramientas con los precios oficiales del 18 de diciembre de 2026, y pruebo con ChatGPT y Gemini, el 29 de diciembre d",
+  "subido": "2026-12-29T10:12:57.117Z",
+  "duracion": 281,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Qué herramienta elegir"
+   },
+   {
+    "t": 14,
+    "titulo": "¿Lo hace ya Google Ads?"
+   },
+   {
+    "t": 44,
+    "titulo": "Visualizador, conector o plataforma"
+   },
+   {
+    "t": 86,
+    "titulo": "Precios: Data Studio y conectores"
+   },
+   {
+    "t": 116,
+    "titulo": "Precios: plataformas de informes"
+   },
+   {
+    "t": 147,
+    "titulo": "Qué aporta de verdad la IA"
+   },
+   {
+    "t": 165,
+    "titulo": "En directo: dos conversiones más"
+   },
+   {
+    "t": 186,
+    "titulo": "El diccionario de métricas"
+   },
+   {
+    "t": 210,
+    "titulo": "Separar la variación del mes"
+   },
+   {
+    "t": 236,
+    "titulo": "Cuál elijo según mi caso"
+   },
+   {
+    "t": 265,
+    "titulo": "La guía completa"
+   }
+  ]
  }
 }
