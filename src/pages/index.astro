@@ -1,77 +1,70 @@
 ---
+/**
+ * Portada para pymes (29-dic, Philippe: «la web tiene que ser mucho más clara y fácil de entender para pymes»,
+ * con su vocabulario: te ayudamos a conseguir más clientes, a vender más, en los canales donde están tus clientes).
+ * La portada anterior (agentes, organigrama, consola) está en /como-funciona.
+ */
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import TaskTracker from '../components/TaskTracker.astro';
-import Sistema from '../components/Sistema.astro';
-import Muestras from '../components/Muestras.astro';
-import Comparativa from '../components/Comparativa.astro';
-import Organigrama from '../components/Organigrama.astro';
-import Process from '../components/Process.astro';
-import Nosotros from '../components/Nosotros.astro';
-import Stack from '../components/Stack.astro';
-import Formulario from '../components/Formulario.astro';
 import Footer from '../components/Footer.astro';
+import Formulario from '../components/Formulario.astro';
+import Portada from '../components/pymes/Portada.astro';
+import Secciones from '../components/pymes/Secciones.astro';
+import Sectores from '../components/pymes/Sectores.astro';
+import RefSetter from '../components/pymes/RefSetter.astro';
+import { NICHOS, TAREAS_GENERALES } from '../data/nichos';
 
 const servicioSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Sistema de adquisición operado por agentes de IA',
+  name: 'Marketing y ventas para pymes',
   provider: { '@id': 'https://www.growth-scaleit.com/#organization' },
   areaServed: [
     { '@type': 'Country', name: 'España' },
     { '@type': 'Place', name: 'América Latina' },
   ],
-  serviceType: 'Growth marketing y automatización con IA',
+  serviceType: 'Captación de clientes para pymes',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Servicios de Scale It',
-    itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Outbound B2B' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SEO y contenido' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Agentes de IA a medida' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'RevOps y CRM' } },
-    ],
+    name: 'Qué hace Scale It',
+    itemListElement: TAREAS_GENERALES.map((t) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.titulo } })),
   },
 };
 
-const personas = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Philippe Saint-Hubert',
-    jobTitle: 'Socio, sistemas y estrategia',
-    worksFor: { '@id': 'https://www.growth-scaleit.com/#organization' },
-    sameAs: [
-      'https://www.linkedin.com/in/philippesainthubert/',
-      'https://www.youtube.com/@Marketingdetrasdelclick',
-      'https://x.com/Mktgdtrdelclick',
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Patrick Saint-Hubert',
-    jobTitle: 'Socio, outbound y generación de demanda',
-    worksFor: { '@id': 'https://www.growth-scaleit.com/#organization' },
-    sameAs: ['https://www.linkedin.com/in/patrick-saint-hubert-5b9560269/'],
-  },
-];
+const porSlug = Object.fromEntries(NICHOS.map((n) => [n.slug, n]));
+const fotos = ['inmobiliarias', 'dentistas', 'clinicas-capilares', 'clinicas-esteticas'].map((s) => ({ src: porSlug[s].foto, alt: porSlug[s].alt }));
 ---
 
-<Layout schema={[servicioSchema, ...personas]}>
+<Layout
+  title="Scale It | Te ayudamos a conseguir más clientes"
+  description="Marketing y ventas para pymes: creamos el contenido, armamos la web, subimos los anuncios, contestamos a cada contacto y analizamos las ventas. España y América Latina."
+  schema={[servicioSchema]}
+>
   <Navbar />
+
   <main>
-    <Hero />
-    <Stack />
-    <Sistema />
-    <Organigrama />
-    <TaskTracker />
-    <Muestras />
-    <Comparativa />
-    <Process />
-    <Nosotros />
+    <Portada
+      eyebrow="Marketing y ventas para pymes"
+      titulo="Te ayudamos a conseguir más clientes"
+      entradilla="Encontramos a la gente que puede comprarte, le hablamos por los canales donde ya está y le damos seguimiento hasta que compra. Vos te ocupás de atender y vender."
+      fotos={fotos}
+    />
+
+    <Secciones
+      dolores={[
+        'Pagás publicidad y los contactos se enfrían porque nadie les contesta a tiempo.',
+        'Tu web no te trae consultas.',
+        'Dependés del boca a boca y no sabés de dónde va a salir el próximo cliente.',
+        'No sabés qué funciona y qué no.',
+      ]}
+      tareas={TAREAS_GENERALES}
+    />
+
+    <Sectores />
+
     <Formulario origen="home" />
   </main>
+
   <Footer />
+  <RefSetter />
 </Layout>

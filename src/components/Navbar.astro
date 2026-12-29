@@ -5,10 +5,10 @@ const ruta = Astro.url.pathname;
 const activo = (href: string) => !href.startsWith('/#') && (ruta === href || ruta.startsWith(`${href}/`));
 
 const links = [
-  { label: 'Cómo funciona', href: '/#como-funciona' },
-  { label: 'Servicios', href: '/#servicios' },
-  { label: 'Proceso', href: '/#proceso' },
-  { label: 'Nosotros', href: '/#nosotros' },
+  // 29-dic: menú para pymes. Lo técnico (agentes, organigrama) queda en /como-funciona.
+  { label: 'Qué hacemos', href: '/#que-hacemos' },
+  { label: 'Sectores', href: '/#sectores' },
+  { label: 'Cómo funciona', href: '/como-funciona' },
   { label: 'Precios', href: '/precios' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Skills', href: '/skills' },

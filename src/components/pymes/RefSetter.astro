@@ -1,0 +1,28 @@
+---
+/**
+ * Link de setter en las páginas para pymes (29-dic): si alguien entra con ?ref=<setter>, se guarda 30 días
+ * y se suma a cada botón de llamada [data-cta]. Así un setter puede mandarle a una empresa la landing de su
+ * sector y la reunión le queda a su nombre (la página de la llamada ya pasa ref y utm al calendario).
+ */
+---
+
+<script is:inline>
+  (function () {
+    var limpio = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60); };
+    var q = new URLSearchParams(location.search);
+    var ref = limpio(q.get('ref'));
+    try {
+      if (ref) localStorage.setItem('scaleit_ref', JSON.stringify({ r: ref, x: Date.now() + 30 * 864e5 }));
+      else { var g = JSON.parse(localStorage.getItem('scaleit_ref') || 'null'); if (g && g.x > Date.now()) ref = limpio(g.r); }
+    } catch (e) {}
+    var extra = {};
+    q.forEach(function (v, k) { if (/^utm_/.test(k)) extra[k] = v; });
+    if (!ref && !Object.keys(extra).length) return;
+    document.querySelectorAll('a[data-cta]').forEach(function (a) {
+      var u = new URL(a.href, location.origin);
+      if (ref) u.searchParams.set('ref', ref);
+      Object.keys(extra).forEach(function (k) { u.searchParams.set(k, extra[k]); });
+      a.href = u.pathname + u.search + u.hash;
+    });
+  })();
+</script>

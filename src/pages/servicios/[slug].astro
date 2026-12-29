@@ -45,7 +45,7 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: base },
-      { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${base}/#servicios` },
+      { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${base}/como-funciona#servicios` },
       { '@type': 'ListItem', position: 3, name: servicio.nombre, item: `${base}/servicios/${servicio.slug}` },
     ],
   },
@@ -69,7 +69,7 @@ const schema = [
       titulo={servicio.h1}
       entradilla={servicio.entradilla}
       figuras={[agente]}
-      ruta={[{ texto: 'Inicio', href: '/' }, { texto: servicio.pilar, href: '/#servicios' }, { texto: servicio.nombre }]}
+      ruta={[{ texto: 'Inicio', href: '/' }, { texto: servicio.pilar, href: '/como-funciona#servicios' }, { texto: servicio.nombre }]}
     >
       <div class="mt-9 flex flex-wrap gap-3">
         <a href="#contacto" class="btn btn-primary">

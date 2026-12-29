@@ -27,14 +27,16 @@ const {
 const SHEET_URL = import.meta.env.PUBLIC_SHEET_URL || '';
 const SHEET_TOKEN = import.meta.env.PUBLIC_SHEET_TOKEN || '';
 
+// 29-dic: primero los sectores de las landings para pymes.
 const sectores = [
+  'Inmobiliaria o promotora',
+  'Clínica dental',
+  'Clínica capilar',
+  'Clínica de medicina estética',
+  'Academia o centro de formación',
+  'Despacho de abogados o asesoría',
   'Industria y fabricación',
-  'Servicios técnicos B2B',
-  'Despachos y consultoría especializada',
-  'Software y SaaS',
-  'Construcción y reformas',
-  'Logística y transporte',
-  'Formación y certificaciones',
+  'Servicios B2B',
   'Ecommerce y retail',
   'Otro',
 ];
@@ -51,11 +53,11 @@ const presupuestos = [
 ];
 
 const tipos = [
-  'Quiero el sistema completo',
-  'Outbound / generación de demanda',
-  'SEO y contenido',
-  'Agentes de IA a medida',
-  'RevOps, CRM y datos',
+  'Quiero más clientes, que se encarguen de todo',
+  'Contenido y redes',
+  'Una web nueva o mejor',
+  'Anuncios en Google, Instagram o Facebook',
+  'Contestar y seguir a los contactos',
   'Todavía no lo tengo claro',
 ];
 

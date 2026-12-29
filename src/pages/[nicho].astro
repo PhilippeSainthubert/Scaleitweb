@@ -1,0 +1,71 @@
+---
+/**
+ * Una landing por nicho (29-dic): /inmobiliarias, /dentistas, /clinicas-capilares, /clinicas-esteticas,
+ * /academias y /despachos. Los textos están en src/data/nichos.ts.
+ * Los setters pueden mandar la de cada sector con su ?ref=: RefSetter lo pasa al botón de la llamada.
+ */
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Formulario from '../components/Formulario.astro';
+import Portada from '../components/pymes/Portada.astro';
+import Secciones from '../components/pymes/Secciones.astro';
+import Sectores from '../components/pymes/Sectores.astro';
+import RefSetter from '../components/pymes/RefSetter.astro';
+import { NICHOS, type Nicho } from '../data/nichos';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return NICHOS.map((n) => ({ params: { nicho: n.slug }, props: { n } }));
+}
+
+const { n } = Astro.props as { n: Nicho };
+const CLIENTES: Record<string, string> = {
+  inmobiliarias: 'compradores',
+  dentistas: 'pacientes',
+  'clinicas-capilares': 'pacientes',
+  'clinicas-esteticas': 'pacientes',
+  academias: 'alumnos',
+  despachos: 'clientes',
+};
+const clientes = CLIENTES[n.slug] || 'clientes';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: n.seoTitulo.replace(' | Scale It', ''),
+  provider: { '@id': 'https://www.growth-scaleit.com/#organization' },
+  areaServed: [
+    { '@type': 'Country', name: 'España' },
+    { '@type': 'Place', name: 'América Latina' },
+  ],
+  audience: { '@type': 'BusinessAudience', name: n.nombre },
+};
+---
+
+<Layout title={n.seoTitulo} description={n.seoDescripcion} schema={[schema]}>
+  <Navbar />
+
+  <main>
+    <Portada
+      eyebrow={n.nombre}
+      titulo={n.titulo}
+      entradilla={n.entradilla}
+      fotos={[{ src: n.foto, alt: n.alt }]}
+      cta={`Quiero más ${clientes}`}
+    />
+
+    <Secciones dolores={n.dolores} tareas={n.tareas} clientes={clientes} foto={{ src: n.foto2, alt: n.alt2 }} />
+
+    <Sectores actual={n.slug} titulo="También trabajamos con" />
+
+    <Formulario
+      origen={`nicho-${n.slug}`}
+      titulo={`Media hora y sabés cómo conseguir más ${clientes}`}
+      texto="Nos contás tu negocio, te decimos qué haríamos primero y cuánto costaría. Si no somos la solución, te lo decimos en la llamada."
+    />
+  </main>
+
+  <Footer />
+  <RefSetter />
+</Layout>
