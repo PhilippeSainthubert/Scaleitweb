@@ -434,5 +434,62 @@
     "titulo": "La guía completa"
    }
   ]
+ },
+ "dar-acceso-meta-business-manager": {
+  "id": "YLA6rV_IkmI",
+  "titulo": "Dar acceso a Meta Business Manager a una agencia: el ID y los permisos",
+  "descripcion": "Para dar acceso a tu Meta Business Manager a una agencia, se hace como socio: le pides el ID de su portafolio empresarial y le asignas los activos uno a uno, con el permiso mínimo. Nada de añadir a sus empleados como usuarios ni de compartir tu contraseña. En el vídeo ves los pasos que publica Meta, qué permiso toca en la cuenta publicitaria, la página, el conjunto de datos y los leads, y cómo retirarlo; y ChatGPT (cuenta gratis, 30 de diciembre de 2026) escribe el mensaje pa",
+  "subido": "2026-12-30T10:14:24.267Z",
+  "duracion": 272,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Cómo dar acceso a una agencia"
+   },
+   {
+    "t": 14,
+    "titulo": "Socio, no usuario"
+   },
+   {
+    "t": 37,
+    "titulo": "Pedir el ID con ChatGPT"
+   },
+   {
+    "t": 58,
+    "titulo": "Los pasos en Meta"
+   },
+   {
+    "t": 79,
+    "titulo": "Qué activos compartir"
+   },
+   {
+    "t": 101,
+    "titulo": "Qué permiso darle"
+   },
+   {
+    "t": 139,
+    "titulo": "El conjunto de datos"
+   },
+   {
+    "t": 165,
+    "titulo": "Los leads van aparte"
+   },
+   {
+    "t": 182,
+    "titulo": "La checklist con ChatGPT"
+   },
+   {
+    "t": 210,
+    "titulo": "Quién es el propietario"
+   },
+   {
+    "t": 231,
+    "titulo": "Quitar el acceso y errores"
+   },
+   {
+    "t": 258,
+    "titulo": "La guía completa"
+   }
+  ]
  }
 }
