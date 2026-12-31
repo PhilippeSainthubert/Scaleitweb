@@ -491,5 +491,58 @@
     "titulo": "La guía completa"
    }
   ]
+ },
+ "optimizar-performance-max": {
+  "id": "aSwqZQsczdo",
+  "titulo": "Optimizar Performance Max en B2B: el orden para no perder el control",
+  "descripcion": "Para optimizar Performance Max en B2B, el orden es: la acción de conversión que alimentas, el control de las consultas, los grupos de recursos y el presupuesto, las pujas, los canales y la expansión de URL final. En Máximo rendimiento no eliges palabras clave ni emplazamientos: optimizar es decidir qué aprende el sistema y por dónde no le dejas pasar. En el vídeo clasifico términos de búsqueda con ChatGPT y decido qué páginas excluir con Gemini, con una empresa ficticia, grab",
+  "subido": "2026-12-31T10:17:13.088Z",
+  "duracion": 273,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Optimizar Performance Max"
+   },
+   {
+    "t": 15,
+    "titulo": "En qué orden se revisa"
+   },
+   {
+    "t": 37,
+    "titulo": "La acción de conversión"
+   },
+   {
+    "t": 65,
+    "titulo": "Controlar las consultas"
+   },
+   {
+    "t": 93,
+    "titulo": "Clasificar términos con ChatGPT"
+   },
+   {
+    "t": 116,
+    "titulo": "Grupos de recursos y presupuesto"
+   },
+   {
+    "t": 140,
+    "titulo": "Canales: influir, no controlar"
+   },
+   {
+    "t": 183,
+    "titulo": "Expansión de URL final"
+   },
+   {
+    "t": 206,
+    "titulo": "Qué páginas excluir, con Gemini"
+   },
+   {
+    "t": 236,
+    "titulo": "Tres errores en B2B"
+   },
+   {
+    "t": 259,
+    "titulo": "La guía completa"
+   }
+  ]
  }
 }
