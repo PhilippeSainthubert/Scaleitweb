@@ -544,5 +544,58 @@
     "titulo": "La guía completa"
    }
   ]
+ },
+ "skills-en-copilot-microsoft-365": {
+  "id": "mzZj4fjEJPA",
+  "titulo": "Copilot 365 skills: dónde funcionan, qué licencia piden y cómo subirlas",
+  "descripcion": "Las skills de Copilot 365 (Microsoft 365 Copilot) funcionan en cuatro sitios: Copilot Chat, Copilot Cowork, los agentes de Agent Builder y Copilot Studio. En Copilot Chat necesitas la licencia de pago de Microsoft 365 Copilot, porque en el Copilot Chat gratuito no están; en Agent Builder no hace falta. En el vídeo te cuento cómo se sube un SKILL.md, los límites de cada sitio, y escribimos uno con ChatGPT. Copilot no está en nuestro stack: lo de Copilot sale de la documentació",
+  "subido": "2027-01-01T10:10:04.827Z",
+  "duracion": 278,
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Cuatro sitios con skills"
+   },
+   {
+    "t": 16,
+    "titulo": "Dónde funcionan"
+   },
+   {
+    "t": 36,
+    "titulo": "Qué licencia necesitas"
+   },
+   {
+    "t": 63,
+    "titulo": "Subir una skill a Copilot Chat"
+   },
+   {
+    "t": 88,
+    "titulo": "Escribir el SKILL.md"
+   },
+   {
+    "t": 119,
+    "titulo": "Límites en Copilot Chat"
+   },
+   {
+    "t": 139,
+    "titulo": "Copilot Cowork"
+   },
+   {
+    "t": 184,
+    "titulo": "Agent Builder y Copilot Studio"
+   },
+   {
+    "t": 211,
+    "titulo": "Skills de Claude en Copilot"
+   },
+   {
+    "t": 238,
+    "titulo": "Cuál elegir"
+   },
+   {
+    "t": 264,
+    "titulo": "La guía completa"
+   }
+  ]
  }
 }
